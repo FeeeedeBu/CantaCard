@@ -7,6 +7,11 @@
     <uses-feature
         android:name="android.hardware.camera.any"
         android:required="false" />
+    <!-- Senza questa riga il permesso CAMERA rende obbligatoria la fotocamera posteriore e il Play
+         nasconde l'app ai dispositivi che non ce l'hanno (tablet, Chromebook). -->
+    <uses-feature
+        android:name="android.hardware.camera"
+        android:required="false" />
     <!-- Catalogo negozi, icone e controllo aggiornamenti: sempre facoltativa. -->
     <uses-permission android:name="android.permission.INTERNET" />
     <!-- Tessere vicine, facoltative: chiesta solo quando l'utente le attiva, mai in background.
