@@ -42,8 +42,10 @@ class SiteIconCache(private val dir: File) {
     }
 
     /** Copia già scaricata per [domain], anche vecchia; `null` se non c'è. */
-    fun cached(domain: String): File? =
-        fileName(domain)?.let { File(dir, it) }?.takeIf { it.isFile && it.length() > 0 }
+    fun cached(domain: String): File? = file(domain)?.takeIf { it.isFile && it.length() > 0 }
+
+    /** Dove sta (o starà) l'icona di [domain], senza toccare il disco; `null` se il dominio non è valido. */
+    fun file(domain: String): File? = fileName(domain)?.let { File(dir, it) }
 
     companion object {
         /** Dopo 30 giorni l'icona si riscarica (il negozio potrebbe aver cambiato grafica). */

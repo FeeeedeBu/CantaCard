@@ -297,6 +297,8 @@
 
     <!-- Impostazioni -->
     <string name="settings_menu">Impostazioni</string>
+    <string name="settings_store_logos">Loghi dei negozi</string>
+    <string name="settings_store_logos_body">Nella scelta del negozio scarica i loghi dai siti delle catene che compaiono sullo schermo. Restano sul telefono e si aggiornano ogni 30 giorni.</string>
     <string name="settings_section_list">Lista</string>
     <string name="settings_sort_favorites">Ordine delle preferite</string>
     <string name="settings_sort_others">Ordine delle altre tessere</string>

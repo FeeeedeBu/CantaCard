@@ -2,6 +2,7 @@ package dev.cantacard.ui.store
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -42,6 +43,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.painterResource
@@ -312,12 +314,32 @@ private fun PickerRow(onClick: () -> Unit, selected: Boolean, content: @Composab
 }
 
 /**
- * Tondo pieno col colore del negozio e la sua iniziale (nessun logo incluso nell'APK); per le voci
- * con un simbolo disegnato da noi ([StoreSymbols], es. la tessera sanitaria), il simbolo su un tondo
+ * Tondo pieno col colore del negozio e la sua iniziale (nessun logo incluso nell'APK); con il logo
+ * scaricato dal sito del negozio ([rememberStoreLogo]), il logo su un tondo bianco. Per le voci con
+ * un simbolo disegnato da noi ([StoreSymbols], es. la tessera sanitaria), il simbolo su un tondo
  * chiaro del loro colore (su bianco sparirebbe nelle righe bianche).
  */
 @Composable
 fun StoreBadge(store: Store, size: Dp, modifier: Modifier = Modifier) {
+    val logo = rememberStoreLogo(store)
+    if (logo != null) {
+        Box(
+            contentAlignment = Alignment.Center,
+            modifier = modifier
+                .size(size)
+                .clip(CircleShape)
+                .background(Color.White)
+                .border(1.dp, MaterialTheme.colorScheme.outlineVariant, CircleShape),
+        ) {
+            Image(
+                bitmap = logo,
+                contentDescription = null,
+                contentScale = ContentScale.Fit,
+                modifier = Modifier.padding(size * 0.16f).fillMaxSize(),
+            )
+        }
+        return
+    }
     val symbol = StoreSymbols.drawable(store.symbol)
     if (symbol != null) {
         Box(

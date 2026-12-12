@@ -293,6 +293,8 @@
 
     <!-- Settings -->
     <string name="settings_menu">Settings</string>
+    <string name="settings_store_logos">Store logos</string>
+    <string name="settings_store_logos_body">When choosing a store, downloads the logos from the websites of the chains shown on screen. They stay on your phone and are refreshed every 30 days.</string>
     <string name="settings_section_list">List</string>
     <string name="settings_sort_favorites">Favorites order</string>
     <string name="settings_sort_others">Other cards order</string>

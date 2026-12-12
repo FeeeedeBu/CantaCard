@@ -75,6 +75,8 @@ data class SettingsState(
     val nearby: NearbySettings,
     /** Novità non ancora lette: pallino sulla riga "Novità". */
     val newsUnseen: Boolean = false,
+    /** Loghi scaricati dai siti nella scelta del negozio. */
+    val storeLogos: Boolean = true,
 )
 
 /**
@@ -100,6 +102,7 @@ fun SettingsScreen(
     onNearbyRetry: () -> Unit,
     onForgetPlaces: () -> Unit,
     onOsmCopyright: () -> Unit,
+    onStoreLogosToggle: (Boolean) -> Unit = {},
 ) {
     Column(
         Modifier
@@ -161,6 +164,13 @@ fun SettingsScreen(
                             enabled = state.hasCards && !noFavorites,
                         )
                     }
+                    ToggleRow(
+                        icon = R.drawable.ic_store,
+                        title = stringResource(R.string.settings_store_logos),
+                        body = stringResource(R.string.settings_store_logos_body),
+                        checked = state.storeLogos,
+                        onToggle = onStoreLogosToggle,
+                    )
                 }
             }
 

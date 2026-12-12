@@ -10,6 +10,7 @@ import dev.cantacard.data.CatalogRepository
 import dev.cantacard.image.ImageStore
 import dev.cantacard.image.SiteIconCache
 import dev.cantacard.image.SiteIconRefresher
+import dev.cantacard.image.StoreLogos
 import dev.cantacard.news.NewsPrefs
 import dev.cantacard.nearby.Nearby
 import dev.cantacard.nearby.NearbyRow
@@ -55,13 +56,19 @@ class CantaCardApp : Application() {
     /** Tessere vicine (facoltative): creato fuori dal thread principale, all'apertura della lista. */
     val nearby: Nearby by lazy { Nearby(this, cards, nearbyCards, appScope) { catalog } }
 
+    /** Icone dei siti dei negozi, una per dominio (cache). */
+    val siteIcons: SiteIconCache by lazy { SiteIconCache(File(cacheDir, "site-icons")) }
+
+    /** Loghi nella scelta del negozio, scaricati dai siti dei negozi che compaiono sullo schermo. */
+    val storeLogos: StoreLogos by lazy { StoreLogos(this, siteIcons) }
+
     /** Icone dei negozi riscaricate all'apertura delle tessere (al massimo una volta alla settimana). */
     val siteIconRefresher: SiteIconRefresher by lazy {
         SiteIconRefresher(
             cards = cards,
             images = images,
             catalog = catalog,
-            icons = SiteIconCache(File(cacheDir, "site-icons")),
+            icons = siteIcons,
             prefs = getSharedPreferences("site_icon_refresh", Context.MODE_PRIVATE),
         )
     }

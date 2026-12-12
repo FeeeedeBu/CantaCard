@@ -101,6 +101,7 @@ class SettingsActivity : ComponentActivity() {
                 val learnedEnabled by nearby.learnedEnabled.collectAsState()
                 val storesStatus by nearby.stores.status.collectAsState()
                 val newsUnseen by app.news.unseen.collectAsState()
+                val storeLogos by app.storeLogos.enabled.collectAsState()
                 // Il file delle posizioni si legge solo qui (per il numero di negozi), non all'apertura.
                 LaunchedEffect(storesEnabled) { if (storesEnabled) nearby.stores.load() }
                 val active = remember(cards) { cards?.filterNot { it.archived }.orEmpty() }
@@ -140,6 +141,7 @@ class SettingsActivity : ComponentActivity() {
                                 learnedPlaces = cards.orEmpty().sumOf { it.places.size },
                             ),
                             newsUnseen = newsUnseen,
+                            storeLogos = storeLogos,
                         ),
                         onBack = ::finish,
                         onSort = { sortDialog = true },
@@ -171,6 +173,7 @@ class SettingsActivity : ComponentActivity() {
                         onNearbyRetry = nearby::retryDownload,
                         onForgetPlaces = { forgetDialog = true },
                         onOsmCopyright = { openLink(Uri.parse(OSM_COPYRIGHT_URL)) },
+                        onStoreLogosToggle = app.storeLogos::setEnabled,
                     )
                 }
 
