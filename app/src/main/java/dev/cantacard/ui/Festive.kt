@@ -95,18 +95,18 @@ private class FallingFlake(
 
 /** Sempre gli stessi fiocchi (seme fisso): niente da ricordare tra un'apertura e l'altra. */
 private val fallingFlakes = Random(2026).let { random ->
-    List(36) {
+    List(64) {
         val size = random.nextFloat()
         FallingFlake(
             x = random.nextFloat(),
             y = random.nextFloat(),
-            radius = 1.5f + size * 2.5f,
+            radius = 2.5f + size * 3.5f,
             // I fiocchi più grandi sono "più vicini" e scendono più in fretta.
             speed = 22f + size * 30f + random.nextFloat() * 8f,
             sway = 6f + random.nextFloat() * 14f,
             swayPeriod = 3f + random.nextFloat() * 4f,
             phase = random.nextFloat() * 2 * PI.toFloat(),
-            alpha = 0.65f + size * 0.3f,
+            alpha = 0.75f + size * 0.25f,
         )
     }
 }
