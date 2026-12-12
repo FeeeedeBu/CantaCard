@@ -360,6 +360,9 @@
     <string name="news_version">Versione %1$s</string>
     <string name="news_latest">Nuova</string>
     <string name="badge_new">Nuovo</string>
+    <string-array name="news_0_4_11">
+        <item>Grafica delle feste: dall\'8 dicembre al 6 gennaio la faccina del logo mette il cappello di Babbo Natale e sulla lista scende la neve. Torna da sola ogni anno, senza aggiornamenti; la tessera in cassa resta com\'è.</item>
+    </string-array>
     <string-array name="news_0_4_10">
         <item>Loghi dei negozi: nella scelta del negozio ogni catena ha il suo logo, scaricato dal suo sito e tenuto sul telefono. Si spegne nelle impostazioni.</item>
         <item>Tessere vicine più facili da attivare: in cima alla lista trovi l\'invito «Le tessere dei negozi qui vicino», basta toccare «Attiva».</item>

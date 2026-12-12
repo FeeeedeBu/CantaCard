@@ -203,8 +203,10 @@ Klarna e che spesso chiede aggiornamenti proprio alla cassa).
   provato su emulatore o telefono**): al posto del tondo con l'iniziale, il logo del negozio su un tondo
   bianco (`ui.store.StoreBadge`, `ui.store.rememberStoreLogo`), anche nella riga del negozio nel
   modulo. Vedi "Loghi nella scelta del negozio" nelle decisioni. Informativa aggiornata (IT/EN).
-- Grafica delle feste (12/12/2026, idea della compagna dell'utente, **non ancora uscita né provata su
-  emulatore o telefono**): dall'8 dicembre al 6 gennaio (data del telefono, `ui.Festive`) il logo
+- Grafica delle feste (12/12/2026, idea della compagna dell'utente, versione portata a **0.4.11**
+  (versionCode 22) con la voce in `News.entries`, note in `.github/release-notes/v0.4.11.md` e
+  `play/release-notes/0.4.11.txt`; **non ancora uscita né provata su emulatore o telefono**; si accende
+  e si spegne da sola ogni anno, senza aggiornamenti): dall'8 dicembre al 6 gennaio (data del telefono, `ui.Festive`) il logo
   dell'intestazione della lista ha il cappello di Babbo Natale **sulla faccia corallo**
   (`ic_logo_festive`, stessa misura di `ic_logo`; cappello disegnato dall'utente con ChatGPT, ricalcato in vettoriale e adattato alla faccia), sulla lista **scende la neve** (`ui.Snowfall`, sopra
   griglia e intestazione, sotto "Aggiungi"; non durante il riordino) e le altre intestazioni verdi

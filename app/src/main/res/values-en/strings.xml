@@ -356,6 +356,9 @@
     <string name="news_version">Version %1$s</string>
     <string name="news_latest">New</string>
     <string name="badge_new">New</string>
+    <string-array name="news_0_4_11">
+        <item>Holiday look: from December 8 to January 6 the logo\'s face wears a Santa hat and snow falls on the list. It comes back by itself every year, no update needed; the card you show at the checkout stays the same.</item>
+    </string-array>
     <string-array name="news_0_4_10">
         <item>Store logos: when choosing a store, each chain shows its own logo, downloaded from its website and kept on your phone. You can turn it off in Settings.</item>
         <item>Nearby cards are easier to turn on: at the top of the list you\'ll find “Cards for the stores around you”, just tap “Turn on”.</item>

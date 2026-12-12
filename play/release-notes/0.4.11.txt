@@ -1,0 +1,8 @@
+<it-IT>
+• Grafica delle feste: dall'8 dicembre al 6 gennaio il logo ha il cappello di Babbo Natale e sulla lista scende la neve. Torna da sola ogni anno.
+• La schermata della tessera in cassa resta com'è.
+</it-IT>
+<en-US>
+• Holiday look: from December 8 to January 6 the logo wears a Santa hat and snow falls on the list. It comes back by itself every year.
+• The card screen you show at the checkout stays the same.
+</en-US>
