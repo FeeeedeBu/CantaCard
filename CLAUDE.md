@@ -193,13 +193,14 @@ Klarna e che spesso chiede aggiornamenti proprio alla cassa).
   tessera è celeste (vedi "Versione 11" sotto "Catalogo negozi"). Provato sull'emulatore
   l'11/12/2026: sezione "Altre tessere", ricerca per alias, Code 39, simbolo, avviso su "Condividi".
   Non ancora provata la riga "Qui vicino" con le farmacie (serve `places.txt` nuovo su `main`).
-- "Negozi delle catene" acceso di default (11/12/2026, richiesta dell'utente, **non ancora uscito né
-  provato su emulatore o telefono**, build e test solo su Actions): invito "Attiva" nella lista al
+- "Negozi delle catene" acceso di default (11/12/2026, richiesta dell'utente, uscito nella **0.4.10**
+  (versionCode 21, 12/12/2026, pre-release su GitHub e AAB per il test chiuso; note in
+  `.github/release-notes/v0.4.10.md` e `play/release-notes/0.4.10.txt`), **mai provato su emulatore o
+  telefono**, build e test solo su Actions): invito "Attiva" nella lista al
   posto della riga "Qui vicino" finché manca il permesso (vedi "Tessere vicine" nelle decisioni).
-  Informativa sulla privacy aggiornata (IT/EN). Alla prossima versione: voce in `News.entries` e testo
-  per la Console.
-- Loghi nella scelta del negozio (12/12/2026, richiesta dell'utente, **non ancora uscito né provato
-  su emulatore o telefono**): al posto del tondo con l'iniziale, il logo del negozio su un tondo
+  Informativa sulla privacy aggiornata (IT/EN).
+- Loghi nella scelta del negozio (12/12/2026, richiesta dell'utente, uscito nella **0.4.10**, **mai
+  provato su emulatore o telefono**): al posto del tondo con l'iniziale, il logo del negozio su un tondo
   bianco (`ui.store.StoreBadge`, `ui.store.rememberStoreLogo`), anche nella riga del negozio nel
   modulo. Vedi "Loghi nella scelta del negozio" nelle decisioni. Informativa aggiornata (IT/EN).
 - Icona: la tessera con la faccia che urla, inclinata di 8°, su verde acqua (vettoriale): icona

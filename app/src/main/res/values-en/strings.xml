@@ -356,6 +356,10 @@
     <string name="news_version">Version %1$s</string>
     <string name="news_latest">New</string>
     <string name="badge_new">New</string>
+    <string-array name="news_0_4_10">
+        <item>Store logos: when choosing a store, each chain shows its own logo, downloaded from its website and kept on your phone. You can turn it off in Settings.</item>
+        <item>Nearby cards are easier to turn on: at the top of the list you\'ll find “Cards for the stores around you”, just tap “Turn on”.</item>
+    </string-array>
     <string-array name="news_0_4_9">
         <item>Other cards: when choosing a store, above the stores, you\'ll find health card, e-prescription, library, gym and pool, museums, student card, blood donor and membership cards.</item>
         <item>Health card: light blue, with its own symbol and the barcode format already set. With Nearby cards it shows up when you\'re at a pharmacy, like the prescription; the library card when you\'re at a library.</item>

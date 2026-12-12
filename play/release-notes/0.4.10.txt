@@ -1,0 +1,10 @@
+<it-IT>
+• Loghi dei negozi nella scelta del negozio, scaricati dai loro siti (si spengono nelle impostazioni).
+• Tessere vicine attivabili con un tocco dall'invito in cima alla lista.
+• Posizioni dei negozi ricontrollate ogni due settimane.
+</it-IT>
+<en-US>
+• Store logos when choosing a store, downloaded from their websites (can be turned off in Settings).
+• Turn on Nearby cards with one tap from the invitation at the top of the list.
+• Store locations checked every two weeks.
+</en-US>

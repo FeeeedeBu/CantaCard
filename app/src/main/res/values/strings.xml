@@ -360,6 +360,10 @@
     <string name="news_version">Versione %1$s</string>
     <string name="news_latest">Nuova</string>
     <string name="badge_new">Nuovo</string>
+    <string-array name="news_0_4_10">
+        <item>Loghi dei negozi: nella scelta del negozio ogni catena ha il suo logo, scaricato dal suo sito e tenuto sul telefono. Si spegne nelle impostazioni.</item>
+        <item>Tessere vicine più facili da attivare: in cima alla lista trovi l\'invito «Le tessere dei negozi qui vicino», basta toccare «Attiva».</item>
+    </string-array>
     <string-array name="news_0_4_9">
         <item>Altre tessere: nella scelta del negozio, sopra i negozi, trovi tessera sanitaria, ricetta elettronica, biblioteca, palestra e piscina, musei, tessera universitaria, del donatore e associativa.</item>
         <item>Tessera sanitaria: celeste, con il suo simbolo e il formato del codice a barre già impostato. Con le Tessere vicine compare quando sei in farmacia, come la ricetta; la tessera della biblioteca quando sei in biblioteca.</item>
