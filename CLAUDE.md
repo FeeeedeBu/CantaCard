@@ -206,7 +206,7 @@ Klarna e che spesso chiede aggiornamenti proprio alla cassa).
 - Grafica delle feste (12/12/2026, idea della compagna dell'utente, **non ancora uscita né provata su
   emulatore o telefono**): dall'8 dicembre al 6 gennaio (data del telefono, `ui.Festive`) il logo
   dell'intestazione della lista ha il cappello di Babbo Natale **sulla faccia corallo**
-  (`ic_logo_festive`, stessa misura di `ic_logo`), sulla lista **scende la neve** (`ui.Snowfall`, sopra
+  (`ic_logo_festive`, stessa misura di `ic_logo`; cappello disegnato dall'utente con ChatGPT, ricalcato in vettoriale e adattato alla faccia), sulla lista **scende la neve** (`ui.Snowfall`, sopra
   griglia e intestazione, sotto "Aggiungi"; non durante il riordino) e le altre intestazioni verdi
   (impostazioni e Novità, scelta del negozio, modulo) hanno fiocchi fermi (`Modifier.snowflakes`).
   Vedi "Grafica delle feste" nelle decisioni.
