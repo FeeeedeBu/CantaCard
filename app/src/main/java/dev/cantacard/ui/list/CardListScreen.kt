@@ -20,7 +20,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
@@ -96,7 +95,7 @@ import dev.cantacard.ui.components.CardArt
 import dev.cantacard.ui.components.SearchField
 import dev.cantacard.ui.headerColor
 import dev.cantacard.ui.rememberFestive
-import dev.cantacard.ui.snowflakes
+import dev.cantacard.ui.Snowfall
 import dev.cantacard.update.AppRelease
 
 @Composable
@@ -161,6 +160,7 @@ fun CardListScreen(
             .orEmpty()
     }
 
+    val festive = rememberFestive()
     Box(
         Modifier
             .fillMaxSize()
@@ -271,6 +271,10 @@ fun CardListScreen(
             )
         }
 
+        // Grafica delle feste: neve su tutta la lista, sotto il pulsante "Aggiungi"; tocchi e
+        // scorrimento passano alle tessere. Non durante il riordino, dove si trascina.
+        if (festive && !reordering) Snowfall(Modifier.fillMaxSize())
+
         if (!all.isNullOrEmpty() && !reordering) {
             ExtendedFloatingActionButton(
                 onClick = onAdd,
@@ -310,8 +314,7 @@ private fun Header(
         Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(bottomStart = 28.dp, bottomEnd = 28.dp))
-            .background(headerColor)
-            .snowflakes(festive),
+            .background(headerColor),
     ) {
         Column(
             Modifier
@@ -319,15 +322,11 @@ private fun Header(
                 .padding(start = 20.dp, end = 20.dp, top = 16.dp, bottom = 20.dp),
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Box(Modifier.size(52.dp), contentAlignment = Alignment.Center) {
-                    // Il logo delle feste ha un riquadro più grande del 30% per il cappello: la tessera
-                    // resta della stessa misura e nello stesso punto, il cappello esce nel margine sopra.
-                    Image(
-                        painter = painterResource(if (festive) R.drawable.ic_logo_festive else R.drawable.ic_logo),
-                        contentDescription = null,
-                        modifier = Modifier.requiredSize(if (festive) 52.dp * 1.3f else 52.dp),
-                    )
-                }
+                Image(
+                    painter = painterResource(if (festive) R.drawable.ic_logo_festive else R.drawable.ic_logo),
+                    contentDescription = null,
+                    modifier = Modifier.size(52.dp),
+                )
                 Spacer(Modifier.width(10.dp))
                 Text(
                     text = stringResource(if (reordering) R.string.reorder_title else R.string.app_name),

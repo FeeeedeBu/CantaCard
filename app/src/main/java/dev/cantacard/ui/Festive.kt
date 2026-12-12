@@ -1,24 +1,33 @@
 package dev.cantacard.ui
 
+import android.provider.Settings
+import androidx.compose.foundation.Canvas
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.DrawScope
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import java.time.LocalDate
 import kotlin.math.PI
 import kotlin.math.cos
 import kotlin.math.sin
+import kotlin.random.Random
 
 /**
  * Grafica delle feste: dall'8 dicembre (Immacolata) al 6 gennaio (Epifania) il logo della lista ha
- * il cappello di Babbo Natale e le intestazioni verdi qualche fiocco di neve. Per tutti, senza
- * impostazioni (scelta dell'utente del 12/12/2026); conta la data del telefono, niente rete. Mai
- * nella schermata della tessera, in widget, scorciatoie o icona dell'app.
+ * il cappello di Babbo Natale sulla faccia, sulla lista scende la neve ([Snowfall]) e le altre
+ * intestazioni verdi hanno qualche fiocco fermo ([snowflakes]). Per tutti, senza impostazioni
+ * (scelte dell'utente del 12/12/2026); conta la data del telefono, niente rete. Mai nella schermata
+ * della tessera (il codice deve leggersi bene in cassa), in widget, scorciatoie o icona dell'app.
  */
 object Festive {
     fun isActive(date: LocalDate): Boolean = when (date.monthValue) {
@@ -71,3 +80,75 @@ private fun DrawScope.drawFlakes() {
         }
     }
 }
+
+/** Un fiocco che scende: posizione di partenza in frazioni, velocità e oscillazione in dp. */
+private class FallingFlake(
+    val x: Float,
+    val y: Float,
+    val radius: Float,
+    val speed: Float,
+    val sway: Float,
+    val swayPeriod: Float,
+    val phase: Float,
+    val alpha: Float,
+)
+
+/** Sempre gli stessi fiocchi (seme fisso): niente da ricordare tra un'apertura e l'altra. */
+private val fallingFlakes = Random(2026).let { random ->
+    List(36) {
+        val size = random.nextFloat()
+        FallingFlake(
+            x = random.nextFloat(),
+            y = random.nextFloat(),
+            radius = 1.5f + size * 2.5f,
+            // I fiocchi più grandi sono "più vicini" e scendono più in fretta.
+            speed = 22f + size * 30f + random.nextFloat() * 8f,
+            sway = 6f + random.nextFloat() * 14f,
+            swayPeriod = 3f + random.nextFloat() * 4f,
+            phase = random.nextFloat() * 2 * PI.toFloat(),
+            alpha = 0.65f + size * 0.3f,
+        )
+    }
+}
+
+/**
+ * Neve che scende, da mettere sopra la lista. Non ha gesti né semantica, quindi tocchi, scorrimento
+ * e lettori di schermo arrivano alle tessere sotto come prima. Il tempo si legge solo nel disegno
+ * (niente ricomposizioni) e si aggiorna circa 30 volte al secondo; si ferma da solo quando la lista
+ * non è visibile. Con le animazioni tolte nelle impostazioni di Android i fiocchi restano fermi.
+ * Ogni fiocco ha un bordo verde leggero per vedersi anche sullo sfondo chiaro.
+ */
+@Composable
+fun Snowfall(modifier: Modifier = Modifier) {
+    val context = LocalContext.current
+    val still = remember {
+        Settings.Global.getFloat(context.contentResolver, Settings.Global.ANIMATOR_DURATION_SCALE, 1f) == 0f
+    }
+    val time = remember { mutableLongStateOf(0L) }
+    if (!still) {
+        LaunchedEffect(Unit) {
+            val start = withFrameNanos { it }
+            while (true) {
+                withFrameNanos { now ->
+                    if (now - start - time.longValue >= FRAME_NANOS) time.longValue = now - start
+                }
+            }
+        }
+    }
+    Canvas(modifier) {
+        val seconds = time.longValue / 1_000_000_000f
+        val outline = Stroke(width = 1.dp.toPx())
+        for (flake in fallingFlakes) {
+            val radius = flake.radius.dp.toPx()
+            val span = size.height + 2 * radius
+            val y = (flake.y * span + flake.speed.dp.toPx() * seconds) % span - radius
+            val swing = sin(2 * PI.toFloat() * seconds / flake.swayPeriod + flake.phase)
+            val x = flake.x * size.width + flake.sway.dp.toPx() * swing
+            val center = Offset(x, y)
+            drawCircle(Color.White.copy(alpha = flake.alpha), radius, center)
+            drawCircle(Brand.Teal700.copy(alpha = 0.3f), radius, center, style = outline)
+        }
+    }
+}
+
+private const val FRAME_NANOS = 33_000_000L
