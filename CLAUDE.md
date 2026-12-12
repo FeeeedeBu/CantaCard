@@ -205,7 +205,9 @@ Klarna e che spesso chiede aggiornamenti proprio alla cassa).
   modulo. Vedi "Loghi nella scelta del negozio" nelle decisioni. Informativa aggiornata (IT/EN).
 - Grafica delle feste (12/12/2026, idea della compagna dell'utente, versione portata a **0.4.11**
   (versionCode 22) con la voce in `News.entries`, note in `.github/release-notes/v0.4.11.md` e
-  `play/release-notes/0.4.11.txt`; **non ancora uscita né provata su emulatore o telefono**; si accende
+  `play/release-notes/0.4.11.txt`; **uscita il 12/12/2026** su GitHub (pre-release, `CantaCard-0.4.11.apk`,
+  2.482.888 byte, certificato verificato dal workflow) e come AAB nell'artifact `CantaCard-0.4.11-play`;
+  **mai provata su emulatore o telefono**; si accende
   e si spegne da sola ogni anno, senza aggiornamenti): dall'8 dicembre al 6 gennaio (data del telefono, `ui.Festive`) il logo
   dell'intestazione della lista ha il cappello di Babbo Natale **sulla faccia corallo**
   (`ic_logo_festive`, stessa misura di `ic_logo`; cappello disegnato dall'utente con ChatGPT, ricalcato in vettoriale e adattato alla faccia), sulla lista **scende la neve** (`ui.Snowfall`, sopra
