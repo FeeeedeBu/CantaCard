@@ -40,6 +40,8 @@ import androidx.compose.material3.ButtonDefaults
 import androidx.compose.ui.draw.shadow
 import dev.cantacard.ui.Brand
 import dev.cantacard.ui.headerColor
+import dev.cantacard.ui.rememberFestive
+import dev.cantacard.ui.snowflakes
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -794,6 +796,7 @@ private fun FormTopBar(title: String, onClose: () -> Unit) {
         modifier = Modifier
             .fillMaxWidth()
             .background(headerColor)
+            .snowflakes(rememberFestive())
             .statusBarsPadding()
             .padding(horizontal = 4.dp, vertical = 4.dp),
     ) {
@@ -825,7 +828,8 @@ private fun PreviewHeader(card: @Composable (Modifier) -> Unit) {
                 .fillMaxWidth()
                 .height(12.dp + cardHeight * 0.62f)
                 .clip(RoundedCornerShape(bottomStart = 32.dp, bottomEnd = 32.dp))
-                .background(headerColor),
+                .background(headerColor)
+                .snowflakes(rememberFestive()),
         )
         card(
             Modifier

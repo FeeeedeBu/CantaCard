@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Logo delle feste (ui.Festive): ic_logo con il cappello di Babbo Natale. Riquadro di 130 invece di
+     100, con ic_logo spostato di 15 al centro, così il cappello può uscire in alto: mostrato a 1,3 volte
+     la misura di ic_logo, la tessera resta identica e nello stesso punto. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="130"
+    android:viewportHeight="130">
+    <group
+        android:scaleX="0.135"
+        android:scaleY="0.135"
+        android:translateX="-19.51"
+        android:translateY="0">
+        <group
+            android:pivotX="626"
+            android:pivotY="481.5"
+            android:rotation="-8">
+            <path android:pathData="M395,285 H897 A60,60 0 0,1 957,345 V678 A60,60 0 0,1 897,738 H395 A60,60 0 0,1 335,678 V345 A60,60 0 0,1 395,285 Z" android:fillColor="#33000000" />
+            <path android:pathData="M375,255 H877 A60,60 0 0,1 937,315 V648 A60,60 0 0,1 877,708 H375 A60,60 0 0,1 315,648 V315 A60,60 0 0,1 375,255 Z" android:fillColor="#FFFFFF" android:strokeColor="#0B4F4A" android:strokeWidth="20" android:strokeLineJoin="round" />
+            <path android:pathData="M325,338 H927 V405 H325 Z" android:fillColor="#0B4F4A" />
+            <path android:pathData="M639,485 A99,99 0 1,0 646,610 A65,65 0 0,1 639,485 Z" android:fillColor="#FF7A59" />
+            <path android:pathData="M542,501 a15,15 0 1,0 30,0 a15,15 0 1,0 -30,0 Z" android:fillColor="#0B4F4A" />
+            <path android:pathData="M673,497 L741,462 M685,543 L757,538 M675,592 L742,622" android:strokeColor="#0B4F4A" android:strokeWidth="18" android:strokeLineCap="round" />
+            <!-- Cappello di Babbo Natale (grafica delle feste), sul bordo in alto della tessera. -->
+            <group
+                android:pivotX="480"
+                android:pivotY="260"
+                android:rotation="-10">
+                <path android:pathData="M350,250 C362,150 425,72 525,62 C605,55 668,98 698,158 C655,128 606,126 588,148 C604,178 616,214 616,250 Z" android:fillColor="#D7263D" android:strokeColor="#0B4F4A" android:strokeWidth="18" android:strokeLineJoin="round" />
+                <path android:pathData="M660,165 a40,40 0 1,0 80,0 a40,40 0 1,0 -80,0 Z" android:fillColor="#FFFFFF" android:strokeColor="#0B4F4A" android:strokeWidth="18" />
+                <path android:pathData="M358,222 H606 A36,36 0 0,1 642,258 A36,36 0 0,1 606,294 H358 A36,36 0 0,1 322,258 A36,36 0 0,1 358,222 Z" android:fillColor="#FFFFFF" android:strokeColor="#0B4F4A" android:strokeWidth="18" />
+            </group>
+        </group>
+    </group>
+</vector>

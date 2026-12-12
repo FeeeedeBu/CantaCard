@@ -44,6 +44,8 @@ import dev.cantacard.ui.edit.FormSection
 import dev.cantacard.ui.edit.sectionColor
 import dev.cantacard.ui.news.NewsDot
 import dev.cantacard.ui.headerColor
+import dev.cantacard.ui.rememberFestive
+import dev.cantacard.ui.snowflakes
 import dev.cantacard.ui.list.sortLabel
 import dev.cantacard.ui.list.whenText
 import java.text.NumberFormat
@@ -366,7 +368,8 @@ fun SettingsHeader(title: String, onBack: () -> Unit) {
         Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(bottomStart = 28.dp, bottomEnd = 28.dp))
-            .background(headerColor),
+            .background(headerColor)
+            .snowflakes(rememberFestive()),
     ) {
         Row(
             verticalAlignment = Alignment.CenterVertically,

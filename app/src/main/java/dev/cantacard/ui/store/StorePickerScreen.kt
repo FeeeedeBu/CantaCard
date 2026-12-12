@@ -65,6 +65,8 @@ import dev.cantacard.ui.SectionLabelStyle
 import dev.cantacard.ui.components.SearchField
 import dev.cantacard.ui.contentColorOn
 import dev.cantacard.ui.headerColor
+import dev.cantacard.ui.rememberFestive
+import dev.cantacard.ui.snowflakes
 import dev.cantacard.ui.lighten
 import kotlinx.coroutines.launch
 
@@ -199,7 +201,8 @@ private fun Header(
         Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(bottomStart = 28.dp, bottomEnd = 28.dp))
-            .background(headerColor),
+            .background(headerColor)
+            .snowflakes(rememberFestive()),
     ) {
         Column(
             Modifier
