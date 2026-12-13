@@ -1,5 +1,6 @@
 # Verifica dei siti delle catene candidate per il catalogo (dominio, tessera citata, colore
-# dell'icona): il report si legge nel riepilogo del run e nell'artifact, niente commit.
+# dell'icona) e misura delle icone che l'app scarica per i negozi del catalogo (icons.py): i report
+# si leggono nel riepilogo del run e negli artifact, niente commit.
 name: Verifica siti catene
 
 on:
@@ -25,3 +26,20 @@ jobs:
         with:
           name: site-check
           path: ${{ runner.temp }}/report.md
+
+  icons:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - run: pip install pillow
+      - run: |
+          python tools/sitecheck/icons.py catalog/stores.json "$RUNNER_TEMP/icons.md"
+          cat "$RUNNER_TEMP/icons.md" | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: site-icons
+          path: ${{ runner.temp }}/icons.md
