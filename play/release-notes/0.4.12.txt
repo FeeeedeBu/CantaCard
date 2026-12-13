@@ -1,0 +1,10 @@
+<it-IT>
+• Loghi più nitidi per Dok, Crai, Sacoph, Carpisa, Tezenis, Toys Center e altri negozi.
+• Sisa ha il suo logo (prima compariva quello di Sigma).
+• Quando un negozio cambia logo nel catalogo, l'app lo mostra subito.
+</it-IT>
+<en-US>
+• Sharper logos for Dok, Crai, Sacoph, Carpisa, Tezenis, Toys Center and other stores.
+• Sisa shows its own logo (Sigma's appeared before).
+• When a store's logo changes in the catalog, the app shows it right away.
+</en-US>

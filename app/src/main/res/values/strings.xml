@@ -360,6 +360,10 @@
     <string name="news_version">Versione %1$s</string>
     <string name="news_latest">Nuova</string>
     <string name="badge_new">Nuovo</string>
+    <string-array name="news_0_4_12">
+        <item>Loghi più nitidi: Dok, Crai, Sacoph, Carpisa, Tezenis, Toys Center e altri negozi hanno un logo più grande al posto della piccola icona del sito. Le tessere già salvate lo prendono da sole quando le apri.</item>
+        <item>Sisa: ora ha il suo logo (prima compariva quello di Sigma).</item>
+    </string-array>
     <string-array name="news_0_4_11">
         <item>Grafica delle feste: dall\'8 dicembre al 6 gennaio la faccina del logo mette il cappello di Babbo Natale e sulla lista scende la neve. Torna da sola ogni anno, senza aggiornamenti; la tessera in cassa resta com\'è.</item>
     </string-array>

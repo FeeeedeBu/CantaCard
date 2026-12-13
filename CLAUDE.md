@@ -205,7 +205,8 @@ Klarna e che spesso chiede aggiornamenti proprio alla cassa).
   modulo. Vedi "Loghi nella scelta del negozio" nelle decisioni. Informativa aggiornata (IT/EN).
 - Grafica delle feste (12/12/2026, idea della compagna dell'utente, versione portata a **0.4.11**
   (versionCode 22) con la voce in `News.entries`, note in `.github/release-notes/v0.4.11.md` e
-  `play/release-notes/0.4.11.txt`; **non ancora uscita né provata su emulatore o telefono**; si accende
+  `play/release-notes/0.4.11.txt`; **uscita il 12/12/2026** (pre-release su GitHub), **mai provata su
+  emulatore o telefono**; si accende
   e si spegne da sola ogni anno, senza aggiornamenti): dall'8 dicembre al 6 gennaio (data del telefono, `ui.Festive`) il logo
   dell'intestazione della lista ha il cappello di Babbo Natale **sulla faccia corallo**
   (`ic_logo_festive`, stessa misura di `ic_logo`; cappello disegnato dall'utente con ChatGPT, ricalcato in vettoriale e adattato alla faccia), sulla lista **scende la neve** (`ui.Snowfall`, sopra
@@ -490,8 +491,10 @@ CantaCard/
   Intimissimi, Sport85, Yves Rocher, Mondadori, Giunti al Punto, Original Marines. Gli indirizzi
   di Demandware e di Next.js (Tezenis, Motivi, Oltre, Stroili, Crai) contengono una versione che
   può cambiare: se non rispondono più, l'app torna alla ricerca automatica (rifare il controllo).
-- Logo del catalogo cambiato (13/12/2026, richiesta dell'utente, **non ancora uscito**, build e test
-  solo su Actions): prima un `icon` nuovo nel catalogo si vedeva nella scelta del negozio solo dopo
+- Logo del catalogo cambiato (13/12/2026, richiesta dell'utente; versione portata a **0.4.12**
+  (versionCode 23) con la voce in `News.entries` (loghi più nitidi e logo di Sisa), note in
+  `.github/release-notes/v0.4.12.md` e `play/release-notes/0.4.12.txt`; **non ancora uscita**, mai
+  provata su emulatore o telefono, build e test solo su Actions): prima un `icon` nuovo nel catalogo si vedeva nella scelta del negozio solo dopo
   i 30 giorni della cache. Ora `SiteIconCache` scrive accanto a ogni icona `<dominio>.webp.src` con
   l'indirizzo del logo del catalogo usato (vuoto = ricerca automatica; le copie senza `.src` contano
   come ricerca automatica): se il catalogo indica un logo diverso, la copia non è più recente e si
