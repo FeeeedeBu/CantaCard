@@ -22,7 +22,7 @@ Klarna e che spesso chiede aggiornamenti proprio alla cassa).
 - Fase 3 (aggiunta/scansione + modifica) completata: `EditCardActivity` (aggiungi e modifica),
   `scan.ScanActivity` (CameraX + ZXing, torcia, permesso chiesto solo lì), lettura da foto via
   Photo Picker. APK release 2,0 MB (CameraX è la parte più pesante del dex).
-- Fase 4 (catalogo) completata: `catalog/stores.json` (53 catene; ampliato a 81 con catene regionali, versione 3; a 95 nella versione 4; 96 nella versione 6; 100 nella versione 7; 101 nella versione 8; 102 nella versione 9; 146 nella versione 10; 154 voci nella versione 11, con 8 "Altre tessere"; versione 12 con il dominio di Sisa corretto), `StorePickerActivity` con ricerca
+- Fase 4 (catalogo) completata: `catalog/stores.json` (53 catene; ampliato a 81 con catene regionali, versione 3; a 95 nella versione 4; 96 nella versione 6; 100 nella versione 7; 101 nella versione 8; 102 nella versione 9; 146 nella versione 10; 154 voci nella versione 11, con 8 "Altre tessere"; versione 12 con il dominio di Sisa corretto; versione 13 con 11 loghi più grandi), `StorePickerActivity` con ricerca
   e "Altro negozio", negozio nel modulo (cambiabile), aggiornamento da GitHub. APK release 2,06 MB.
 - Fase 5 (immagini) completata: icona dal sito scaricata da sola alla scelta del negozio (+ "Aggiorna
   icona"), foto della tessera (`scan.PhotoActivity`) e galleria con ritaglio (`ui.edit.CropDialog`),
@@ -296,7 +296,8 @@ CantaCard/
 │                              # servito raw, MAI nell'APK
 ├── tools/
 │   ├── osm/                   # estrazione dei punti vendita da OSM (extract, match, check_places)
-│   └── sitecheck/             # verifica dei siti delle catene candidate per il catalogo
+│   └── sitecheck/             # verifica dei siti delle catene candidate (check.py) e misura delle
+│                              # icone dei negozi del catalogo (icons.py)
 ├── play/                      # Google Play: procedura (README), testi della scheda, grafica
 ├── .github/workflows/         # build.yml (test e build), osm-places.yml (il 2 e il 16, apre una PR),
 │                              # site-check.yml
@@ -377,7 +378,7 @@ CantaCard/
   prima della ricerca automatica; serve per i siti che dichiarano solo icone SVG. Bordi trasparenti
   tagliati e logo centrato su un quadrato trasparente (resta un'icona nel tondo bianco, non una foto).
   Stessa cache per dominio delle altre icone. Un indirizzo non valido viene ignorato (il test
-  `bundledCatalogIsValid` lo segnala). Oggi solo CTS (`cts_logo_350x100.png`, l'`og:image` del sito).
+  `bundledCatalogIsValid` lo segnala). Prima solo CTS (`cts_logo_350x100.png`, l'`og:image` del sito), dalla versione 13 altri 11 negozi.
   Le versioni dell'app prima della 0.1.6 ignorano il campo.
 - Incluso nell'APK; aggiornamento opzionale scaricando lo stesso file raw da questo repo GitHub.
   Si usa la copia con `version` più alta tra inclusa e scaricata; senza rete si usa sempre la copia locale.
@@ -475,6 +476,20 @@ CantaCard/
   di Sigma; `www.supersisa.com` risponde con le sue icone (`cropped-sisa-appicon-*`). Cambiando il
   dominio cambia anche la chiave della cache: le tessere Sisa con l'icona del sito si correggono da
   sole all'apertura (`SiteIconRefresher`), insieme al colore automatico.
+- Versione 13 (13/12/2026, richiesta dell'utente: icone a bassa definizione): `icon` per 11 negozi la
+  cui icona automatica era piccola (sotto 32 px) o media (32–95 px): Dok, Carpisa, Tezenis, Sacoph,
+  Crai, Happy Casa, Motivi, Oltre, Opportunity, Stroili (favicon 196 px: l'app prendeva quella da
+  48 px) e Toys Center (apple-touch 152 px invece di 60 px). Negozi trovati con
+  `tools/sitecheck/icons.py` (job "icons" del workflow "Verifica siti catene", avviato a mano: rifà
+  le scelte del fetcher per ogni negozio del catalogo e propone immagini del sito che possono fare
+  da logo); **ogni logo scelto guardandolo**, perché le immagini trovate in automatico sono spesso
+  banner o altri marchi (Unes "24 giorni vincenti", Esselunga "Olivia", Dok "Così Comodo", logo
+  bianco di Original Marines). Scartati: Despar e Iper (logo su server di terzi), Primigi (logo del
+  50° anniversario), Idromarket (logo insieme ad altri), Deichmann (striscia troppo sottile). Restano
+  con l'icona piccola, senza un logo sul sito: Esselunga, Despar, Penny, Tigros, Iper, Calzedonia,
+  Intimissimi, Sport85, Yves Rocher, Mondadori, Giunti al Punto, Original Marines. Gli indirizzi
+  di Demandware e di Next.js (Tezenis, Motivi, Oltre, Stroili, Crai) contengono una versione che
+  può cambiare: se non rispondono più, l'app torna alla ricerca automatica (rifare il controllo).
 - Stato attuale: `format` vuoto per tutti i negozi (nessuno certo; vale quello scansionato); solo la
   tessera sanitaria ha `CODE_39`. `domain` vuoto per
   Maxi Zoo (confluita in Arcaplanet, sito che non risponde) ed Esso (in Italia nessun sito; la
