@@ -43,20 +43,21 @@ class StoreLogos(private val context: Context, private val icons: SiteIconCache)
     fun file(store: Store): File? = domain(store)?.let(icons::file)
 
     /**
-     * Logo di [store] recente: dalla cache se ha meno di 30 giorni, altrimenti scaricato dal sito
+     * Logo di [store] recente: dalla cache se ha meno di 30 giorni ed è stato scaricato con il logo
+     * che il catalogo indica ora (campo `icon`), altrimenti scaricato dal sito
      * (se il download è acceso e il sito non ha fallito da poco). `null` se non c'è o non serve
      * scaricarlo: chi chiama mostra intanto la copia vecchia, se c'è.
      */
     suspend fun fetch(store: Store): File? = withContext(Dispatchers.IO) {
         val domain = domain(store) ?: return@withContext null
-        fresh(domain)?.let { return@withContext it }
+        icons.fresh(domain, store.icon)?.let { return@withContext it }
         if (!_enabled.value) return@withContext null
         if (System.currentTimeMillis() < prefs.getLong(domain, 0L)) return@withContext null
         semaphore.withPermit {
             // Nel frattempo può averlo scaricato un'altra riga (stesso dominio) o il modulo.
-            fresh(domain)?.let { return@withPermit it }
+            icons.fresh(domain, store.icon)?.let { return@withPermit it }
             icons.get(domain, iconUrl = store.icon)
-            val file = fresh(domain)
+            val file = icons.fresh(domain, store.icon)
             if (file == null) {
                 prefs.edit().putLong(domain, System.currentTimeMillis() + RETRY_MS).apply()
             } else if (prefs.contains(domain)) {
@@ -65,9 +66,6 @@ class StoreLogos(private val context: Context, private val icons: SiteIconCache)
             file
         }
     }
-
-    private fun fresh(domain: String): File? =
-        icons.cached(domain)?.takeIf { SiteIconCache.isFresh(it.lastModified(), System.currentTimeMillis()) }
 
     private fun domain(store: Store): String? =
         store.domain?.trim()?.takeIf { it.isNotEmpty() && store.symbol == null }

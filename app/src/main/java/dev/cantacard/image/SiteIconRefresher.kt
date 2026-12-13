@@ -29,6 +29,8 @@ import java.util.concurrent.TimeUnit
  *   ancora senza immagine; mai le foto né le immagini scelte a mano. Le tessere salvate prima della
  *   0.4.3 non hanno il segno: la loro icona conta come scaricata se è uguale alla copia nella cache
  *   delle icone ([SiteIconCache]), altrimenti resta com'è.
+ * - Se il catalogo cambia il logo del negozio (campo `icon`), si riscarica alla prima apertura,
+ *   senza aspettare la settimana ([SiteIconCache.sameSource]).
  * - Con l'icona nuova anche il colore automatico segue il logo; uno scelto a mano resta.
  */
 class SiteIconRefresher(
@@ -60,7 +62,11 @@ class SiteIconRefresher(
         val store = catalog.catalog.filterNotNull().first().find(card.storeId) ?: return
         val domain = store.domain?.trim()?.takeIf { it.isNotEmpty() } ?: return
         val now = clock()
-        if (!isDue(prefs.getLong(domain, 0L), now)) return
+        // Logo del catalogo cambiato (campo `icon`): si riscarica subito, senza aspettare la
+        // settimana, ma una volta sola per indirizzo (se il sito non risponde vale il giorno di attesa).
+        val iconKey = ICON_KEY_PREFIX + domain
+        val newLogo = !icons.sameSource(domain, store.icon) && prefs.getString(iconKey, null) != store.icon.orEmpty()
+        if (!newLogo && !isDue(prefs.getLong(domain, 0L), now)) return
 
         // Tessere del negozio da aggiornare, decise prima di scaricare: dopo, la cache è già nuova.
         val cached by lazy { icons.cached(domain)?.let(Bitmaps::decodeFile) }
@@ -68,7 +74,10 @@ class SiteIconRefresher(
         if (targets.isEmpty()) return
 
         val file = icons.get(domain, refresh = true, iconUrl = store.icon)
-        prefs.edit().putLong(domain, nextAttempt(now, success = file != null)).apply()
+        prefs.edit()
+            .putLong(domain, nextAttempt(now, success = file != null))
+            .putString(iconKey, store.icon.orEmpty())
+            .apply()
         val fresh = file?.let(Bitmaps::decodeFile) ?: return
         if (ImageStore.isPhoto(fresh.width, fresh.height)) return
         targets.forEach { apply(it, store, file, fresh) }
@@ -123,6 +132,9 @@ class SiteIconRefresher(
 
     companion object {
         private const val TAG = "SiteIconRefresher"
+
+        /** Chiave del logo del catalogo già provato per un dominio (le altre chiavi sono i domini). */
+        private const val ICON_KEY_PREFIX = "icon:"
 
         val SUCCESS_INTERVAL_MS: Long = TimeUnit.DAYS.toMillis(7)
         val FAILURE_INTERVAL_MS: Long = TimeUnit.DAYS.toMillis(1)
