@@ -490,6 +490,16 @@ CantaCard/
   Intimissimi, Sport85, Yves Rocher, Mondadori, Giunti al Punto, Original Marines. Gli indirizzi
   di Demandware e di Next.js (Tezenis, Motivi, Oltre, Stroili, Crai) contengono una versione che
   può cambiare: se non rispondono più, l'app torna alla ricerca automatica (rifare il controllo).
+- Logo del catalogo cambiato (13/12/2026, richiesta dell'utente, **non ancora uscito**, build e test
+  solo su Actions): prima un `icon` nuovo nel catalogo si vedeva nella scelta del negozio solo dopo
+  i 30 giorni della cache. Ora `SiteIconCache` scrive accanto a ogni icona `<dominio>.webp.src` con
+  l'indirizzo del logo del catalogo usato (vuoto = ricerca automatica; le copie senza `.src` contano
+  come ricerca automatica): se il catalogo indica un logo diverso, la copia non è più recente e si
+  riscarica (`SiteIconCache.fresh`/`sameSource`, usati da `StoreLogos` e dal modulo). Anche
+  `SiteIconRefresher` all'apertura di una tessera riscarica subito, senza aspettare la settimana, ma
+  **una volta sola per indirizzo** (chiave `icon:<dominio>` nelle preferenze `site_icon_refresh`), così
+  un logo che non risponde non fa riprovare a ogni apertura. Vale anche al contrario (logo tolto dal
+  catalogo). Nessun permesso, connessione o dato nuovo: l'informativa non cambia.
 - Stato attuale: `format` vuoto per tutti i negozi (nessuno certo; vale quello scansionato); solo la
   tessera sanitaria ha `CODE_39`. `domain` vuoto per
   Maxi Zoo (confluita in Arcaplanet, sito che non risponde) ed Esso (in Italia nessun sito; la
