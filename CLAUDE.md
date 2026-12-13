@@ -22,7 +22,7 @@ Klarna e che spesso chiede aggiornamenti proprio alla cassa).
 - Fase 3 (aggiunta/scansione + modifica) completata: `EditCardActivity` (aggiungi e modifica),
   `scan.ScanActivity` (CameraX + ZXing, torcia, permesso chiesto solo lì), lettura da foto via
   Photo Picker. APK release 2,0 MB (CameraX è la parte più pesante del dex).
-- Fase 4 (catalogo) completata: `catalog/stores.json` (53 catene; ampliato a 81 con catene regionali, versione 3; a 95 nella versione 4; 96 nella versione 6; 100 nella versione 7; 101 nella versione 8; 102 nella versione 9; 146 nella versione 10; 154 voci nella versione 11, con 8 "Altre tessere"), `StorePickerActivity` con ricerca
+- Fase 4 (catalogo) completata: `catalog/stores.json` (53 catene; ampliato a 81 con catene regionali, versione 3; a 95 nella versione 4; 96 nella versione 6; 100 nella versione 7; 101 nella versione 8; 102 nella versione 9; 146 nella versione 10; 154 voci nella versione 11, con 8 "Altre tessere"; versione 12 con il dominio di Sisa corretto), `StorePickerActivity` con ricerca
   e "Altro negozio", negozio nel modulo (cambiabile), aggiornamento da GitHub. APK release 2,06 MB.
 - Fase 5 (immagini) completata: icona dal sito scaricata da sola alla scelta del negozio (+ "Aggiorna
   icona"), foto della tessera (`scan.PhotoActivity`) e galleria con ritaglio (`ui.edit.CropDialog`),
@@ -469,6 +469,12 @@ CantaCard/
   l'iniziale; `bundledCatalogIsValid` controlla che quelli del catalogo siano inclusi. Colore della
   tessera sanitaria **celeste `#3591D5`** (scelta dell'utente, come la tessera vera; verde
   `#2E7D32` in `formerColors`).
+- Versione 12 (13/12/2026, segnalazione dell'utente: Sisa mostrava il logo di Sigma): dominio di Sisa
+  portato a `www.supersisa.com`. Il dominio nudo `supersisa.com` reindirizza (301) a
+  `www.supersigma.com`, anche per `/favicon.ico`, e il fetcher seguiva il redirect scaricando l'icona
+  di Sigma; `www.supersisa.com` risponde con le sue icone (`cropped-sisa-appicon-*`). Cambiando il
+  dominio cambia anche la chiave della cache: le tessere Sisa con l'icona del sito si correggono da
+  sole all'apertura (`SiteIconRefresher`), insieme al colore automatico.
 - Stato attuale: `format` vuoto per tutti i negozi (nessuno certo; vale quello scansionato); solo la
   tessera sanitaria ha `CODE_39`. `domain` vuoto per
   Maxi Zoo (confluita in Arcaplanet, sito che non risponde) ed Esso (in Italia nessun sito; la
