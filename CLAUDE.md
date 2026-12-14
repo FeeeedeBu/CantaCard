@@ -22,7 +22,7 @@ Klarna e che spesso chiede aggiornamenti proprio alla cassa).
 - Fase 3 (aggiunta/scansione + modifica) completata: `EditCardActivity` (aggiungi e modifica),
   `scan.ScanActivity` (CameraX + ZXing, torcia, permesso chiesto solo lì), lettura da foto via
   Photo Picker. APK release 2,0 MB (CameraX è la parte più pesante del dex).
-- Fase 4 (catalogo) completata: `catalog/stores.json` (53 catene; ampliato a 81 con catene regionali, versione 3; a 95 nella versione 4; 96 nella versione 6; 100 nella versione 7; 101 nella versione 8; 102 nella versione 9; 146 nella versione 10; 154 voci nella versione 11, con 8 "Altre tessere"; versione 12 con il dominio di Sisa corretto; versione 13 con 11 loghi più grandi), `StorePickerActivity` con ricerca
+- Fase 4 (catalogo) completata: `catalog/stores.json` (53 catene; ampliato a 81 con catene regionali, versione 3; a 95 nella versione 4; 96 nella versione 6; 100 nella versione 7; 101 nella versione 8; 102 nella versione 9; 146 nella versione 10; 154 voci nella versione 11, con 8 "Altre tessere"; versione 12 con il dominio di Sisa corretto; versione 13 con 11 loghi più grandi; versione 14 con 5 loghi da siti Shopify), `StorePickerActivity` con ricerca
   e "Altro negozio", negozio nel modulo (cambiabile), aggiornamento da GitHub. APK release 2,06 MB.
 - Fase 5 (immagini) completata: icona dal sito scaricata da sola alla scelta del negozio (+ "Aggiorna
   icona"), foto della tessera (`scan.PhotoActivity`) e galleria con ritaglio (`ui.edit.CropDialog`),
@@ -386,7 +386,7 @@ CantaCard/
   prima della ricerca automatica; serve per i siti che dichiarano solo icone SVG. Bordi trasparenti
   tagliati e logo centrato su un quadrato trasparente (resta un'icona nel tondo bianco, non una foto).
   Stessa cache per dominio delle altre icone. Un indirizzo non valido viene ignorato (il test
-  `bundledCatalogIsValid` lo segnala). Prima solo CTS (`cts_logo_350x100.png`, l'`og:image` del sito), dalla versione 13 altri 11 negozi.
+  `bundledCatalogIsValid` lo segnala). Prima solo CTS (`cts_logo_350x100.png`, l'`og:image` del sito), dalla versione 13 altri 11 negozi, dalla 14 altri 5.
   Le versioni dell'app prima della 0.1.6 ignorano il campo.
 - Incluso nell'APK; aggiornamento opzionale scaricando lo stesso file raw da questo repo GitHub.
   Si usa la copia con `version` più alta tra inclusa e scaricata; senza rete si usa sempre la copia locale.
@@ -498,10 +498,22 @@ CantaCard/
   Intimissimi, Sport85, Yves Rocher, Mondadori, Giunti al Punto, Original Marines. Gli indirizzi
   di Demandware e di Next.js (Tezenis, Motivi, Oltre, Stroili, Crai) contengono una versione che
   può cambiare: se non rispondono più, l'app torna alla ricerca automatica (rifare il controllo).
+- Versione 14 (14/12/2026, richiesta dell'utente): `icon` per 5 negozi con il sito su **Shopify**
+  (immagini in `/cdn/shop/files/`, sul dominio del negozio). Il server delle immagini di Shopify
+  ridimensiona su richiesta (`width=N`, mai oltre l'originale) e converte gli SVG in PNG
+  (`format=png`): Terranova (icona "TRN", `width=256`, prima 32 px), Wycon ("W", 200 px, prima 32),
+  Flying Tiger (scritta "flying tiger copenhagen" dall'SVG; scelta tra scritta e "t" con gli occhi
+  fatta da noi, l'utente non ha indicato preferenze), Benetton (riquadro verde dall'SVG) e Dan John
+  (scritta dall'SVG). Restano senza un logo usabile: solo SVG su siti non Shopify (Esselunga, Penny,
+  Sport85, Yves Rocher, IKEA, Kasanova, Thun: servirebbe una libreria SVG, ~100 KB, non decisa),
+  solo icona piccola (Tigros, Calzedonia, Mondadori, Giunti al Punto, Yamamay, Decò), logo su
+  server di terzi (Iper, Despar), solo logo bianco (Original Marines), icone dichiarate ma
+  inesistenti (Pam, 404). Idea per l'app, non fatta: per gli indirizzi `/cdn/shop/` chiedere
+  `width=256` al posto della copia piccola dichiarata, tornando all'indirizzo originale se non risponde.
 - Logo del catalogo cambiato (13/12/2026, richiesta dell'utente; versione portata a **0.4.12**
   (versionCode 23) con la voce in `News.entries` (loghi più nitidi e logo di Sisa), note in
-  `.github/release-notes/v0.4.12.md` e `play/release-notes/0.4.12.txt`; **non ancora uscita**, mai
-  provata su emulatore o telefono, build e test solo su Actions): prima un `icon` nuovo nel catalogo si vedeva nella scelta del negozio solo dopo
+  `.github/release-notes/v0.4.12.md` e `play/release-notes/0.4.12.txt`; **uscita il 13/12/2026**
+  (pre-release su GitHub e AAB per il test chiuso), mai provata su emulatore o telefono, build e test solo su Actions): prima un `icon` nuovo nel catalogo si vedeva nella scelta del negozio solo dopo
   i 30 giorni della cache. Ora `SiteIconCache` scrive accanto a ogni icona `<dominio>.webp.src` con
   l'indirizzo del logo del catalogo usato (vuoto = ricerca automatica; le copie senza `.src` contano
   come ricerca automatica): se il catalogo indica un logo diverso, la copia non è più recente e si

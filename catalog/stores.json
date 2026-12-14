@@ -1,5 +1,5 @@
 {
-  "version": 13,
+  "version": 14,
   "stores": [
     {"id": "esselunga", "name": "Esselunga", "aliases": ["Fidaty"], "domain": "esselunga.it", "color": "#E22D33", "formerColors": ["#005CA9"], "format": "", "countries": ["IT"]},
     {"id": "conad", "name": "Conad", "aliases": ["Carta Insieme", "Conad Superstore", "Spazio Conad"], "domain": "conad.it", "color": "#E2001A", "format": "", "countries": ["IT"]},
@@ -59,7 +59,7 @@
     {"id": "marionnaud", "name": "Marionnaud", "aliases": [], "domain": "marionnaud.it", "color": "#1A1A1A", "format": "", "countries": ["IT"]},
     {"id": "caddys", "name": "Caddy's", "aliases": ["Caddys"], "domain": "caddys.it", "color": "#013CA6", "format": "", "countries": ["IT"]},
     {"id": "erbolario", "name": "L'Erbolario", "aliases": ["Erbolario"], "domain": "erbolario.com", "color": "#34543A", "format": "", "countries": ["IT"]},
-    {"id": "wycon", "name": "Wycon", "aliases": ["Wycon Cosmetics"], "domain": "wyconcosmetics.com", "color": "#37474F", "format": "", "countries": ["IT"]},
+    {"id": "wycon", "name": "Wycon", "aliases": ["Wycon Cosmetics"], "domain": "wyconcosmetics.com", "color": "#37474F", "format": "", "countries": ["IT"], "icon": "https://www.wyconcosmetics.com/cdn/shop/files/W_NEW_LOGO.png?v=1781685098&width=256"},
 
     {"id": "mediaworld", "name": "MediaWorld", "aliases": ["Media World"], "domain": "mediaworld.it", "color": "#DF0000", "format": "", "countries": ["IT"]},
     {"id": "unieuro", "name": "Unieuro", "aliases": [], "domain": "unieuro.it", "color": "#FF9933", "formerColors": ["#E2001A"], "format": "", "countries": ["IT"]},
@@ -77,11 +77,11 @@
     {"id": "intimissimi", "name": "Intimissimi", "aliases": [], "domain": "intimissimi.com", "color": "#2B2B2B", "format": "", "countries": ["IT"]},
     {"id": "tezenis", "name": "Tezenis", "aliases": [], "domain": "tezenis.com", "color": "#111111", "formerColors": ["#E5007D"], "format": "", "countries": ["IT"], "icon": "https://www.tezenis.com/on/demandware.static/-/Library-Sites-TezenisContentLibrary/default/dw112fcaa7/logo-default.png"},
     {"id": "piazzaitalia", "name": "Piazza Italia", "aliases": [], "domain": "piazzaitalia.it", "color": "#A5D100", "format": "", "countries": ["IT"]},
-    {"id": "terranova", "name": "Terranova", "aliases": [], "domain": "terranovastyle.com", "color": "#1A1A1A", "format": "", "countries": ["IT"]},
+    {"id": "terranova", "name": "Terranova", "aliases": [], "domain": "terranovastyle.com", "color": "#1A1A1A", "format": "", "countries": ["IT"], "icon": "https://www.terranovastyle.com/cdn/shop/files/favicon-n.png?v=1758025452&width=256"},
     {"id": "conbipel", "name": "Conbipel", "aliases": ["Con Te Card"], "domain": "conbipel.com", "color": "#111111", "formerColors": ["#C20000"], "format": "", "countries": ["IT"]},
     {"id": "nuvolari", "name": "Nuvolari", "aliases": [], "domain": "nuvolari.biz", "color": "#141414", "format": "", "countries": ["IT"]},
     {"id": "stroili", "name": "Stroili", "aliases": ["Stroili Oro"], "domain": "stroilioro.com", "color": "#BA1632", "format": "", "countries": ["IT"], "icon": "https://www.stroilioro.com/on/demandware.static/Sites-ST-COM-Site/-/default/dw08dc2b3d/images/favicons/favicon-196x196.png"},
-    {"id": "benetton", "name": "Benetton", "aliases": ["United Colors of Benetton"], "domain": "benetton.com", "color": "#00A651", "format": "", "countries": ["IT"]},
+    {"id": "benetton", "name": "Benetton", "aliases": ["United Colors of Benetton"], "domain": "benetton.com", "color": "#00A651", "format": "", "countries": ["IT"], "icon": "https://world.benetton.com/cdn/shop/files/benetton_logo_primary.svg?v=1772541710&width=512&format=png"},
     {"id": "kiabi", "name": "Kiabi", "aliases": [], "domain": "kiabi.it", "color": "#37474F", "format": "", "countries": ["IT"]},
     {"id": "yamamay", "name": "Yamamay", "aliases": [], "domain": "yamamay.com", "color": "#E1083E", "format": "", "countries": ["IT"]},
     {"id": "prenatal", "name": "Prénatal", "aliases": ["Prenatal"], "domain": "prenatal.com", "color": "#E71E6E", "format": "", "countries": ["IT"]},
@@ -101,7 +101,7 @@
     {"id": "luisaspagnoli", "name": "Luisa Spagnoli", "aliases": [], "domain": "luisaspagnoli.com", "color": "#37474F", "format": "", "countries": ["IT"]},
     {"id": "motivi", "name": "Motivi", "aliases": [], "domain": "motivi.com", "color": "#37474F", "format": "", "countries": ["IT"], "icon": "https://www.motivi.com/on/demandware.static/Sites-motivi_global-Site/-/default/dwf630996b/images/logo-pinned.png"},
     {"id": "oltre", "name": "Oltre", "aliases": [], "domain": "oltre.com", "color": "#37474F", "format": "", "countries": ["IT"], "icon": "https://www.oltre.com/on/demandware.static/Sites-oltre_global-Site/-/default/dw3338b8a1/images/logo-pinned.png"},
-    {"id": "danjohn", "name": "Dan John", "aliases": [], "domain": "danjohn.com", "color": "#37474F", "format": "", "countries": ["IT"]},
+    {"id": "danjohn", "name": "Dan John", "aliases": [], "domain": "danjohn.com", "color": "#37474F", "format": "", "countries": ["IT"], "icon": "https://danjohn.com/cdn/shop/files/LogoNero-ezgif.com-gif-maker.svg?v=1778656591&width=512&format=png"},
     {"id": "calliope", "name": "Calliope", "aliases": [], "domain": "calliope.style", "color": "#37474F", "format": "", "countries": ["IT"]},
     {"id": "nkd", "name": "NKD", "aliases": [], "domain": "nkd.com", "color": "#DF282C", "format": "", "countries": ["IT"]},
     {"id": "goldenpoint", "name": "Goldenpoint", "aliases": ["Golden Point"], "domain": "goldenpoint.com", "color": "#37474F", "format": "", "countries": ["IT"]},
@@ -135,7 +135,7 @@
     {"id": "bricook", "name": "Brico OK", "aliases": ["Bricook"], "domain": "bricook.it", "color": "#37474F", "format": "", "countries": ["IT"]},
     {"id": "thun", "name": "Thun", "aliases": ["Thun Lovers"], "domain": "thun.com", "color": "#008F9D", "format": "", "countries": ["IT"]},
     {"id": "happycasa", "name": "Happy Casa", "aliases": ["Happy Casa Store"], "domain": "happycasastore.it", "color": "#044078", "format": "", "countries": ["IT"], "icon": "https://shop.happycasastore.it/cdn/shop/files/Logo_HCS_e2df2425-5747-4fbc-bedc-6c6f4897f312.jpg?v=1622541066"},
-    {"id": "flyingtiger", "name": "Flying Tiger Copenhagen", "aliases": ["Flying Tiger"], "domain": "flyingtiger.com", "color": "#37474F", "format": "", "countries": ["IT"]},
+    {"id": "flyingtiger", "name": "Flying Tiger Copenhagen", "aliases": ["Flying Tiger"], "domain": "flyingtiger.com", "color": "#37474F", "format": "", "countries": ["IT"], "icon": "https://flyingtiger.com/cdn/shop/files/logo.svg?v=1676482359&width=512&format=png"},
     {"id": "tedi", "name": "TEDi", "aliases": [], "domain": "tedi.com", "color": "#0477BA", "format": "", "countries": ["IT"]},
     {"id": "pepco", "name": "Pepco", "aliases": [], "domain": "pepco.it", "color": "#0B71D7", "format": "", "countries": ["IT"]},
 
