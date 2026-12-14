@@ -1,0 +1,8 @@
+<it-IT>
+• Cappelli di Natale: durante le feste ogni tessera della lista ha il suo cappello sull'angolo, scelto tra sei diversi.
+• Dal 7 gennaio la lista torna com'era, da sola. La schermata della tessera in cassa non cambia.
+</it-IT>
+<en-US>
+• Christmas hats: during the holidays every card in the list wears a hat on its corner, picked from six different ones.
+• From January 7 the list goes back to normal by itself. The card screen you show at the checkout stays the same.
+</en-US>
