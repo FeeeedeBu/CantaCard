@@ -110,7 +110,7 @@ Klarna e che spesso chiede aggiornamenti proprio alla cassa).
   sessione cloud; da rendere pubblico e pubblicare con Pages dal branch `main`, cartella radice, a
   cura dell'utente) con una pagina che ha i dati strutturati `WebSite` `"name": "CantaCard"`, le icone
   (`favicon.ico`, `icon.svg`, `icon-192.png`, `apple-touch-icon.png`, dal logo su fondo `#0F766E`), i
-  link al sito IT/EN e `robots.txt` con la sitemap. È anche il posto per un futuro
+  link al sito IT/EN e `robots.txt` con le due sitemap. La radice resta di CantaCard (scelta dell'utente, anche se in futuro ci saranno altre app: nome e icona valgono per tutto l'host); la sottopagina indicizzata `/apps/` elenca le app e dove scaricarle (sitemap della radice). È anche il posto per un futuro
   `/.well-known/assetlinks.json`.
 - Google Play (08/12/2026, richiesta dell'utente, **in corso**): account sviluppatore personale
   `LoLler111` (non commerciante, email pubblica `cantacard.app@gmail.com`; Google mostra
