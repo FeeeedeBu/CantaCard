@@ -401,6 +401,10 @@ CantaCard/
   Stessa cache per dominio delle altre icone. Un indirizzo non valido viene ignorato (il test
   `bundledCatalogIsValid` lo segnala). Prima solo CTS (`cts_logo_350x100.png`, l'`og:image` del sito), dalla versione 13 altri 11 negozi, dalla 14 altri 5.
   Le versioni dell'app prima della 0.1.6 ignorano il campo.
+  Un `.svg` è accettato solo se l'indirizzo chiede la conversione (`format=png`/`jpg`/`webp`, come
+  Shopify: Benetton, Dan John, Flying Tiger), dalla 0.4.13; prima l'app li scartava. I test dichiarano
+  `catalog/stores.json` come input (in `app/build.gradle.kts`): prima un catalogo cambiato non
+  rifaceva i test (presi dalla cache), così il catalogo versione 14 era passato su main con il test rotto.
 - Incluso nell'APK; aggiornamento opzionale scaricando lo stesso file raw da questo repo GitHub.
   Si usa la copia con `version` più alta tra inclusa e scaricata; senza rete si usa sempre la copia locale.
 - Prima versione: 40–50 catene italiane (supermercati, profumerie, elettronica, abbigliamento,

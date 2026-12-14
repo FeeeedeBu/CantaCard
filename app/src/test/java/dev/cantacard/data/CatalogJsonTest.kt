@@ -180,6 +180,11 @@ class CatalogJsonTest {
         assertNull(CatalogJson.iconOrNull("https://www.google.com/s2/favicons?domain=ctssupermercati.it", "ctssupermercati.it"))
         assertNull(CatalogJson.iconOrNull("https://evilctssupermercati.it/logo.png", "ctssupermercati.it"))
         assertNull(CatalogJson.iconOrNull("https://www.ctssupermercati.it/logo.svg", "ctssupermercati.it"))
+        // SVG convertito dal sito (Shopify): arriva un PNG.
+        val shopify = "https://world.benetton.com/cdn/shop/files/logo.svg?v=1&width=512&format=png"
+        assertEquals(shopify, CatalogJson.iconOrNull(shopify, "benetton.com"))
+        assertNull(CatalogJson.iconOrNull("https://world.benetton.com/cdn/shop/files/logo.svg?v=1&width=512", "benetton.com"))
+        assertNull(CatalogJson.iconOrNull("https://world.benetton.com/cdn/shop/files/logo.svg?format=svg", "benetton.com"))
         assertNull(CatalogJson.iconOrNull(ok, null))
         assertNull(CatalogJson.iconOrNull("non un indirizzo", "ctssupermercati.it"))
     }

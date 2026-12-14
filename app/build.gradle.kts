@@ -134,3 +134,12 @@ dependencies {
     testImplementation(libs.junit)
     testImplementation(libs.org.json)
 }
+
+// CatalogJsonTest legge ../catalog/stores.json, che Gradle non vede tra gli input dei test: senza
+// questa riga, con un catalogo cambiato i test venivano presi dalla cache (successo del 14/12/2026
+// su main, catalogo versione 14 con tre icone scartate e build comunque verde).
+tasks.withType<Test>().configureEach {
+    inputs.file(rootProject.file("catalog/stores.json"))
+        .withPropertyName("catalog")
+        .withPathSensitivity(PathSensitivity.RELATIVE)
+}
