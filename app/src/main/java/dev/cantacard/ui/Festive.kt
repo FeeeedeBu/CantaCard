@@ -1,5 +1,6 @@
 package dev.cantacard.ui
 
+import android.content.res.Resources
 import android.provider.Settings
 import androidx.compose.foundation.Canvas
 import androidx.compose.runtime.Composable
@@ -11,21 +12,29 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.FilterQuality
+import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.imageResource
+import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
+import dev.cantacard.R
 import java.time.LocalDate
 import kotlin.math.PI
 import kotlin.math.cos
+import kotlin.math.roundToInt
 import kotlin.math.sin
 import kotlin.random.Random
 
 /**
  * Grafica delle feste: dall'8 dicembre (Immacolata) al 6 gennaio (Epifania) il logo della lista ha
  * il cappello di Babbo Natale sulla faccia, sulla lista scende la neve ([Snowfall]) e le altre
- * intestazioni verdi hanno qualche fiocco fermo ([snowflakes]). Per tutti, senza impostazioni
+ * intestazioni verdi hanno qualche fiocco fermo ([snowflakes]); le tessere della lista hanno un
+ * cappello sull'angolo ([FestiveHats]). Per tutti, senza impostazioni
  * (scelte dell'utente del 12/12/2026); conta la data del telefono, niente rete. Mai nella schermata
  * della tessera (il codice deve leggersi bene in cassa), in widget, scorciatoie o icona dell'app.
  */
@@ -152,3 +161,54 @@ fun Snowfall(modifier: Modifier = Modifier) {
 }
 
 private const val FRAME_NANOS = 33_000_000L
+
+/**
+ * Cappelli sulle tessere della lista: sei cappelli cartoon diversi (disegno scelto dall'utente, ritagliato
+ * in WebP con la trasparenza, ~53 KB in tutto), tutti con la stessa forma e allineati allo stesso modo rispetto
+ * all'angolo della tessera, così si disegnano con le stesse misure. Letti una volta sola, alla prima
+ * tessera del periodo delle feste.
+ */
+object FestiveHats {
+    private val ids = intArrayOf(
+        R.drawable.festive_hat_1,
+        R.drawable.festive_hat_2,
+        R.drawable.festive_hat_3,
+        R.drawable.festive_hat_4,
+        R.drawable.festive_hat_5,
+        R.drawable.festive_hat_6,
+    )
+
+    @Volatile private var images: List<ImageBitmap>? = null
+
+    fun load(resources: Resources): List<ImageBitmap> =
+        images ?: ids.map { ImageBitmap.imageResource(resources, it) }.also { images = it }
+
+    /** Cappello di una tessera: a caso, ma sempre lo stesso per la stessa tessera. */
+    fun forCard(hats: List<ImageBitmap>, cardId: String): ImageBitmap = hats[Math.floorMod(cardId.hashCode(), hats.size)]
+
+    /**
+     * Larghezza del cappello rispetto alla tessera, con un massimo per le tessere grandi (tablet). Nel
+     * disegno era metà tessera: sul telefono usciva dallo schermo e copriva la tessera accanto.
+     */
+    const val WIDTH = 0.32f
+    val MAX_WIDTH = 60.dp
+
+    /**
+     * Quanto esce dall'angolo, in frazioni della larghezza del cappello (~16 dp su una tessera di 180 dp,
+     * meno del margine laterale della griglia e dello spazio tra le tessere durante le feste).
+     */
+    const val LEFT = -0.27f
+    const val TOP = -0.265f
+}
+
+/** Disegna [hat] a cavallo dell'angolo in alto a sinistra, fuori dal ritaglio della tessera. */
+fun DrawScope.drawFestiveHat(hat: ImageBitmap) {
+    val width = minOf(size.width * FestiveHats.WIDTH, FestiveHats.MAX_WIDTH.toPx())
+    val height = width * hat.height / hat.width
+    drawImage(
+        image = hat,
+        dstOffset = IntOffset((width * FestiveHats.LEFT).roundToInt(), (width * FestiveHats.TOP).roundToInt()),
+        dstSize = IntSize(width.roundToInt(), height.roundToInt()),
+        filterQuality = FilterQuality.Medium,
+    )
+}

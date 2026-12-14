@@ -53,12 +53,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.draw.shadow
-import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.drawscope.ContentDrawScope
-import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
@@ -99,8 +95,10 @@ import dev.cantacard.ui.components.CARD_RATIO
 import dev.cantacard.ui.components.CardArt
 import dev.cantacard.ui.components.SearchField
 import dev.cantacard.ui.headerColor
-import dev.cantacard.ui.rememberFestive
+import dev.cantacard.ui.FestiveHats
 import dev.cantacard.ui.Snowfall
+import dev.cantacard.ui.drawFestiveHat
+import dev.cantacard.ui.rememberFestive
 import dev.cantacard.update.AppRelease
 
 @Composable
@@ -503,12 +501,19 @@ private fun CardGrid(
         }
         if (hasNearby && atTop) gridState.requestScrollToItem(0)
     }
+    // Con i cappelli delle feste più spazio sopra le tessere, perché non tocchino la riga di sopra.
+    val festive = rememberFestive()
     LazyVerticalGrid(
         columns = GridCells.Adaptive(minSize = 150.dp),
         state = gridState,
-        contentPadding = PaddingValues(start = GRID_SIDE_PADDING, end = GRID_SIDE_PADDING, top = 8.dp, bottom = 112.dp),
-        horizontalArrangement = Arrangement.spacedBy(14.dp),
-        verticalArrangement = Arrangement.spacedBy(14.dp),
+        contentPadding = PaddingValues(
+            start = GRID_SIDE_PADDING,
+            end = GRID_SIDE_PADDING,
+            top = if (festive) 22.dp else 8.dp,
+            bottom = 112.dp,
+        ),
+        horizontalArrangement = Arrangement.spacedBy(if (festive) 18.dp else 14.dp),
+        verticalArrangement = Arrangement.spacedBy(if (festive) 22.dp else 14.dp),
         modifier = Modifier
             .fillMaxSize()
             .navigationBarsPadding()
@@ -614,9 +619,11 @@ private fun NearbyCardsRow(
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
+        // Con i cappelli delle feste più spazio sopra e tra le tessere: la riga taglia ciò che esce dai bordi.
+        val festive = rememberFestive()
         LazyRow(
-            horizontalArrangement = Arrangement.spacedBy(12.dp),
-            contentPadding = PaddingValues(horizontal = 16.dp),
+            horizontalArrangement = Arrangement.spacedBy(if (festive) 18.dp else 12.dp),
+            contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = if (festive) 14.dp else 0.dp),
             modifier = Modifier.fillMaxWidth(),
         ) {
             items(cards, key = { "nearby-${it.id}" }) { card ->
@@ -720,8 +727,8 @@ private fun CardTile(
     val image = rememberCardImage(card.image?.let(images::file))
     val favoriteLabel = stringResource(R.string.card_favorite)
     // Grafica delle feste: cappello sull'angolo in alto a sinistra, disegnato sopra la tessera e
-    // fuori dal suo ritaglio (esce di qualche dp, nello spazio tra le tessere). Non riceve tocchi.
-    val hat = if (rememberFestive()) painterResource(R.drawable.ic_festive_hat) else null
+    // fuori dal suo ritaglio (esce nello spazio tra le tessere, allargato apposta). Non riceve tocchi.
+    val hat = if (rememberFestive()) FestiveHats.forCard(FestiveHats.load(LocalContext.current.resources), card.id) else null
     CardArt(
         name = card.name,
         initial = card.initial,
@@ -752,17 +759,17 @@ private fun CardTile(
             .semantics {
                 contentDescription = if (card.favorite) "${card.name}, $favoriteLabel" else card.name
             }
-            .then(if (hat != null) Modifier.drawWithContent { drawContent(); drawHat(hat) } else Modifier),
+            .then(
+                if (hat != null) {
+                    Modifier.drawWithContent {
+                        drawContent()
+                        drawFestiveHat(hat)
+                    }
+                } else {
+                    Modifier
+                },
+            ),
     )
-}
-
-/** Cappello largo il 31% della tessera, spostato in su e a sinistra perché stia a cavallo dell'angolo. */
-private fun ContentDrawScope.drawHat(hat: Painter) {
-    val width = size.width * 0.31f
-    val height = width * hat.intrinsicSize.height / hat.intrinsicSize.width
-    translate(left = -width * 0.18f, top = -width * 0.25f) {
-        with(hat) { draw(Size(width, height)) }
-    }
 }
 
 @Composable
