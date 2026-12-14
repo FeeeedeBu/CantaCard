@@ -22,7 +22,7 @@ Klarna e che spesso chiede aggiornamenti proprio alla cassa).
 - Fase 3 (aggiunta/scansione + modifica) completata: `EditCardActivity` (aggiungi e modifica),
   `scan.ScanActivity` (CameraX + ZXing, torcia, permesso chiesto solo lì), lettura da foto via
   Photo Picker. APK release 2,0 MB (CameraX è la parte più pesante del dex).
-- Fase 4 (catalogo) completata: `catalog/stores.json` (53 catene; ampliato a 81 con catene regionali, versione 3; a 95 nella versione 4; 96 nella versione 6; 100 nella versione 7; 101 nella versione 8; 102 nella versione 9; 146 nella versione 10; 154 voci nella versione 11, con 8 "Altre tessere"), `StorePickerActivity` con ricerca
+- Fase 4 (catalogo) completata: `catalog/stores.json` (53 catene; ampliato a 81 con catene regionali, versione 3; a 95 nella versione 4; 96 nella versione 6; 100 nella versione 7; 101 nella versione 8; 102 nella versione 9; 146 nella versione 10; 154 voci nella versione 11, con 8 "Altre tessere"; versione 12 con il dominio di Sisa corretto; versione 13 con 11 loghi più grandi; versione 14 con 5 loghi da siti Shopify), `StorePickerActivity` con ricerca
   e "Altro negozio", negozio nel modulo (cambiabile), aggiornamento da GitHub. APK release 2,06 MB.
 - Fase 5 (immagini) completata: icona dal sito scaricata da sola alla scelta del negozio (+ "Aggiorna
   icona"), foto della tessera (`scan.PhotoActivity`) e galleria con ritaglio (`ui.edit.CropDialog`),
@@ -104,6 +104,13 @@ Klarna e che spesso chiede aggiornamenti proprio alla cassa).
   e fuori dalla sitemap. Niente `robots.txt`: Google lo legge solo nella radice di
   `loller111.github.io`, che non è questo repo.
   Proprietà verificata e sitemap inviata l'11/12/2026 (detto dall'utente).
+  **Sito nella radice** (14/12/2026, richiesta dell'utente: nei risultati Google il sito compariva come
+  "GitHub Pages documentation" col globo, perché nome del sito e favicon Google li prende dalla radice
+  dell'host, mai da una sottocartella): repo `LoLler111/loller111.github.io` (creato dalla sessione cloud, reso pubblico dall'utente, Pages dal branch `main`, cartella
+  radice; online dal 14/12/2026) con una pagina che ha i dati strutturati `WebSite` `"name": "CantaCard"`, le icone
+  (`favicon.ico`, `icon.svg`, `icon-192.png`, `apple-touch-icon.png`, dal logo su fondo `#0F766E`), i
+  link al sito IT/EN e `robots.txt` con le due sitemap. La radice resta di CantaCard (scelta dell'utente, anche se in futuro ci saranno altre app: nome e icona valgono per tutto l'host); la sottopagina indicizzata `/apps/` elenca le app e dove scaricarle (sitemap della radice). Proprietà Search Console `https://loller111.github.io/` verificata col meta `google-site-verification` nella pagina della radice (14/12/2026, **non toglierlo**) e sitemap della radice inviata (14/12/2026, detto dall'utente). È anche il posto per un futuro
+  `/.well-known/assetlinks.json`.
 - Google Play (08/12/2026, richiesta dell'utente, **in corso**): account sviluppatore personale
   `LoLler111` (non commerciante, email pubblica `cantacard.app@gmail.com`; Google mostra
   pubblicamente nome legale e paese, accettato dall'utente), identità verificata (confermato dall'utente il 09/12/2026).
@@ -308,7 +315,8 @@ CantaCard/
 │                              # servito raw, MAI nell'APK
 ├── tools/
 │   ├── osm/                   # estrazione dei punti vendita da OSM (extract, match, check_places)
-│   └── sitecheck/             # verifica dei siti delle catene candidate per il catalogo
+│   └── sitecheck/             # verifica dei siti delle catene candidate (check.py) e misura delle
+│                              # icone dei negozi del catalogo (icons.py)
 ├── play/                      # Google Play: procedura (README), testi della scheda, grafica
 ├── .github/workflows/         # build.yml (test e build), osm-places.yml (il 2 e il 16, apre una PR),
 │                              # site-check.yml
@@ -389,7 +397,7 @@ CantaCard/
   prima della ricerca automatica; serve per i siti che dichiarano solo icone SVG. Bordi trasparenti
   tagliati e logo centrato su un quadrato trasparente (resta un'icona nel tondo bianco, non una foto).
   Stessa cache per dominio delle altre icone. Un indirizzo non valido viene ignorato (il test
-  `bundledCatalogIsValid` lo segnala). Oggi solo CTS (`cts_logo_350x100.png`, l'`og:image` del sito).
+  `bundledCatalogIsValid` lo segnala). Prima solo CTS (`cts_logo_350x100.png`, l'`og:image` del sito), dalla versione 13 altri 11 negozi, dalla 14 altri 5.
   Le versioni dell'app prima della 0.1.6 ignorano il campo.
 - Incluso nell'APK; aggiornamento opzionale scaricando lo stesso file raw da questo repo GitHub.
   Si usa la copia con `version` più alta tra inclusa e scaricata; senza rete si usa sempre la copia locale.
@@ -481,6 +489,50 @@ CantaCard/
   l'iniziale; `bundledCatalogIsValid` controlla che quelli del catalogo siano inclusi. Colore della
   tessera sanitaria **celeste `#3591D5`** (scelta dell'utente, come la tessera vera; verde
   `#2E7D32` in `formerColors`).
+- Versione 12 (13/12/2026, segnalazione dell'utente: Sisa mostrava il logo di Sigma): dominio di Sisa
+  portato a `www.supersisa.com`. Il dominio nudo `supersisa.com` reindirizza (301) a
+  `www.supersigma.com`, anche per `/favicon.ico`, e il fetcher seguiva il redirect scaricando l'icona
+  di Sigma; `www.supersisa.com` risponde con le sue icone (`cropped-sisa-appicon-*`). Cambiando il
+  dominio cambia anche la chiave della cache: le tessere Sisa con l'icona del sito si correggono da
+  sole all'apertura (`SiteIconRefresher`), insieme al colore automatico.
+- Versione 13 (13/12/2026, richiesta dell'utente: icone a bassa definizione): `icon` per 11 negozi la
+  cui icona automatica era piccola (sotto 32 px) o media (32–95 px): Dok, Carpisa, Tezenis, Sacoph,
+  Crai, Happy Casa, Motivi, Oltre, Opportunity, Stroili (favicon 196 px: l'app prendeva quella da
+  48 px) e Toys Center (apple-touch 152 px invece di 60 px). Negozi trovati con
+  `tools/sitecheck/icons.py` (job "icons" del workflow "Verifica siti catene", avviato a mano: rifà
+  le scelte del fetcher per ogni negozio del catalogo e propone immagini del sito che possono fare
+  da logo); **ogni logo scelto guardandolo**, perché le immagini trovate in automatico sono spesso
+  banner o altri marchi (Unes "24 giorni vincenti", Esselunga "Olivia", Dok "Così Comodo", logo
+  bianco di Original Marines). Scartati: Despar e Iper (logo su server di terzi), Primigi (logo del
+  50° anniversario), Idromarket (logo insieme ad altri), Deichmann (striscia troppo sottile). Restano
+  con l'icona piccola, senza un logo sul sito: Esselunga, Despar, Penny, Tigros, Iper, Calzedonia,
+  Intimissimi, Sport85, Yves Rocher, Mondadori, Giunti al Punto, Original Marines. Gli indirizzi
+  di Demandware e di Next.js (Tezenis, Motivi, Oltre, Stroili, Crai) contengono una versione che
+  può cambiare: se non rispondono più, l'app torna alla ricerca automatica (rifare il controllo).
+- Versione 14 (14/12/2026, richiesta dell'utente): `icon` per 5 negozi con il sito su **Shopify**
+  (immagini in `/cdn/shop/files/`, sul dominio del negozio). Il server delle immagini di Shopify
+  ridimensiona su richiesta (`width=N`, mai oltre l'originale) e converte gli SVG in PNG
+  (`format=png`): Terranova (icona "TRN", `width=256`, prima 32 px), Wycon ("W", 200 px, prima 32),
+  Flying Tiger (scritta "flying tiger copenhagen" dall'SVG; scelta tra scritta e "t" con gli occhi
+  fatta da noi, l'utente non ha indicato preferenze), Benetton (riquadro verde dall'SVG) e Dan John
+  (scritta dall'SVG). Restano senza un logo usabile: solo SVG su siti non Shopify (Esselunga, Penny,
+  Sport85, Yves Rocher, IKEA, Kasanova, Thun: servirebbe una libreria SVG, ~100 KB, non decisa),
+  solo icona piccola (Tigros, Calzedonia, Mondadori, Giunti al Punto, Yamamay, Decò), logo su
+  server di terzi (Iper, Despar), solo logo bianco (Original Marines), icone dichiarate ma
+  inesistenti (Pam, 404). Idea per l'app, non fatta: per gli indirizzi `/cdn/shop/` chiedere
+  `width=256` al posto della copia piccola dichiarata, tornando all'indirizzo originale se non risponde.
+- Logo del catalogo cambiato (13/12/2026, richiesta dell'utente; versione portata a **0.4.12**
+  (versionCode 23) con la voce in `News.entries` (loghi più nitidi e logo di Sisa), note in
+  `.github/release-notes/v0.4.12.md` e `play/release-notes/0.4.12.txt`; **uscita il 13/12/2026**
+  (pre-release su GitHub e AAB per il test chiuso), mai provata su emulatore o telefono, build e test solo su Actions): prima un `icon` nuovo nel catalogo si vedeva nella scelta del negozio solo dopo
+  i 30 giorni della cache. Ora `SiteIconCache` scrive accanto a ogni icona `<dominio>.webp.src` con
+  l'indirizzo del logo del catalogo usato (vuoto = ricerca automatica; le copie senza `.src` contano
+  come ricerca automatica): se il catalogo indica un logo diverso, la copia non è più recente e si
+  riscarica (`SiteIconCache.fresh`/`sameSource`, usati da `StoreLogos` e dal modulo). Anche
+  `SiteIconRefresher` all'apertura di una tessera riscarica subito, senza aspettare la settimana, ma
+  **una volta sola per indirizzo** (chiave `icon:<dominio>` nelle preferenze `site_icon_refresh`), così
+  un logo che non risponde non fa riprovare a ogni apertura. Vale anche al contrario (logo tolto dal
+  catalogo). Nessun permesso, connessione o dato nuovo: l'informativa non cambia.
 - Stato attuale: `format` vuoto per tutti i negozi (nessuno certo; vale quello scansionato); solo la
   tessera sanitaria ha `CODE_39`. `domain` vuoto per
   Maxi Zoo (confluita in Arcaplanet, sito che non risponde) ed Esso (in Italia nessun sito; la
