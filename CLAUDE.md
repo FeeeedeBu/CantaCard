@@ -104,6 +104,13 @@ Klarna e che spesso chiede aggiornamenti proprio alla cassa).
   e fuori dalla sitemap. Niente `robots.txt`: Google lo legge solo nella radice di
   `loller111.github.io`, che non è questo repo.
   Proprietà verificata e sitemap inviata l'11/12/2026 (detto dall'utente).
+  **Sito nella radice** (14/12/2026, richiesta dell'utente: nei risultati Google il sito compariva come
+  "GitHub Pages documentation" col globo, perché nome del sito e favicon Google li prende dalla radice
+  dell'host, mai da una sottocartella): repo `LoLler111/loller111.github.io` (creato dalla sessione cloud, reso pubblico dall'utente, Pages dal branch `main`, cartella
+  radice; online dal 14/12/2026) con una pagina che ha i dati strutturati `WebSite` `"name": "CantaCard"`, le icone
+  (`favicon.ico`, `icon.svg`, `icon-192.png`, `apple-touch-icon.png`, dal logo su fondo `#0F766E`), i
+  link al sito IT/EN e `robots.txt` con le due sitemap. La radice resta di CantaCard (scelta dell'utente, anche se in futuro ci saranno altre app: nome e icona valgono per tutto l'host); la sottopagina indicizzata `/apps/` elenca le app e dove scaricarle (sitemap della radice). Proprietà Search Console `https://loller111.github.io/` verificata col meta `google-site-verification` nella pagina della radice (14/12/2026, **non toglierlo**) e sitemap della radice inviata (14/12/2026, detto dall'utente). È anche il posto per un futuro
+  `/.well-known/assetlinks.json`.
 - Google Play (08/12/2026, richiesta dell'utente, **in corso**): account sviluppatore personale
   `LoLler111` (non commerciante, email pubblica `cantacard.app@gmail.com`; Google mostra
   pubblicamente nome legale e paese, accettato dall'utente), identità verificata (confermato dall'utente il 09/12/2026).
