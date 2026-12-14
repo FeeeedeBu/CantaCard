@@ -51,9 +51,14 @@ import androidx.compose.runtime.snapshots.Snapshot
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.drawscope.ContentDrawScope
+import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
@@ -714,6 +719,9 @@ private fun CardTile(
     val images = LocalContext.current.app.images
     val image = rememberCardImage(card.image?.let(images::file))
     val favoriteLabel = stringResource(R.string.card_favorite)
+    // Grafica delle feste: cappello sull'angolo in alto a sinistra, disegnato sopra la tessera e
+    // fuori dal suo ritaglio (esce di qualche dp, nello spazio tra le tessere). Non riceve tocchi.
+    val hat = if (rememberFestive()) painterResource(R.drawable.ic_festive_hat) else null
     CardArt(
         name = card.name,
         initial = card.initial,
@@ -743,8 +751,18 @@ private fun CardTile(
             )
             .semantics {
                 contentDescription = if (card.favorite) "${card.name}, $favoriteLabel" else card.name
-            },
+            }
+            .then(if (hat != null) Modifier.drawWithContent { drawContent(); drawHat(hat) } else Modifier),
     )
+}
+
+/** Cappello largo il 31% della tessera, spostato in su e a sinistra perché stia a cavallo dell'angolo. */
+private fun ContentDrawScope.drawHat(hat: Painter) {
+    val width = size.width * 0.31f
+    val height = width * hat.intrinsicSize.height / hat.intrinsicSize.width
+    translate(left = -width * 0.18f, top = -width * 0.25f) {
+        with(hat) { draw(Size(width, height)) }
+    }
 }
 
 @Composable
