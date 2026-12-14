@@ -221,8 +221,9 @@ Klarna e che spesso chiede aggiornamenti proprio alla cassa).
   griglia e intestazione, sotto "Aggiungi"; non durante il riordino), le tessere della lista e della
   riga "Qui vicino" hanno un cappello cartoon sull'angolo in alto a sinistra (dal 14/12/2026, richiesta
   dell'utente; versione portata a **0.4.13** (versionCode 24) con la voce in `News.entries`, note in
-  `.github/release-notes/v0.4.13.md` e `play/release-notes/0.4.13.txt`; **non ancora uscito né
-  provato**, build e test riusciti su Actions, APK `github` 2.535.862 byte, +53 KB; non nel modulo, nel riordino, nei widget né nella
+  `.github/release-notes/v0.4.13.md` e `play/release-notes/0.4.13.txt`; **uscita il 14/12/2026** su
+  GitHub (pre-release, `CantaCard-0.4.13.apk`, 2.537.674 byte, certificato verificato dal workflow) e
+  come AAB nell'artifact `CantaCard-0.4.13-play`; **mai provata su emulatore o telefono**; non nel modulo, nel riordino, nei widget né nella
   tessera aperta): **sei cappelli diversi** (immagine scelta dall'utente, ritagliati in
   `drawable-nodpi/festive_hat_1..6.webp`, ~53 KB in tutto, stessa tela e stesso allineamento
   all'angolo), uno a caso per tessera ma sempre lo stesso (`ui.FestiveHats`, dall'hash dell'id),
