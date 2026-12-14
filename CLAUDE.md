@@ -104,6 +104,14 @@ Klarna e che spesso chiede aggiornamenti proprio alla cassa).
   e fuori dalla sitemap. Niente `robots.txt`: Google lo legge solo nella radice di
   `loller111.github.io`, che non è questo repo.
   Proprietà verificata e sitemap inviata l'11/12/2026 (detto dall'utente).
+  **Grafica delle feste sul sito** (14/12/2026, richiesta dell'utente): stesse date dell'app (8 dicembre
+  - 6 gennaio, data del browser), accesa da uno script in fondo a `docs/index.html` e
+  `docs/en/index.html` (classe `festive` su `<html>`): logo col cappello nell'intestazione e nel
+  telefono della lista (`docs/festive/logo.svg`), i sei cappelli dell'app sulle tessere dei telefoni
+  (`docs/festive/hat-1..6.webp`, ~52 KB, scaricati solo nel periodo), neve in un `canvas` dietro il testo
+  dell'intestazione (senza tocchi, ferma con "riduci animazioni"). Fuori periodo la pagina è identica e
+  non scarica niente in più. Non in `docs/t/`, nella radice di `loller111.github.io` né nella favicon
+  (Google la tiene in cache per settimane). Testo per Google e informativa invariati.
   **Sito nella radice** (14/12/2026, richiesta dell'utente: nei risultati Google il sito compariva come
   "GitHub Pages documentation" col globo, perché nome del sito e favicon Google li prende dalla radice
   dell'host, mai da una sottocartella): repo `LoLler111/loller111.github.io` (creato dalla sessione cloud, reso pubblico dall'utente, Pages dal branch `main`, cartella

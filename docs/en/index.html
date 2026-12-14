@@ -257,6 +257,15 @@ details p { color: var(--muted); margin: 10px 0 0; }
 footer { padding: 32px 0 48px; color: var(--muted); font-size: 14px; }
 footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 24px; justify-content: space-between; }
 footer nav { display: flex; flex-wrap: wrap; gap: 18px; }
+/* Grafica delle feste (8 dicembre - 6 gennaio, data del browser, come nell'app): logo col cappello,
+   cappelli sulle tessere dei telefoni, neve nell'intestazione. La accende lo script in fondo. */
+.top { position: relative; overflow: hidden; }
+.top canvas.snow { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.top .wrap { position: relative; }
+.festive .mini .hat { position: absolute; width: 32%; left: -8.6%; top: -13.4%; pointer-events: none; }
+.festive .grid { row-gap: 12px; column-gap: 10px; padding-top: 6px; }
+.festive .s-label + .grid { padding-top: 6px; }
+.festive .s-near { gap: 10px; padding-top: 6px; }
 </style>
 </head>
 <body>
@@ -486,5 +495,59 @@ footer nav { display: flex; flex-wrap: wrap; gap: 18px; }
   </div>
 </footer>
 
+<script>
+/* Grafica delle feste: dall'8 dicembre al 6 gennaio, come nell'app (ui.Festive). */
+(function () {
+  var d = new Date(), m = d.getMonth(), day = d.getDate();
+  if (!((m === 11 && day >= 8) || (m === 0 && day <= 6))) return;
+  var base = "../festive/";
+  document.documentElement.classList.add("festive");
+  document.querySelectorAll('.brand img, .s-head .row img').forEach(function (img) { img.src = base + "logo.svg"; });
+  var order = [4, 1, 5, 3, 6, 2];
+  document.querySelectorAll(".mini").forEach(function (tile, i) {
+    var hat = document.createElement("img");
+    hat.className = "hat"; hat.alt = ""; hat.src = base + "hat-" + order[i % order.length] + ".webp";
+    tile.appendChild(hat);
+  });
+  var top = document.querySelector(".top");
+  var canvas = document.createElement("canvas");
+  canvas.className = "snow"; canvas.setAttribute("aria-hidden", "true");
+  top.insertBefore(canvas, top.firstChild);
+  var g = canvas.getContext("2d"), flakes = [], W = 0, H = 0, dpr = 1;
+  function resize() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = top.clientWidth; H = top.clientHeight;
+    canvas.width = W * dpr; canvas.height = H * dpr;
+    var n = Math.min(140, Math.round(W * H / 5600));
+    while (flakes.length < n) {
+      var size = Math.random();
+      flakes.push({ x: Math.random(), y: Math.random(), r: 2.5 + size * 3.5, speed: 22 + size * 30 + Math.random() * 8,
+        sway: 6 + Math.random() * 14, period: 3 + Math.random() * 4, phase: Math.random() * 2 * Math.PI, a: 0.75 + size * 0.25 });
+    }
+    flakes.length = n;
+  }
+  function draw(t) {
+    var s = t / 1000;
+    g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
+    g.lineWidth = 1; g.strokeStyle = "rgba(15,118,110,.3)";
+    flakes.forEach(function (f) {
+      var span = H + 2 * f.r, y = (f.y * span + f.speed * s) % span - f.r;
+      var x = f.x * W + f.sway * Math.sin(2 * Math.PI * s / f.period + f.phase);
+      g.beginPath(); g.arc(x, y, f.r, 0, 2 * Math.PI);
+      g.fillStyle = "rgba(255,255,255," + f.a + ")"; g.fill(); g.stroke();
+    });
+  }
+  resize();
+  window.addEventListener("resize", function () { resize(); if (still) draw(0); });
+  // Con "riduci animazioni" la neve resta ferma.
+  var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (still) { draw(0); return; }
+  var last = 0;
+  (function frame(t) {
+    if (t - last >= 33) { draw(t); last = t; }
+    requestAnimationFrame(frame);
+  })(0);
+})();
+</script>
 </body>
 </html>
