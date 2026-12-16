@@ -1,5 +1,5 @@
 {
-  "version": 16,
+  "version": 17,
   "stores": [
     {"id": "esselunga", "name": "Esselunga", "aliases": ["Fidaty"], "domain": "esselunga.it", "color": "#00205B", "formerColors": ["#005CA9", "#E22D33"], "format": "", "countries": ["IT"], "icon": "https://www.esselunga.it/media/icons/LOGO%20ESSE.svg"},
     {"id": "conad", "name": "Conad", "aliases": ["Carta Insieme", "Conad Superstore", "Spazio Conad"], "domain": "conad.it", "color": "#E2001A", "format": "", "countries": ["IT"]},
@@ -54,6 +54,7 @@
     {"id": "kiko", "name": "KIKO Milano", "aliases": ["Kiko"], "domain": "kikocosmetics.com", "color": "#252B2E", "format": "", "countries": ["IT"], "icon": "https://us.kikocosmetics.com/cdn/shop/files/KikoLogo.svg?v=1780326098&width=512&format=png"},
     {"id": "pinalli", "name": "Pinalli", "aliases": [], "domain": "pinalli.it", "color": "#231F20", "format": "", "countries": ["IT"]},
     {"id": "ethos", "name": "Ethos Profumerie", "aliases": ["Ethos", "Ethos Card"], "domain": "ethos.it", "color": "#E7257E", "formerColors": ["#37474F"], "format": "", "countries": ["IT"], "icon": "https://ethos.it/app/themes/profumerie-ethos-it/public/images/logos/ethos-logo-black.png"},
+    {"id": "giorgelle", "name": "Giorgelle", "aliases": ["Profumeria Giorgelle"], "domain": "giorgelle.it", "color": "#F92F37", "format": "", "countries": ["IT"], "icon": "https://giorgelle.it/__l5e/assets-v1/b6c3acf2-7be2-410c-9e2a-0960ed3d84e2/giorgelle-logo.png"},
     {"id": "bottegaverde", "name": "Bottega Verde", "aliases": [], "domain": "bottegaverde.it", "color": "#8D3F2B", "formerColors": ["#50734A"], "format": "", "countries": ["IT"]},
     {"id": "yvesrocher", "name": "Yves Rocher", "aliases": [], "domain": "yves-rocher.it", "color": "#014F2E", "formerColors": ["#8B9620", "#153717"], "format": "", "countries": ["IT"], "icon": "https://www.yves-rocher.it/themes/custom/yves_rocher_theme/img/Logo_dark.svg?v=1"},
     {"id": "marionnaud", "name": "Marionnaud", "aliases": [], "domain": "marionnaud.it", "color": "#1A1A1A", "format": "", "countries": ["IT"]},
@@ -70,6 +71,8 @@
     {"id": "ovs", "name": "OVS", "aliases": [], "domain": "ovs.it", "color": "#111111", "formerColors": ["#3A2AFF"], "format": "", "countries": ["IT"]},
     {"id": "coin", "name": "Coin", "aliases": [], "domain": "coin.it", "color": "#1A1A1A", "format": "", "countries": ["IT"]},
     {"id": "upim", "name": "Upim", "aliases": [], "domain": "upim.com", "color": "#DD2E39", "formerColors": ["#FF7B33"], "format": "", "countries": ["IT"]},
+    {"id": "sorelleramonda", "name": "Sorelle Ramonda", "aliases": ["Ramonda"], "domain": "sorelleramonda.com", "color": "#E30713", "format": "", "countries": ["IT"]},
+    {"id": "nunalie", "name": "Nuna Lie", "aliases": ["Nunalie", "Nuna Lie Awards"], "domain": "nunalie.it", "color": "#E2BEC0", "format": "", "countries": ["IT"], "icon": "https://nunalie.it/cdn/shop/files/Favicon-Nunalie.png?v=1647014345&width=256"},
     {"id": "hm", "name": "H&M", "aliases": ["HM", "H e M"], "domain": "hm.com", "color": "#E50010", "format": "", "countries": ["IT"]},
     {"id": "zara", "name": "Zara", "aliases": [], "domain": "zara.com", "color": "#111111", "format": "", "countries": ["IT"]},
     {"id": "decathlon", "name": "Decathlon", "aliases": [], "domain": "decathlon.it", "color": "#0082C3", "format": "", "countries": ["IT"]},

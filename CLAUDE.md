@@ -22,7 +22,7 @@ Klarna e che spesso chiede aggiornamenti proprio alla cassa).
 - Fase 3 (aggiunta/scansione + modifica) completata: `EditCardActivity` (aggiungi e modifica),
   `scan.ScanActivity` (CameraX + ZXing, torcia, permesso chiesto solo lì), lettura da foto via
   Photo Picker. APK release 2,0 MB (CameraX è la parte più pesante del dex).
-- Fase 4 (catalogo) completata: `catalog/stores.json` (53 catene; ampliato a 81 con catene regionali, versione 3; a 95 nella versione 4; 96 nella versione 6; 100 nella versione 7; 101 nella versione 8; 102 nella versione 9; 146 nella versione 10; 154 voci nella versione 11, con 8 "Altre tessere"; versione 12 con il dominio di Sisa corretto; versione 13 con 11 loghi più grandi; versione 14 con 5 loghi da siti Shopify; versione 15 con 6 loghi SVG e 2 da Shopify; versione 16 con altri 11 loghi), `StorePickerActivity` con ricerca
+- Fase 4 (catalogo) completata: `catalog/stores.json` (53 catene; ampliato a 81 con catene regionali, versione 3; a 95 nella versione 4; 96 nella versione 6; 100 nella versione 7; 101 nella versione 8; 102 nella versione 9; 146 nella versione 10; 154 voci nella versione 11, con 8 "Altre tessere"; versione 12 con il dominio di Sisa corretto; versione 13 con 11 loghi più grandi; versione 14 con 5 loghi da siti Shopify; 156 voci nella versione 15, con Giorgelle e Sorelle Ramonda; 157 nella versione 16, con Nuna Lie; versione 17 con 19 loghi più nitidi, 8 in SVG), `StorePickerActivity` con ricerca
   e "Altro negozio", negozio nel modulo (cambiabile), aggiornamento da GitHub. APK release 2,06 MB.
 - Fase 5 (immagini) completata: icona dal sito scaricata da sola alla scelta del negozio (+ "Aggiorna
   icona"), foto della tessera (`scan.PhotoActivity`) e galleria con ritaglio (`ui.edit.CropDialog`),
@@ -248,11 +248,11 @@ Klarna e che spesso chiede aggiornamenti proprio alla cassa).
   `image.SvgRenderer`), **nessuna libreria**. Si usa **solo per l'`icon` del catalogo** (la ricerca
   automatica scarta ancora gli SVG: lì nessuno ha guardato il disegno) e solo al download
   dell'icona, mai in cassa: l'SVG diventa il solito WebP da 256 px nella cache. Vedi "Loghi SVG"
-  nelle decisioni. Cataloghi versione 15 e 16 (vedi "Catalogo negozi"). Informativa invariata (nessuna
+  nelle decisioni. Catalogo versione 17 (vedi "Catalogo negozi"). Informativa invariata (nessuna
   connessione, permesso o dato nuovo). Versione portata a **0.4.14** (versionCode 25, 16/12/2026,
   richiesta dell'utente) con la voce in `News.entries` (loghi più nitidi, Esselunga blu; testi non
   tecnici, richiesta dell'utente), note in `.github/release-notes/v0.4.14.md` e
-  `play/release-notes/0.4.14.txt`; portata su `main` insieme ai cataloghi 15 e 16 (le versioni
+  `play/release-notes/0.4.14.txt`; portata su `main` insieme al catalogo 17 (le versioni
   precedenti ignorano gli `icon` `.svg`: ricerca automatica come prima). Release non ancora fatta.
 - Icona: la tessera con la faccia che urla, inclinata di 8°, su verde acqua (vettoriale): icona
   adattiva + monocromatica + logo dell'intestazione. Le mani del concept "Carta canta" sono state
@@ -417,7 +417,7 @@ CantaCard/
 - `catalog/stores.json`: `{"version": N, "stores": [{ "id", "name", "aliases": [], "domain",
   "color": "#RRGGBB", "format", "countries": ["IT"], "icon"? }]}`.
 - `icon` (facoltativo, dalla versione 5, scelta dell'utente): indirizzo HTTPS di un'immagine del logo
-  **sul sito del negozio** (stesso dominio o sottodominio, mai servizi di terzi; SVG accettati dalla versione 15 del catalogo, disegnati dall'app), provato
+  **sul sito del negozio** (stesso dominio o sottodominio, mai servizi di terzi; SVG accettati dalla versione 17 del catalogo, disegnati dall'app), provato
   prima della ricerca automatica; serve per i siti che dichiarano solo icone SVG. Bordi trasparenti
   tagliati e logo centrato su un quadrato trasparente (resta un'icona nel tondo bianco, non una foto).
   Stessa cache per dominio delle altre icone. Un indirizzo non valido viene ignorato (il test
@@ -549,8 +549,26 @@ CantaCard/
   server di terzi (Iper, Despar), solo logo bianco (Original Marines), icone dichiarate ma
   inesistenti (Pam, 404). Idea per l'app, non fatta: per gli indirizzi `/cdn/shop/` chiedere
   `width=256` al posto della copia piccola dichiarata, tornando all'indirizzo originale se non risponde.
-  (La libreria SVG "non decisa" qui sopra è stata sostituita dal lettore proprio della versione 15.)
-- Versione 15 (16/12/2026, richiesta dell'utente): `icon` **SVG** (disegnati dall'app, vedi "Loghi
+  (La libreria SVG "non decisa" qui sopra è stata sostituita dal lettore proprio della versione 17.)
+- Versione 15 (16/12/2026, richiesta dell'utente): Giorgelle ("Negozio di bellezza", profumerie ai
+  Castelli Romani: Ariccia, Genzano, Albano, Frascati, Morena e Pomezia, elencati nel sito), dominio
+  `giorgelle.it` trovato con la ricerca web e confermato dal sito (`giorgelle.com` e
+  `profumeriagiorgelle.it` non rispondono). Il sito al 16/12/2026 è una pagina "Coming Soon" col
+  volantino di Natale e **non cita una tessera fedeltà**: aggiunta per scelta dell'utente, come le
+  catene **D** della versione 10. `icon` = logo PNG del sito (1012×272; la favicon da 256 px ha il
+  logo piccolo in mezzo a margini bianchi), su un indirizzo di asset che può cambiare quando il sito
+  nuovo sarà online (in quel caso l'app torna alla ricerca automatica: rifare il controllo). Colore
+  dal logo con l'algoritmo dell'app, `#F92F37`. Alias `Profumeria Giorgelle`. Nella stessa versione
+  (richiesta dell'utente) Sorelle Ramonda (abbigliamento), sito `www.sorelleramonda.com` (il dominio
+  nudo reindirizza lì; `.it` non risponde); la home non cita una tessera fedeltà, aggiunta per scelta
+  dell'utente; icona automatica "SR" 84×84 (`sr-apple-touch-icon.png`), colore `#E30713`; alias `Ramonda`.
+- Versione 16 (16/12/2026, richiesta dell'utente; la 15 era già su `main`): Nuna Lie (abbigliamento donna), sito `nunalie.it` (Shopify), che cita il
+  "Programma fedeltà Nuna Lie Awards" (`/pages/programma-fedelta-nuna-lie-awards`) e "Trova un
+  negozio". `icon` = favicon "N" chiesta con `width=256` (Shopify la dà a 180 px invece di 32); il
+  rosa del fondo è poco saturo e l'algoritmo dell'app non ne ricava un colore, quindi vale quello del
+  catalogo, `#E2BEC0` (tessera chiara, testo scuro). Alias `Nunalie`, `Nuna Lie Awards`.
+- Versione 17 (16/12/2026, richiesta dell'utente; preparata come "15" e "16" su un branch mentre su `main`
+  uscivano le 15 e 16 qui sopra, poi unite): `icon` **SVG** (disegnati dall'app, vedi "Loghi
   SVG" nelle decisioni) per Esselunga (`/media/icons/LOGO%20ESSE.svg`), Penny, IKEA, Kasanova,
   Sport85 e Yves Rocher, e PNG convertiti da Shopify per KIKO (`us.kikocosmetics.com`, il sito
   italiano non è su Shopify) e Pittarello (la "P" nel tondo rosso). Ogni logo provato con il
@@ -562,7 +580,7 @@ CantaCard/
   invece della favicon piccola con le tessere rosse) e Yves Rocher `#014F2E`, i vecchi in `formerColors`. Restano esclusi
   Piazza Italia (logo solo dentro la pagina, nessun file) e Thun (logo bianco, invisibile sul tondo
   bianco). Gli altri negozi "solo SVG" della versione 14 andranno guardati uno per uno.
-- Versione 16 (16/12/2026, richiesta dell'utente: giro sulle icone piccole con
+- Sempre nella versione 17 (16/12/2026, richiesta dell'utente: giro sulle icone piccole con
   `tools/sitecheck/icons.py`, ogni logo guardato e, se SVG, disegnato col lettore dell'app): `icon`
   per Aldi (apple-touch 180 px), Bata (favicon 96 px, prima 16; indirizzo Demandware con versione),
   Calliope e Yamamay (SVG convertiti da Shopify), Ethos (PNG nero 500×145), Idromarket
