@@ -242,7 +242,7 @@ Klarna e che spesso chiede aggiornamenti proprio alla cassa).
   e le altre intestazioni verdi
   (impostazioni e Novità, scelta del negozio, modulo) hanno fiocchi fermi (`Modifier.snowflakes`).
   Vedi "Grafica delle feste" nelle decisioni.
-- Loghi SVG (16/12/2026, richiesta dell'utente, **non ancora uscito**, mai provato su emulatore o
+- Loghi SVG (16/12/2026, richiesta dell'utente, uscito nella **0.4.14**, mai provato su emulatore o
   telefono; test del lettore provati in locale su JVM, build e test Android solo su Actions):
   lettore SVG scritto da noi (`image.svg.SvgXml`, `SvgPath`, `Svg`; disegno in
   `image.SvgRenderer`), **nessuna libreria**. Si usa **solo per l'`icon` del catalogo** (la ricerca
@@ -253,7 +253,9 @@ Klarna e che spesso chiede aggiornamenti proprio alla cassa).
   richiesta dell'utente) con la voce in `News.entries` (loghi più nitidi, Esselunga blu; testi non
   tecnici, richiesta dell'utente), note in `.github/release-notes/v0.4.14.md` e
   `play/release-notes/0.4.14.txt`; portata su `main` insieme al catalogo 17 (le versioni
-  precedenti ignorano gli `icon` `.svg`: ricerca automatica come prima). Release non ancora fatta.
+  precedenti ignorano gli `icon` `.svg`: ricerca automatica come prima). **Uscita il 16/12/2026** su
+  GitHub (pre-release, `CantaCard-0.4.14.apk`, 2.555.454 byte, certificato verificato dal workflow) e
+  come AAB nell'artifact `CantaCard-0.4.14-play`.
 - Icona: la tessera con la faccia che urla, inclinata di 8°, su verde acqua (vettoriale): icona
   adattiva + monocromatica + logo dell'intestazione. Le mani del concept "Carta canta" sono state
   tolte su richiesta dell'utente. APK release 2,06 MB. Dal 13/11/2026 bocca a spicchio curvo (disegno
