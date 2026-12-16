@@ -86,7 +86,7 @@ class CatalogJsonTest {
             val o = raw.getJSONObject(i)
             if (o.has("icon")) {
                 val store = catalog.find(o.getString("id"))!!
-                assertTrue("${store.id}: icona valida (HTTPS, sito del negozio, non SVG)", store.icon != null)
+                assertTrue("${store.id}: icona valida (HTTPS, sito del negozio)", store.icon != null)
             }
         }
         assertTrue("CTS ha l'icona", catalog.find("cts")?.icon != null)
@@ -179,12 +179,12 @@ class CatalogJsonTest {
         assertNull(CatalogJson.iconOrNull("http://www.ctssupermercati.it/logo.png", "ctssupermercati.it"))
         assertNull(CatalogJson.iconOrNull("https://www.google.com/s2/favicons?domain=ctssupermercati.it", "ctssupermercati.it"))
         assertNull(CatalogJson.iconOrNull("https://evilctssupermercati.it/logo.png", "ctssupermercati.it"))
-        assertNull(CatalogJson.iconOrNull("https://www.ctssupermercati.it/logo.svg", "ctssupermercati.it"))
-        // SVG convertito dal sito (Shopify): arriva un PNG.
+        // SVG: li disegna l'app (SvgRenderer), anche convertiti dal sito (Shopify).
+        val svg = "https://www.ctssupermercati.it/logo.svg"
+        assertEquals(svg, CatalogJson.iconOrNull(svg, "ctssupermercati.it"))
         val shopify = "https://world.benetton.com/cdn/shop/files/logo.svg?v=1&width=512&format=png"
         assertEquals(shopify, CatalogJson.iconOrNull(shopify, "benetton.com"))
-        assertNull(CatalogJson.iconOrNull("https://world.benetton.com/cdn/shop/files/logo.svg?v=1&width=512", "benetton.com"))
-        assertNull(CatalogJson.iconOrNull("https://world.benetton.com/cdn/shop/files/logo.svg?format=svg", "benetton.com"))
+        assertNull(CatalogJson.iconOrNull("https://cdn.example.com/benetton/logo.svg", "benetton.com"))
         assertNull(CatalogJson.iconOrNull(ok, null))
         assertNull(CatalogJson.iconOrNull("non un indirizzo", "ctssupermercati.it"))
     }
