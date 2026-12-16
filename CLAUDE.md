@@ -22,7 +22,7 @@ Klarna e che spesso chiede aggiornamenti proprio alla cassa).
 - Fase 3 (aggiunta/scansione + modifica) completata: `EditCardActivity` (aggiungi e modifica),
   `scan.ScanActivity` (CameraX + ZXing, torcia, permesso chiesto solo lì), lettura da foto via
   Photo Picker. APK release 2,0 MB (CameraX è la parte più pesante del dex).
-- Fase 4 (catalogo) completata: `catalog/stores.json` (53 catene; ampliato a 81 con catene regionali, versione 3; a 95 nella versione 4; 96 nella versione 6; 100 nella versione 7; 101 nella versione 8; 102 nella versione 9; 146 nella versione 10; 154 voci nella versione 11, con 8 "Altre tessere"; versione 12 con il dominio di Sisa corretto; versione 13 con 11 loghi più grandi; versione 14 con 5 loghi da siti Shopify; 156 voci nella versione 15, con Giorgelle e Sorelle Ramonda), `StorePickerActivity` con ricerca
+- Fase 4 (catalogo) completata: `catalog/stores.json` (53 catene; ampliato a 81 con catene regionali, versione 3; a 95 nella versione 4; 96 nella versione 6; 100 nella versione 7; 101 nella versione 8; 102 nella versione 9; 146 nella versione 10; 154 voci nella versione 11, con 8 "Altre tessere"; versione 12 con il dominio di Sisa corretto; versione 13 con 11 loghi più grandi; versione 14 con 5 loghi da siti Shopify; 156 voci nella versione 15, con Giorgelle e Sorelle Ramonda; 157 nella versione 16, con Nuna Lie), `StorePickerActivity` con ricerca
   e "Altro negozio", negozio nel modulo (cambiabile), aggiornamento da GitHub. APK release 2,06 MB.
 - Fase 5 (immagini) completata: icona dal sito scaricata da sola alla scelta del negozio (+ "Aggiorna
   icona"), foto della tessera (`scan.PhotoActivity`) e galleria con ritaglio (`ui.edit.CropDialog`),
@@ -548,6 +548,11 @@ CantaCard/
   (richiesta dell'utente) Sorelle Ramonda (abbigliamento), sito `www.sorelleramonda.com` (il dominio
   nudo reindirizza lì; `.it` non risponde); la home non cita una tessera fedeltà, aggiunta per scelta
   dell'utente; icona automatica "SR" 84×84 (`sr-apple-touch-icon.png`), colore `#E30713`; alias `Ramonda`.
+- Versione 16 (16/12/2026, richiesta dell'utente; la 15 era già su `main`): Nuna Lie (abbigliamento donna), sito `nunalie.it` (Shopify), che cita il
+  "Programma fedeltà Nuna Lie Awards" (`/pages/programma-fedelta-nuna-lie-awards`) e "Trova un
+  negozio". `icon` = favicon "N" chiesta con `width=256` (Shopify la dà a 180 px invece di 32); il
+  rosa del fondo è poco saturo e l'algoritmo dell'app non ne ricava un colore, quindi vale quello del
+  catalogo, `#E2BEC0` (tessera chiara, testo scuro). Alias `Nunalie`, `Nuna Lie Awards`.
 - Logo del catalogo cambiato (13/12/2026, richiesta dell'utente; versione portata a **0.4.12**
   (versionCode 23) con la voce in `News.entries` (loghi più nitidi e logo di Sisa), note in
   `.github/release-notes/v0.4.12.md` e `play/release-notes/0.4.12.txt`; **uscita il 13/12/2026**

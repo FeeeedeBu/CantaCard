@@ -1,5 +1,5 @@
 {
-  "version": 15,
+  "version": 16,
   "stores": [
     {"id": "esselunga", "name": "Esselunga", "aliases": ["Fidaty"], "domain": "esselunga.it", "color": "#E22D33", "formerColors": ["#005CA9"], "format": "", "countries": ["IT"]},
     {"id": "conad", "name": "Conad", "aliases": ["Carta Insieme", "Conad Superstore", "Spazio Conad"], "domain": "conad.it", "color": "#E2001A", "format": "", "countries": ["IT"]},
@@ -72,6 +72,7 @@
     {"id": "coin", "name": "Coin", "aliases": [], "domain": "coin.it", "color": "#1A1A1A", "format": "", "countries": ["IT"]},
     {"id": "upim", "name": "Upim", "aliases": [], "domain": "upim.com", "color": "#DD2E39", "formerColors": ["#FF7B33"], "format": "", "countries": ["IT"]},
     {"id": "sorelleramonda", "name": "Sorelle Ramonda", "aliases": ["Ramonda"], "domain": "sorelleramonda.com", "color": "#E30713", "format": "", "countries": ["IT"]},
+    {"id": "nunalie", "name": "Nuna Lie", "aliases": ["Nunalie", "Nuna Lie Awards"], "domain": "nunalie.it", "color": "#E2BEC0", "format": "", "countries": ["IT"], "icon": "https://nunalie.it/cdn/shop/files/Favicon-Nunalie.png?v=1647014345&width=256"},
     {"id": "hm", "name": "H&M", "aliases": ["HM", "H e M"], "domain": "hm.com", "color": "#E50010", "format": "", "countries": ["IT"]},
     {"id": "zara", "name": "Zara", "aliases": [], "domain": "zara.com", "color": "#111111", "format": "", "countries": ["IT"]},
     {"id": "decathlon", "name": "Decathlon", "aliases": [], "domain": "decathlon.it", "color": "#0082C3", "format": "", "countries": ["IT"]},
