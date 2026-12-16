@@ -1,5 +1,5 @@
 {
-  "version": 14,
+  "version": 15,
   "stores": [
     {"id": "esselunga", "name": "Esselunga", "aliases": ["Fidaty"], "domain": "esselunga.it", "color": "#E22D33", "formerColors": ["#005CA9"], "format": "", "countries": ["IT"]},
     {"id": "conad", "name": "Conad", "aliases": ["Carta Insieme", "Conad Superstore", "Spazio Conad"], "domain": "conad.it", "color": "#E2001A", "format": "", "countries": ["IT"]},
@@ -54,6 +54,7 @@
     {"id": "kiko", "name": "KIKO Milano", "aliases": ["Kiko"], "domain": "kikocosmetics.com", "color": "#252B2E", "format": "", "countries": ["IT"]},
     {"id": "pinalli", "name": "Pinalli", "aliases": [], "domain": "pinalli.it", "color": "#231F20", "format": "", "countries": ["IT"]},
     {"id": "ethos", "name": "Ethos Profumerie", "aliases": ["Ethos", "Ethos Card"], "domain": "ethos.it", "color": "#E7257E", "formerColors": ["#37474F"], "format": "", "countries": ["IT"]},
+    {"id": "giorgelle", "name": "Giorgelle", "aliases": ["Profumeria Giorgelle"], "domain": "giorgelle.it", "color": "#F92F37", "format": "", "countries": ["IT"], "icon": "https://giorgelle.it/__l5e/assets-v1/b6c3acf2-7be2-410c-9e2a-0960ed3d84e2/giorgelle-logo.png"},
     {"id": "bottegaverde", "name": "Bottega Verde", "aliases": [], "domain": "bottegaverde.it", "color": "#8D3F2B", "formerColors": ["#50734A"], "format": "", "countries": ["IT"]},
     {"id": "yvesrocher", "name": "Yves Rocher", "aliases": [], "domain": "yves-rocher.it", "color": "#153717", "formerColors": ["#8B9620"], "format": "", "countries": ["IT"]},
     {"id": "marionnaud", "name": "Marionnaud", "aliases": [], "domain": "marionnaud.it", "color": "#1A1A1A", "format": "", "countries": ["IT"]},
