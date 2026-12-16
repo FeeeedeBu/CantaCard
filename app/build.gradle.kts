@@ -24,8 +24,8 @@ android {
         applicationId = "io.github.loller111.cantacard"
         minSdk = 26
         targetSdk = 36
-        versionCode = 24
-        versionName = "0.4.13"
+        versionCode = 25
+        versionName = "0.4.14"
     }
 
     signingConfigs {

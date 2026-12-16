@@ -360,6 +360,10 @@
     <string name="news_version">Versione %1$s</string>
     <string name="news_latest">Nuova</string>
     <string name="badge_new">Nuovo</string>
+    <string-array name="news_0_4_14">
+        <item>Loghi più nitidi: Esselunga, IKEA, Penny, KIKO, Sephora, la Feltrinelli, Calzedonia, Yamamay, Aldi, Bata e altri negozi hanno un logo grande e nitido al posto della piccola icona. Le tessere già salvate lo prendono da sole quando le apri.</item>
+        <item>Esselunga: le tessere diventano blu come il loro logo (se il colore non l\'hai scelto tu).</item>
+    </string-array>
     <string-array name="news_0_4_13">
         <item>Cappelli di Natale: durante le feste ogni tessera della lista ha il suo cappello sull\'angolo, scelto a caso tra sei diversi e sempre lo stesso per la stessa tessera. Dal 7 gennaio la lista torna com\'era, da sola.</item>
     </string-array>

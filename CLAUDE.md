@@ -248,10 +248,12 @@ Klarna e che spesso chiede aggiornamenti proprio alla cassa).
   `image.SvgRenderer`), **nessuna libreria**. Si usa **solo per l'`icon` del catalogo** (la ricerca
   automatica scarta ancora gli SVG: lì nessuno ha guardato il disegno) e solo al download
   dell'icona, mai in cassa: l'SVG diventa il solito WebP da 256 px nella cache. Vedi "Loghi SVG"
-  nelle decisioni. Catalogo versione 15 (vedi "Catalogo negozi"). Informativa invariata (nessuna
-  connessione, permesso o dato nuovo). **Da fare all'uscita**: voce in `News.entries` ("loghi più
-  nitidi"), `versionCode`/`versionName`, note di release. Il catalogo versione 15 va su `main`
-  insieme all'app: le versioni precedenti ignorano gli `icon` `.svg` (ricerca automatica come prima).
+  nelle decisioni. Cataloghi versione 15 e 16 (vedi "Catalogo negozi"). Informativa invariata (nessuna
+  connessione, permesso o dato nuovo). Versione portata a **0.4.14** (versionCode 25, 16/12/2026,
+  richiesta dell'utente) con la voce in `News.entries` (loghi più nitidi, Esselunga blu; testi non
+  tecnici, richiesta dell'utente), note in `.github/release-notes/v0.4.14.md` e
+  `play/release-notes/0.4.14.txt`; portata su `main` insieme ai cataloghi 15 e 16 (le versioni
+  precedenti ignorano gli `icon` `.svg`: ricerca automatica come prima). Release non ancora fatta.
 - Icona: la tessera con la faccia che urla, inclinata di 8°, su verde acqua (vettoriale): icona
   adattiva + monocromatica + logo dell'intestazione. Le mani del concept "Carta canta" sono state
   tolte su richiesta dell'utente. APK release 2,06 MB. Dal 13/11/2026 bocca a spicchio curvo (disegno
