@@ -556,7 +556,8 @@ CantaCard/
   versione dove il sito lo permette (Kasanova, Sport85). Kasanova: dominio portato a
   `kasanova.com` (`kasanova.it` reindirizza lì, e il logo deve stare sul dominio del negozio).
   Colori allineati al logo: Esselunga **blu `#00205B`** (prima rosso `#E22D33`, dalla favicon; ora
-  il logo è la scritta blu) e Yves Rocher `#014F2E`, i vecchi in `formerColors`. Restano esclusi
+  il logo è la scritta blu; scelta dell'utente del 16/12/2026: logo nitido con le tessere blu,
+  invece della favicon piccola con le tessere rosse) e Yves Rocher `#014F2E`, i vecchi in `formerColors`. Restano esclusi
   Piazza Italia (logo solo dentro la pagina, nessun file) e Thun (logo bianco, invisibile sul tondo
   bianco). Gli altri negozi "solo SVG" della versione 14 andranno guardati uno per uno.
 - Logo del catalogo cambiato (13/12/2026, richiesta dell'utente; versione portata a **0.4.12**
