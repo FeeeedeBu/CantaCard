@@ -22,7 +22,7 @@ Klarna e che spesso chiede aggiornamenti proprio alla cassa).
 - Fase 3 (aggiunta/scansione + modifica) completata: `EditCardActivity` (aggiungi e modifica),
   `scan.ScanActivity` (CameraX + ZXing, torcia, permesso chiesto solo lì), lettura da foto via
   Photo Picker. APK release 2,0 MB (CameraX è la parte più pesante del dex).
-- Fase 4 (catalogo) completata: `catalog/stores.json` (53 catene; ampliato a 81 con catene regionali, versione 3; a 95 nella versione 4; 96 nella versione 6; 100 nella versione 7; 101 nella versione 8; 102 nella versione 9; 146 nella versione 10; 154 voci nella versione 11, con 8 "Altre tessere"; versione 12 con il dominio di Sisa corretto; versione 13 con 11 loghi più grandi; versione 14 con 5 loghi da siti Shopify; versione 15 con 6 loghi SVG e 2 da Shopify), `StorePickerActivity` con ricerca
+- Fase 4 (catalogo) completata: `catalog/stores.json` (53 catene; ampliato a 81 con catene regionali, versione 3; a 95 nella versione 4; 96 nella versione 6; 100 nella versione 7; 101 nella versione 8; 102 nella versione 9; 146 nella versione 10; 154 voci nella versione 11, con 8 "Altre tessere"; versione 12 con il dominio di Sisa corretto; versione 13 con 11 loghi più grandi; versione 14 con 5 loghi da siti Shopify; versione 15 con 6 loghi SVG e 2 da Shopify; versione 16 con altri 11 loghi), `StorePickerActivity` con ricerca
   e "Altro negozio", negozio nel modulo (cambiabile), aggiornamento da GitHub. APK release 2,06 MB.
 - Fase 5 (immagini) completata: icona dal sito scaricata da sola alla scelta del negozio (+ "Aggiorna
   icona"), foto della tessera (`scan.PhotoActivity`) e galleria con ritaglio (`ui.edit.CropDialog`),
@@ -560,6 +560,19 @@ CantaCard/
   invece della favicon piccola con le tessere rosse) e Yves Rocher `#014F2E`, i vecchi in `formerColors`. Restano esclusi
   Piazza Italia (logo solo dentro la pagina, nessun file) e Thun (logo bianco, invisibile sul tondo
   bianco). Gli altri negozi "solo SVG" della versione 14 andranno guardati uno per uno.
+- Versione 16 (16/12/2026, richiesta dell'utente: giro sulle icone piccole con
+  `tools/sitecheck/icons.py`, ogni logo guardato e, se SVG, disegnato col lettore dell'app): `icon`
+  per Aldi (apple-touch 180 px), Bata (favicon 96 px, prima 16; indirizzo Demandware con versione),
+  Calliope e Yamamay (SVG convertiti da Shopify), Ethos (PNG nero 500×145), Idromarket
+  (android-chrome 512 px), Salmoiraghi & Viganò (apple-touch 180 px), Calzedonia, la Feltrinelli,
+  Sephora e Piazza Italia (SVG; Piazza Italia ha la "Z" in `/favicon.svg`). Bata: colore dal logo
+  `#E00117` (il grigio in `formerColors`). Aldi resta `#1C2C6C` nel catalogo, ma il logo del sito ha
+  solo le strisce celesti, quindi le tessere con l'icona diventano celesti (già così con la favicon
+  di prima). Senza soluzione: AW LAB (logo solo dentro la pagina), Despar e Iper (server di terzi),
+  Intimissimi e Original Marines (logo bianco), Deichmann, Decò, Mondadori, Tigros, Pam, Giunti al
+  Punto (nessuna immagine più grande di 57 px), Primigi (logo del 50°), Pan (solo altri marchi). I
+  siti che rifiutano la sessione cloud (403: Coop, Carrefour, H&M, Decathlon, Kiabi, Leroy Merlin,
+  Pandora, Sigma, Timberland, Zara, …) vanno guardati dal job "icons" su Actions o dall'emulatore.
 - Logo del catalogo cambiato (13/12/2026, richiesta dell'utente; versione portata a **0.4.12**
   (versionCode 23) con la voce in `News.entries` (loghi più nitidi e logo di Sisa), note in
   `.github/release-notes/v0.4.12.md` e `play/release-notes/0.4.12.txt`; **uscita il 13/12/2026**
