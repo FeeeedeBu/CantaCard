@@ -22,7 +22,7 @@ Klarna e che spesso chiede aggiornamenti proprio alla cassa).
 - Fase 3 (aggiunta/scansione + modifica) completata: `EditCardActivity` (aggiungi e modifica),
   `scan.ScanActivity` (CameraX + ZXing, torcia, permesso chiesto solo lì), lettura da foto via
   Photo Picker. APK release 2,0 MB (CameraX è la parte più pesante del dex).
-- Fase 4 (catalogo) completata: `catalog/stores.json` (53 catene; ampliato a 81 con catene regionali, versione 3; a 95 nella versione 4; 96 nella versione 6; 100 nella versione 7; 101 nella versione 8; 102 nella versione 9; 146 nella versione 10; 154 voci nella versione 11, con 8 "Altre tessere"; versione 12 con il dominio di Sisa corretto; versione 13 con 11 loghi più grandi; versione 14 con 5 loghi da siti Shopify; 155 voci nella versione 15, con Giorgelle), `StorePickerActivity` con ricerca
+- Fase 4 (catalogo) completata: `catalog/stores.json` (53 catene; ampliato a 81 con catene regionali, versione 3; a 95 nella versione 4; 96 nella versione 6; 100 nella versione 7; 101 nella versione 8; 102 nella versione 9; 146 nella versione 10; 154 voci nella versione 11, con 8 "Altre tessere"; versione 12 con il dominio di Sisa corretto; versione 13 con 11 loghi più grandi; versione 14 con 5 loghi da siti Shopify; 156 voci nella versione 15, con Giorgelle e Sorelle Ramonda), `StorePickerActivity` con ricerca
   e "Altro negozio", negozio nel modulo (cambiabile), aggiornamento da GitHub. APK release 2,06 MB.
 - Fase 5 (immagini) completata: icona dal sito scaricata da sola alla scelta del negozio (+ "Aggiorna
   icona"), foto della tessera (`scan.PhotoActivity`) e galleria con ritaglio (`ui.edit.CropDialog`),
@@ -544,7 +544,10 @@ CantaCard/
   catene **D** della versione 10. `icon` = logo PNG del sito (1012×272; la favicon da 256 px ha il
   logo piccolo in mezzo a margini bianchi), su un indirizzo di asset che può cambiare quando il sito
   nuovo sarà online (in quel caso l'app torna alla ricerca automatica: rifare il controllo). Colore
-  dal logo con l'algoritmo dell'app, `#F92F37`. Alias `Profumeria Giorgelle`.
+  dal logo con l'algoritmo dell'app, `#F92F37`. Alias `Profumeria Giorgelle`. Nella stessa versione
+  (richiesta dell'utente) Sorelle Ramonda (abbigliamento), sito `www.sorelleramonda.com` (il dominio
+  nudo reindirizza lì; `.it` non risponde); la home non cita una tessera fedeltà, aggiunta per scelta
+  dell'utente; icona automatica "SR" 84×84 (`sr-apple-touch-icon.png`), colore `#E30713`; alias `Ramonda`.
 - Logo del catalogo cambiato (13/12/2026, richiesta dell'utente; versione portata a **0.4.12**
   (versionCode 23) con la voce in `News.entries` (loghi più nitidi e logo di Sisa), note in
   `.github/release-notes/v0.4.12.md` e `play/release-notes/0.4.12.txt`; **uscita il 13/12/2026**

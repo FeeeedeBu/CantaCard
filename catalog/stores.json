@@ -71,6 +71,7 @@
     {"id": "ovs", "name": "OVS", "aliases": [], "domain": "ovs.it", "color": "#111111", "formerColors": ["#3A2AFF"], "format": "", "countries": ["IT"]},
     {"id": "coin", "name": "Coin", "aliases": [], "domain": "coin.it", "color": "#1A1A1A", "format": "", "countries": ["IT"]},
     {"id": "upim", "name": "Upim", "aliases": [], "domain": "upim.com", "color": "#DD2E39", "formerColors": ["#FF7B33"], "format": "", "countries": ["IT"]},
+    {"id": "sorelleramonda", "name": "Sorelle Ramonda", "aliases": ["Ramonda"], "domain": "sorelleramonda.com", "color": "#E30713", "format": "", "countries": ["IT"]},
     {"id": "hm", "name": "H&M", "aliases": ["HM", "H e M"], "domain": "hm.com", "color": "#E50010", "format": "", "countries": ["IT"]},
     {"id": "zara", "name": "Zara", "aliases": [], "domain": "zara.com", "color": "#111111", "format": "", "countries": ["IT"]},
     {"id": "decathlon", "name": "Decathlon", "aliases": [], "domain": "decathlon.it", "color": "#0082C3", "format": "", "countries": ["IT"]},
