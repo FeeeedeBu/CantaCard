@@ -337,7 +337,7 @@ private fun Header(
                 Spacer(Modifier.width(10.dp))
                 Text(
                     text = stringResource(if (reordering) R.string.reorder_title else R.string.app_name),
-                    style = TextStyle(fontFamily = TitleFont, fontWeight = FontWeight.Bold, fontSize = 28.sp, lineHeight = 34.sp),
+                    style = TextStyle(fontFamily = TitleFont, fontWeight = FontWeight.Bold, fontSize = 34.sp, lineHeight = 38.sp),
                     color = Color.White,
                     modifier = Modifier.weight(1f),
                 )
