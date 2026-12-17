@@ -352,6 +352,8 @@ private fun Header(
                             painterResource(R.drawable.ic_more_vert),
                             contentDescription = stringResource(R.string.more_options),
                             tint = Color.White,
+                            // Più grande del solito (24 dp) per stare col titolo e il logo grandi.
+                            modifier = Modifier.size(34.dp),
                         )
                     }
                     // Solo un pallino, niente finestre: chi è in cassa non viene disturbato.
