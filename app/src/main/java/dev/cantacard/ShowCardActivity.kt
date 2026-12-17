@@ -1,8 +1,10 @@
 package dev.cantacard
 
+import android.app.KeyguardManager
 import android.content.Context
 import android.content.Intent
 import android.graphics.Color
+import android.os.Build
 import android.os.Bundle
 import android.view.WindowManager
 import android.widget.Toast
@@ -46,8 +48,14 @@ import kotlinx.coroutines.withContext
  * Scorrendo a destra e a sinistra si passa alle altre tessere, nello stesso ordine della lista
  * (fissato all'apertura: le aperture non rimescolano le pagine). Da una tessera archiviata si
  * scorrono le archiviate.
+ *
+ * [LockedCardActivity] è la stessa schermata sopra il blocco dello schermo (dal riquadro rapido,
+ * se l'utente l'ha permesso): solo da guardare, senza le tessere personali.
  */
-class ShowCardActivity : ComponentActivity() {
+open class ShowCardActivity : ComponentActivity() {
+
+    /** Mostrata sopra il blocco dello schermo: niente modifiche, niente tessere personali. */
+    protected open val overLockScreen: Boolean = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         // Sfondo sempre bianco anche col tema scuro: icone di sistema scure.
@@ -56,6 +64,15 @@ class ShowCardActivity : ComponentActivity() {
             navigationBarStyle = SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT),
         )
         super.onCreate(savedInstanceState)
+        val locked = overLockScreen
+        if (locked) {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O_MR1) {
+                setShowWhenLocked(true)
+            } else {
+                @Suppress("DEPRECATION")
+                window.addFlags(WindowManager.LayoutParams.FLAG_SHOW_WHEN_LOCKED)
+            }
+        }
         window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
         window.attributes = window.attributes.apply {
             screenBrightness = WindowManager.LayoutParams.BRIGHTNESS_OVERRIDE_FULL
@@ -67,26 +84,37 @@ class ShowCardActivity : ComponentActivity() {
             return
         }
         val repository = app.cards
+        // Sopra il blocco serve il catalogo per riconoscere le tessere personali (letto in un attimo).
+        val catalogs = if (locked) app.catalog.catalog else null
         val sortOrder = app.listPrefs.sortOrder.value
         val favoritesOrder = app.listPrefs.favoritesOrder.value
         val canPin = CardShortcuts.canPin(this)
 
         setContent {
             val cards by repository.cards.collectAsState()
+            val catalog = catalogs?.collectAsState()?.value
             // Ordine delle pagine, deciso una volta sola (resiste alla rotazione).
             var pages by rememberSaveable { mutableStateOf<ArrayList<String>?>(null) }
             // Tessere già contate come usate in questa apertura.
             var used by rememberSaveable { mutableStateOf(ArrayList<String>()) }
             val loaded = cards
-            if (loaded != null && pages == null) {
-                pages = pagesFor(loaded, requestedId, sortOrder, favoritesOrder)
+            if (loaded != null && pages == null && (!locked || catalog != null)) {
+                pages = if (locked) {
+                    CardQuery.lockScreen(loaded, sortOrder, favoritesOrder) {
+                        PersonalData.isPersonal(it.number, catalog?.find(it.storeId))
+                    }.mapTo(ArrayList()) { it.id }
+                } else {
+                    pagesFor(loaded, requestedId, sortOrder, favoritesOrder)
+                }
             }
             val ids = pages ?: return@setContent
             if (ids.isEmpty()) {
-                // Riquadro rapido senza tessere: si apre la lista per aggiungerne una.
                 LaunchedEffect(Unit) {
-                    startActivity(Intent(this@ShowCardActivity, MainActivity::class.java))
-                    finish()
+                    if (locked) unlockThenShow() else {
+                        // Riquadro rapido senza tessere: si apre la lista per aggiungerne una.
+                        startActivity(Intent(this@ShowCardActivity, MainActivity::class.java))
+                        finish()
+                    }
                 }
                 return@setContent
             }
@@ -121,6 +149,7 @@ class ShowCardActivity : ComponentActivity() {
                     ShowCardScreen(
                         card = card,
                         isCurrent = page == pager.currentPage,
+                        readOnly = locked,
                         onBack = ::finish,
                         onToggleFavorite = { repository.toggleFavorite(card.id) },
                         onEdit = { startActivity(EditCardActivity.edit(this@ShowCardActivity, card.id)) },
@@ -160,6 +189,29 @@ class ShowCardActivity : ComponentActivity() {
     }
 
     /**
+     * Sopra il blocco non c'è niente da mostrare (solo tessere personali, o nessuna): si chiede lo
+     * sblocco e poi si apre la schermata normale, come faceva il riquadro prima.
+     */
+    private fun unlockThenShow() {
+        val keyguard = getSystemService(KeyguardManager::class.java)
+        if (keyguard == null || !keyguard.isKeyguardLocked) {
+            startActivity(first(this).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+            finish()
+            return
+        }
+        keyguard.requestDismissKeyguard(this, object : KeyguardManager.KeyguardDismissCallback() {
+            override fun onDismissSucceeded() {
+                startActivity(first(this@ShowCardActivity).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+                finish()
+            }
+
+            override fun onDismissCancelled() = finish()
+
+            override fun onDismissError() = finish()
+        })
+    }
+
+    /**
      * Link di "Condividi". Il colore va nel link solo se scelto a mano: quello automatico chi riceve
      * lo calcola da sé (dall'icona del negozio, dal catalogo o dal nome), come per le sue tessere.
      */
@@ -179,7 +231,8 @@ class ShowCardActivity : ComponentActivity() {
 
     companion object {
         const val EXTRA_CARD_ID = "dev.cantacard.extra.CARD_ID"
-        private const val EXTRA_FIRST = "dev.cantacard.extra.FIRST_CARD"
+        internal const val EXTRA_FIRST_CARD = "dev.cantacard.extra.FIRST_CARD"
+        private const val EXTRA_FIRST = EXTRA_FIRST_CARD
 
         fun intent(context: Context, cardId: String): Intent =
             Intent(context, ShowCardActivity::class.java).putExtra(EXTRA_CARD_ID, cardId)
@@ -204,5 +257,21 @@ class ShowCardActivity : ComponentActivity() {
             val pool = CardQuery.sorted(cards.filter { it.archived == archived }, order, favoritesOrder)
             return pool.mapTo(ArrayList()) { it.id }
         }
+    }
+}
+
+/**
+ * La schermata della tessera sopra il blocco dello schermo, aperta dal riquadro rapido col telefono
+ * bloccato se l'utente l'ha permesso nelle impostazioni. Task suo, fuori dai recenti: non porta in
+ * primo piano una tessera o un modulo aperti prima, che resterebbero dietro il blocco.
+ */
+class LockedCardActivity : ShowCardActivity() {
+    override val overLockScreen: Boolean = true
+
+    companion object {
+        fun intent(context: Context): Intent =
+            Intent(context, LockedCardActivity::class.java)
+                .putExtra(ShowCardActivity.EXTRA_FIRST_CARD, true)
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
     }
 }

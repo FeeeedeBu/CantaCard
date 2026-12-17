@@ -15,13 +15,14 @@ class TestCards {
     val app: CantaCardApp = ApplicationProvider.getApplicationContext()
     private val added = mutableListOf<String>()
 
-    fun add(name: String, number: String, format: String, color: Int = 0xFF0F766E.toInt()): Card {
+    fun add(name: String, number: String, format: String, color: Int = 0xFF0F766E.toInt(), favorite: Boolean = false): Card {
         val card = Card(
             id = UUID.randomUUID().toString(),
             name = name,
             number = number,
             formatName = format,
             color = color,
+            favorite = favorite,
             createdAt = System.currentTimeMillis(),
             updatedAt = System.currentTimeMillis(),
         )

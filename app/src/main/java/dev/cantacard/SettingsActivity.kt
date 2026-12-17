@@ -102,6 +102,7 @@ class SettingsActivity : ComponentActivity() {
                 val storesStatus by nearby.stores.status.collectAsState()
                 val newsUnseen by app.news.unseen.collectAsState()
                 val storeLogos by app.storeLogos.enabled.collectAsState()
+                val showWhenLocked by app.listPrefs.showWhenLocked.collectAsState()
                 // Il file delle posizioni si legge solo qui (per il numero di negozi), non all'apertura.
                 LaunchedEffect(storesEnabled) { if (storesEnabled) nearby.stores.load() }
                 val active = remember(cards) { cards?.filterNot { it.archived }.orEmpty() }
@@ -142,6 +143,7 @@ class SettingsActivity : ComponentActivity() {
                             ),
                             newsUnseen = newsUnseen,
                             storeLogos = storeLogos,
+                            showWhenLocked = showWhenLocked,
                         ),
                         onBack = ::finish,
                         onSort = { sortDialog = true },
@@ -174,6 +176,12 @@ class SettingsActivity : ComponentActivity() {
                         onForgetPlaces = { forgetDialog = true },
                         onOsmCopyright = { openLink(Uri.parse(OSM_COPYRIGHT_URL)) },
                         onStoreLogosToggle = app.storeLogos::setEnabled,
+                        onShowWhenLockedToggle = { on ->
+                            app.listPrefs.setShowWhenLocked(on)
+                            // Android 13+: propone di aggiungere il riquadro alla tendina (se c'è già,
+                            // il sistema non chiede niente).
+                            if (on) CardTileService.requestAdd(this@SettingsActivity)
+                        },
                     )
                 }
 

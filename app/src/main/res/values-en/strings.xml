@@ -305,6 +305,9 @@
     <string name="settings_sync_off">Off: keep two phones in step</string>
     <string name="settings_export_body">A .zip file with cards and images</string>
     <string name="settings_restore_body">From a CantaCard .zip file</string>
+    <string name="settings_section_locked">Locked phone</string>
+    <string name="settings_show_when_locked">Cards without unlocking</string>
+    <string name="settings_show_when_locked_body">The “Cards” tile in the Quick Settings panel opens your cards even when the phone is locked: whoever holds the phone can see them, but not change them. The health card and other cards with personal data always ask you to unlock. If the tile isn\'t there, add it by editing the panel.</string>
     <string name="settings_section_info">About</string>
     <string name="settings_report_body">Opens GitHub with app version and phone already filled in</string>
     <string name="settings_version">Version %1$s</string>

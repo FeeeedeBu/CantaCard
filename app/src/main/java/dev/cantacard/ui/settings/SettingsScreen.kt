@@ -79,6 +79,8 @@ data class SettingsState(
     val newsUnseen: Boolean = false,
     /** Loghi scaricati dai siti nella scelta del negozio. */
     val storeLogos: Boolean = true,
+    /** Tessere dal riquadro rapido anche col telefono bloccato. */
+    val showWhenLocked: Boolean = false,
 )
 
 /**
@@ -105,6 +107,7 @@ fun SettingsScreen(
     onForgetPlaces: () -> Unit,
     onOsmCopyright: () -> Unit,
     onStoreLogosToggle: (Boolean) -> Unit = {},
+    onShowWhenLockedToggle: (Boolean) -> Unit = {},
 ) {
     Column(
         Modifier
@@ -199,6 +202,16 @@ fun SettingsScreen(
                     )
                     SettingRow(icon = R.drawable.ic_import, title = stringResource(R.string.import_menu), onClick = onImport)
                 }
+            }
+
+            FormSection(icon = R.drawable.ic_lock_open, title = R.string.settings_section_locked) {
+                ToggleRow(
+                    icon = R.drawable.ic_lock_open,
+                    title = stringResource(R.string.settings_show_when_locked),
+                    body = stringResource(R.string.settings_show_when_locked_body),
+                    checked = state.showWhenLocked,
+                    onToggle = onShowWhenLockedToggle,
+                )
             }
 
             NearbySection(state.nearby, onNearbyToggle, onNearbyPermission, onNearbyRetry, onForgetPlaces, onOsmCopyright)

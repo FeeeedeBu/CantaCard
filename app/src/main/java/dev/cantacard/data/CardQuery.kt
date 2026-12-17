@@ -60,6 +60,19 @@ object CardQuery {
         sorted(cards.filterNot { it.archived }, SortOrder.RECENT, favoritesOrder)
 
     /**
+     * Tessere che si possono vedere sopra il blocco dello schermo (riquadro rapido, se l'utente
+     * l'ha permesso): le attive nell'ordine della lista, tranne quelle personali ([isPersonal]:
+     * tessera sanitaria, codice fiscale...), che chiedono sempre lo sblocco (scelta dell'utente del
+     * 17/12/2026).
+     */
+    fun lockScreen(
+        cards: List<Card>,
+        order: SortOrder,
+        favoritesOrder: SortOrder = order,
+        isPersonal: (Card) -> Boolean,
+    ): List<Card> = sorted(cards.filter { !it.archived && !isPersonal(it) }, order, favoritesOrder)
+
+    /**
      * Posizioni da dare a un gruppo di tessere (preferite o altre) quando passa all'ordine
      * personalizzato: se nessuna ne ha ancora una, restano nell'ordine in cui si vedono ora
      * ([group]); altrimenti niente (quelle senza posizione vanno in fondo). Id → posizione.

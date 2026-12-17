@@ -47,6 +47,15 @@
             android:taskAffinity="io.github.loller111.cantacard.card"
             android:theme="@style/Theme.CantaCard.Code" />
 
+        <!-- La tessera sopra il blocco dello schermo (riquadro rapido, se permesso nelle impostazioni):
+             task suo e fuori dai recenti, solo da guardare. -->
+        <activity
+            android:name=".LockedCardActivity"
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:taskAffinity="io.github.loller111.cantacard.locked"
+            android:theme="@style/Theme.CantaCard.Code" />
+
         <activity
             android:name=".StorePickerActivity"
             android:exported="false"
