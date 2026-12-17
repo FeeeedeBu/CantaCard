@@ -26,12 +26,14 @@ import java.io.IOException
  * con" (`ACTION_VIEW application/pdf`). Copia l'immagine (per il PDF la pagina col codice, se no la
  * prima) tra i file provvisori, prova a leggerci un codice e apre il modulo di una nuova tessera
  * con l'immagine da ritagliare. Se il codice è il QR di una tessera condivisa da un'altra persona,
- * apre invece il modulo con quella tessera.
+ * apre invece il modulo con quella tessera. Se in un'immagine ci sono due o più codici, passa a
+ * «Più tessere da una foto» ([MultiAddActivity]), che propone un modulo per ogni codice.
  */
 class ShareImageActivity : ComponentActivity() {
 
     private sealed interface Prepared {
         class Ready(val path: String, val code: ScannedCode?) : Prepared
+        class Several(val items: List<MultiAddActivity.Item>) : Prepared
         data object Unreadable : Prepared
         data object Locked : Prepared
     }
@@ -52,10 +54,11 @@ class ShareImageActivity : ComponentActivity() {
             when (result) {
                 Prepared.Locked -> toast(R.string.share_pdf_locked)
                 Prepared.Unreadable -> toast(if (pdf) R.string.share_pdf_unreadable else R.string.share_unreadable)
+                is Prepared.Several -> startActivity(MultiAddActivity.fromItems(this@ShareImageActivity, result.items))
                 is Prepared.Ready -> {
                     // Screenshot (o PDF) del QR di tessere condivise: si aggiungono quelle, senza immagine.
-                    val link = result.code?.takeIf { it.format == CodeFormat.QR_CODE }?.text
-                    if (link != null && SharedCard.parseAll(link) != null) {
+                    val link = sharedLink(result.code)
+                    if (link != null) {
                         File(result.path).delete()
                         OpenLinkActivity.openShared(this@ShareImageActivity, link)
                     } else {
@@ -72,10 +75,16 @@ class ShareImageActivity : ComponentActivity() {
 
     private fun prepareImage(uri: Uri): Prepared {
         val bitmap = Bitmaps.decode(this, uri) ?: return Prepared.Unreadable
-        val path = saveTemp(bitmap) ?: return Prepared.Unreadable
         val pixels = IntArray(bitmap.width * bitmap.height)
         bitmap.getPixels(pixels, 0, bitmap.width, 0, 0, bitmap.width, bitmap.height)
-        return Prepared.Ready(path, BarcodeDecoder.decodeImage(pixels, bitmap.width, bitmap.height))
+        val code = BarcodeDecoder.decodeImage(pixels, bitmap.width, bitmap.height)
+        // Il QR di tessere condivise vale da solo, anche con altri codici attorno.
+        if (sharedLink(code) == null) {
+            val items = MultiAddActivity.items(this, bitmap)
+            if (items.size >= 2) return Prepared.Several(items)
+        }
+        val path = saveTemp(bitmap) ?: return Prepared.Unreadable
+        return Prepared.Ready(path, code)
     }
 
     private fun preparePdf(uri: Uri): Prepared = when (val read = PdfCodes.read(this, uri)) {
@@ -87,6 +96,10 @@ class ShareImageActivity : ComponentActivity() {
             path?.let { Prepared.Ready(it, read.code) } ?: Prepared.Unreadable
         }
     }
+
+    /** Il link se [code] è il QR di tessere condivise, altrimenti `null`. */
+    private fun sharedLink(code: ScannedCode?): String? =
+        code?.takeIf { it.format == CodeFormat.QR_CODE }?.text?.takeIf { SharedCard.parseAll(it) != null }
 
     /** Percorso del JPEG provvisorio da ritagliare nel modulo; `null` se non si scrive. */
     private fun saveTemp(bitmap: Bitmap): String? {

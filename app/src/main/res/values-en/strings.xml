@@ -507,4 +507,25 @@
         <item>Nearby cards: the cards of the store you\'re in, at the top of the list. Turn them on in the settings; your location never leaves the phone.</item>
         <item>Catalogue: Top Supermercati, Todis, Prix, Sisa and ARD Discount join.</item>
     </string-array>
+    <!-- Several cards from one photo -->
+    <string name="multi_row_title">Several cards from one photo</string>
+    <string name="multi_row_hint">Take one photo of your cards laid out together, then pick it from the gallery</string>
+    <string name="multi_searching">Looking for codes in the photo…</string>
+    <string name="multi_skipped_title">Card %1$d of %2$d not added</string>
+    <string name="multi_skipped_text">Go on to the next card found in the photo?</string>
+    <string name="multi_next">Next</string>
+    <string name="multi_stop">Stop here</string>
+    <string name="multi_none">No codes found in the photo. Try a closer, sharper photo.</string>
+    <string name="multi_all_existing">All the codes in the photo are already among your cards</string>
+    <plurals name="multi_some_existing">
+        <item quantity="one">%d code is already among your cards: skipping it</item>
+        <item quantity="other">%d codes are already among your cards: skipping them</item>
+    </plurals>
+    <plurals name="multi_added">
+        <item quantity="one">%d card added</item>
+        <item quantity="other">%d cards added</item>
+    </plurals>
+    <string name="multi_form_title">Card %1$d of %2$d</string>
+    <string name="multi_preview_title">Found here in the photo</string>
+    <string name="multi_preview_hint">Choose the store for this card: number and format are already filled in.</string>
 </resources>
