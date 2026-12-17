@@ -1,0 +1,81 @@
+# Test sull'emulatore (app/src/androidTest): la tessera aperta mostra un codice leggibile dallo
+# schermo, la lista apre le tessere, i loghi SVG si disegnano davvero, il salvataggio su disco.
+# Su Android 8.0 (API 26, la versione minima) e Android 16 (API 36), in parallelo.
+# Si avvia a mano ("Run workflow") e lo richiama il workflow Release prima di firmare: se un test
+# fallisce la release non parte. Dati inventati, nessuna rete richiesta dai test.
+name: Test sull'emulatore
+
+on:
+  workflow_dispatch:
+  workflow_call:
+  # PROVVISORIO, solo per la prima prova sul branch (workflow_dispatch vale solo da main): da togliere.
+  push:
+    branches: [claude/clever-cori-0sts0y]
+
+permissions:
+  contents: read
+
+jobs:
+  emulator:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        api-level: [26, 36]
+    name: Android API ${{ matrix.api-level }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - uses: gradle/actions/setup-gradle@v5
+        with:
+          cache-read-only: ${{ github.ref_name != github.event.repository.default_branch }}
+
+      # L'emulatore x86_64 è veloce solo con KVM.
+      - name: Abilita KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      # Prima l'app e i test, così l'emulatore resta acceso il meno possibile.
+      - name: Build dell'app e dei test
+        run: ./gradlew assembleGithubDebug assembleGithubDebugAndroidTest --stacktrace
+
+      - name: Test sull'emulatore
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: ${{ matrix.api-level }}
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -camera-back none
+          script: ./gradlew connectedGithubDebugAndroidTest --stacktrace
+
+      - name: Risultati
+        if: always()
+        run: |
+          shopt -s globstar nullglob
+          for f in app/build/outputs/androidTest-results/connected/**/*.xml; do
+            tests="$(grep -o 'tests="[0-9]*"' "$f" | head -1)"
+            failures="$(grep -o 'failures="[0-9]*"' "$f" | head -1)"
+            echo "API ${{ matrix.api-level }}: $tests $failures" | tee -a "$GITHUB_STEP_SUMMARY"
+            grep -q "<failure" "$f" && { echo "== $f"; grep -A20 "<failure" "$f" | head -60; }
+          done
+          true
+
+      - name: Rapporto dei test
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: emulatore-api-${{ matrix.api-level }}
+          path: |
+            app/build/reports/androidTests/
+            app/build/outputs/androidTest-results/
+          retention-days: 14

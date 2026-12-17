@@ -5,6 +5,8 @@
 # Costruisce anche l'AAB della variante "play" per Google Play, firmato con la stessa chiave (che è
 # anche la chiave di caricamento del Play), e lo lascia come artifact del workflow da caricare nella
 # Play Console. Con "Crea anche la release su GitHub" spento fa solo l'AAB.
+# Prima di tutto fa girare i test sull'emulatore (emulator.yml, Android 8.0 e 16): se ne fallisce
+# uno, non firma e non pubblica niente.
 #
 # Segreti (Settings → Secrets and variables → Actions), messi solo dall'utente:
 #   CANTACARD_KEYSTORE_BASE64  il file cantacard-release.jks in base64
@@ -32,7 +34,11 @@ permissions:
 concurrency: release
 
 jobs:
+  emulator:
+    uses: ./.github/workflows/emulator.yml
+
   release:
+    needs: emulator
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
