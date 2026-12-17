@@ -316,8 +316,12 @@ Klarna e che spesso chiede aggiornamenti proprio alla cassa).
   GitHub (pre-release, `CantaCard-0.4.17.apk`, 2.558.978 byte, test sull'emulatore e certificato
   verificati dal workflow) e come AAB nell'artifact `CantaCard-0.4.17-play`. Il riquadro apre le tessere nell'ordine della lista (prima la
   prima preferita, poi si scorre): voluto.
-- Spazi della lista (17/12/2026, richiesta dell'utente, **non ancora uscita**, vista solo nelle
-  anteprime dall'emulatore): sottotitolo dell'intestazione alzato di 15 dp nello spazio sotto il titolo
+- Spazi della lista (17/12/2026, richiesta dell'utente; versione portata a **0.4.18** (versionCode 29)
+  con la voce in `News.entries`, note in `.github/release-notes/v0.4.18.md` e
+  `play/release-notes/0.4.18.txt` (riassumono anche catalogo 17–23, righe colorate nella scelta del
+  negozio e zero iniziale degli EAN-13); **uscita il 17/12/2026** su GitHub (pre-release,
+  `CantaCard-0.4.18.apk`, 2.569.426 byte, test sull'emulatore e certificato verificati dal workflow) e
+  come AAB nell'artifact `CantaCard-0.4.18-play`; vista solo nelle anteprime dall'emulatore, mai sul telefono): sottotitolo dell'intestazione alzato di 15 dp nello spazio sotto il titolo
   (`pullUp`) e allineato alla "C" del titolo (rientro 79 dp), 8 dp fino alla ricerca; filtri a 6 dp dall'intestazione; sopra la griglia 2 dp se in cima c'è "Preferite" o la riga "Qui
   vicino" (22/8 dp solo se in cima c'è una tessera, per i cappelli); titoli di sezione senza margine
   sopra e "Le tue tessere" alzato di 10 dp (feste) o 4 dp verso le preferite. Logo dell'intestazione della lista
@@ -332,7 +336,7 @@ Klarna e che spesso chiede aggiornamenti proprio alla cassa).
   **Unica eccezione** alla regola "nessun font aggiunto": il resto dell'app usa il font di sistema. Se
   il titolo deve mostrare altri caratteri (accenti, nuove traduzioni), rifare il sottoinsieme con
   `pyftsubset` da `Baloo2[wght].ttf` di google/fonts.
-- Zero iniziale degli EAN-13 (17/12/2026, segnalato dall'utente, **non ancora uscito**): ZXing
+- Zero iniziale degli EAN-13 (17/12/2026, segnalato dall'utente, **uscito nella 0.4.18**): ZXing
   restituiva un EAN-13 che comincia con `0` come UPC-A senza lo `0` (stesse barre). Ora
   `BarcodeDecoder.asEan13` lo riporta a EAN-13 con lo `0` (fotocamera, foto, immagine condivisa).
   Le tessere già salvate come UPC-A **restano come sono** (scelta dell'utente: in cassa si leggono
