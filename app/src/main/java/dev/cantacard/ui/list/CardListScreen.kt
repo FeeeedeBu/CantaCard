@@ -693,7 +693,7 @@ private fun FilterRow(
         contentPadding = PaddingValues(horizontal = 16.dp),
         modifier = Modifier
             .fillMaxWidth()
-            .padding(top = 12.dp, bottom = 4.dp),
+            .padding(top = 6.dp, bottom = 4.dp),
     ) {
         item(key = "all") {
             Pill(stringResource(R.string.filter_all), onAll, selected = label == null && !showArchived)

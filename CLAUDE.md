@@ -304,7 +304,7 @@ Klarna e che spesso chiede aggiornamenti proprio alla cassa).
   prima preferita, poi si scorre): voluto.
 - Spazi della lista (17/12/2026, richiesta dell'utente, **non ancora uscita**, vista solo nelle
   anteprime dall'emulatore): sottotitolo dell'intestazione alzato di 12 dp nello spazio sotto il titolo
-  (`pullUp`), 8 dp fino alla ricerca; sopra la griglia 2 dp se in cima c'è "Preferite" o la riga "Qui
+  (`pullUp`), 8 dp fino alla ricerca; filtri a 6 dp dall'intestazione; sopra la griglia 2 dp se in cima c'è "Preferite" o la riga "Qui
   vicino" (22/8 dp solo se in cima c'è una tessera, per i cappelli); titoli di sezione senza margine
   sopra e "Le tue tessere" alzato di 10 dp (feste) o 4 dp verso le preferite.
 - Icona: la tessera con la faccia che urla, inclinata di 8°, su verde acqua (vettoriale): icona
