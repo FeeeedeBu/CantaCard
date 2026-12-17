@@ -310,7 +310,11 @@ Klarna e che spesso chiede aggiornamenti proprio alla cassa).
   scorciatoie della schermata di blocco (Samsung: Impostazioni → Schermata di blocco → Scorciatoie):
   bloccato apre le tessere sopra il blocco; sbloccato (o con l'impostazione spenta) apre la schermata
   normale della prima tessera, con lo sblocco se serve. **Non è certo che Samsung la apra senza
-  sblocco dall'angolo: da provare sul telefono.** Test `iconWhenUnlockedOpensTheNormalScreen` e
+  sblocco dall'angolo: da provare sul telefono.** Provato dall'utente (17/12/2026, Samsung): dall'angolo
+  della schermata di blocco **chiede sempre lo sblocco** (Samsung lo evita solo per le sue funzioni,
+  come la torcia); il **riquadro della tendina invece funziona** senza sblocco. L'icona resta (a
+  telefono sbloccato apre la prima tessera). Idee rimandate dall'utente: griglia delle tessere prima
+  del codice, indicazione «2 di 8» per lo scorrimento, notifica fissa nella schermata di blocco. Test `iconWhenUnlockedOpensTheNormalScreen` e
   `iconFollowsTheSetting`. Note in `.github/release-notes/v0.4.17.md` e
   `play/release-notes/0.4.17.txt` (riassume anche 0.4.15 e 0.4.16); **uscita il 17/12/2026** su
   GitHub (pre-release, `CantaCard-0.4.17.apk`, 2.558.978 byte, test sull'emulatore e certificato
