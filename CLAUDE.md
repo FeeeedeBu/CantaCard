@@ -316,6 +316,11 @@ Klarna e che spesso chiede aggiornamenti proprio alla cassa).
   GitHub (pre-release, `CantaCard-0.4.17.apk`, 2.558.978 byte, test sull'emulatore e certificato
   verificati dal workflow) e come AAB nell'artifact `CantaCard-0.4.17-play`. Il riquadro apre le tessere nell'ordine della lista (prima la
   prima preferita, poi si scorre): voluto.
+- Zero iniziale degli EAN-13 (17/12/2026, segnalato dall'utente, **non ancora uscito**): ZXing
+  restituiva un EAN-13 che comincia con `0` come UPC-A senza lo `0` (stesse barre). Ora
+  `BarcodeDecoder.asEan13` lo riporta a EAN-13 con lo `0` (fotocamera, foto, immagine condivisa).
+  Le tessere già salvate come UPC-A **restano come sono** (scelta dell'utente: in cassa si leggono
+  uguali). Test in `BarcodeDecoderTest`.
 - Icona: la tessera con la faccia che urla, inclinata di 8°, su verde acqua (vettoriale): icona
   adattiva + monocromatica + logo dell'intestazione. Le mani del concept "Carta canta" sono state
   tolte su richiesta dell'utente. APK release 2,06 MB. Dal 13/11/2026 bocca a spicchio curvo (disegno
