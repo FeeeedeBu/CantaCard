@@ -320,6 +320,21 @@ Klarna e che spesso chiede aggiornamenti proprio alla cassa).
   GitHub (pre-release, `CantaCard-0.4.17.apk`, 2.558.978 byte, test sull'emulatore e certificato
   verificati dal workflow) e come AAB nell'artifact `CantaCard-0.4.17-play`. Il riquadro apre le tessere nell'ordine della lista (prima la
   prima preferita, poi si scorre): voluto.
+- Più tessere da una foto (17/12/2026, idea 6 della lista di idee, richiesta dell'utente; **non
+  ancora uscita**, provata solo dai test sull'emulatore): riga «Più tessere da una foto» in cima alla
+  scelta del negozio (solo in aggiunta, non nel cambio negozio; nascosta durante la ricerca) che apre
+  la galleria (Photo Picker), e immagine condivisa con l'app (`ShareImageActivity`) con **due o più
+  codici** (il QR di una tessera condivisa resta una tessera sola). `MultiAddActivity` cerca tutti i
+  codici (`BarcodeDecoder.decodeAll`: `GenericMultipleBarcodeReader` di ZXing con TRY_HARDER, foto
+  letta fino a 3072 px; in ordine di lettura, a righe dall'alto), **salta quelli già tra le tessere**
+  (stesso numero, qualsiasi negozio: `CardQuery.compactNumber`) e apre il modulo di aggiunta per **uno
+  alla volta** (scelta dell'utente), già compilato con numero e formato, titolo «Tessera N di M» e il
+  riquadro «Trovata qui nella foto» col **pezzo di foto attorno al codice** (scelta dell'utente: per
+  capire di quale tessera si tratta; `FoundCode.cardRegion`, WebP in `cache/multi-add`, cancellati
+  alla fine). Il negozio si sceglie nel modulo. Chiudendo un modulo senza salvare si chiede «Avanti»
+  o «Basta così». Nessun permesso, connessione, dato o dipendenza nuovi (informativa invariata). Test:
+  `BarcodeDecoderTest` (più codici in un'immagine, ordine, pezzo di foto) e `MultiAddTest` (2
+  sull'emulatore). Prove riuscite su API 26 e 36 il 17/12/2026.
 - Icona: la tessera con la faccia che urla, inclinata di 8°, su verde acqua (vettoriale): icona
   adattiva + monocromatica + logo dell'intestazione. Le mani del concept "Carta canta" sono state
   tolte su richiesta dell'utente. APK release 2,06 MB. Dal 13/11/2026 bocca a spicchio curvo (disegno
