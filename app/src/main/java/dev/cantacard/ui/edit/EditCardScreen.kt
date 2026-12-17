@@ -1,5 +1,8 @@
 package dev.cantacard.ui.edit
 
+import androidx.compose.foundation.Image
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.foundation.layout.heightIn
 import dev.cantacard.ui.contentColorOn
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.selected
@@ -127,6 +130,8 @@ fun EditCardScreen(
     initialCode: ScannedCode?,
     /** Colore scelto a mano da chi ha condiviso la tessera (`null` = automatico). */
     initialColor: Int? = null,
+    /** Tessera trovata in una foto con più tessere: pezzo di foto e posizione. */
+    foundIn: FoundInPhoto? = null,
     images: ImageStore,
     hasCamera: Boolean,
     /** Tessera da salvare e immagini (fronte e retro) nuove o da togliere. */
@@ -209,7 +214,9 @@ fun EditCardScreen(
     val cardColor = if (!colorKnown && original != null) original.color else colorChoice ?: automaticColor
 
     val dirty = if (original == null) {
-        name.trim() != prefilledName || number.isNotBlank() || note.isNotBlank() || storeId != initialStoreId ||
+        name.trim() != prefilledName ||
+            // Dalla foto con più tessere il numero è già letto: chiudere senza toccare niente salta la tessera.
+            (if (foundIn != null) number != initialCode?.text.orEmpty() else number.isNotBlank()) || note.isNotBlank() || storeId != initialStoreId ||
             pendingImage != null || colorChoice != null || pendingBack != null || expiry != null || labels.isNotEmpty()
     } else {
         name != original.name || number != original.number || storeId != original.storeId ||
@@ -465,7 +472,11 @@ fun EditCardScreen(
                 .imePadding(),
         ) {
             FormTopBar(
-                title = stringResource(if (original == null) R.string.add_card_title else R.string.edit_card_title),
+                title = if (foundIn != null) {
+                    stringResource(R.string.multi_form_title, foundIn.index, foundIn.total)
+                } else {
+                    stringResource(if (original == null) R.string.add_card_title else R.string.edit_card_title)
+                },
                 onClose = { if (dirty) confirmDiscard = true else onClose() },
             )
             Column(
@@ -490,6 +501,8 @@ fun EditCardScreen(
                     verticalArrangement = Arrangement.spacedBy(14.dp),
                     modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 20.dp, bottom = 20.dp),
                 ) {
+                    if (foundIn != null) FoundInPhotoSection(foundIn)
+
                     FormSection(icon = R.drawable.ic_store, title = R.string.section_store) {
                         StoreField(
                             store = store,
@@ -1080,3 +1093,30 @@ class ImageChanges(
     val newBack: File?,
     val removeBack: Boolean,
 )
+
+/** Tessera [index] di [total] trovata in una foto con più tessere; [preview] = pezzo di foto attorno al codice. */
+data class FoundInPhoto(val preview: String?, val index: Int, val total: Int)
+
+/** Il pezzo di foto attorno al codice, per capire di quale tessera si tratta e scegliere il negozio. */
+@Composable
+private fun FoundInPhotoSection(found: FoundInPhoto) {
+    FormSection(icon = R.drawable.ic_image, title = R.string.multi_preview_title) {
+        val image = rememberCardImage(found.preview?.let(::File))
+        if (image != null) {
+            Image(
+                bitmap = image.bitmap,
+                contentDescription = stringResource(R.string.multi_preview_title),
+                contentScale = ContentScale.Fit,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .heightIn(max = 220.dp)
+                    .clip(RoundedCornerShape(16.dp)),
+            )
+        }
+        Text(
+            text = stringResource(R.string.multi_preview_hint),
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+    }
+}

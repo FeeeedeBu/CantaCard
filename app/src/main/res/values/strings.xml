@@ -427,4 +427,25 @@
         <item>Tessere vicine: le tessere del negozio in cui ti trovi, in cima alla lista. Si attivano nelle impostazioni e la posizione non esce dal telefono.</item>
         <item>Catalogo: arrivano Top Supermercati, Todis, Prix, Sisa e ARD Discount.</item>
     </string-array>
+    <!-- Più tessere da una foto -->
+    <string name="multi_row_title">Più tessere da una foto</string>
+    <string name="multi_row_hint">Fotografa le tessere tutte insieme sul tavolo, poi sceglila dalla galleria</string>
+    <string name="multi_searching">Cerco i codici nella foto…</string>
+    <string name="multi_skipped_title">Tessera %1$d di %2$d non aggiunta</string>
+    <string name="multi_skipped_text">Vuoi passare alla tessera successiva trovata nella foto?</string>
+    <string name="multi_next">Avanti</string>
+    <string name="multi_stop">Basta così</string>
+    <string name="multi_none">Nessun codice trovato nella foto. Prova con una foto più vicina e nitida.</string>
+    <string name="multi_all_existing">I codici della foto sono già tutti tra le tue tessere</string>
+    <plurals name="multi_some_existing">
+        <item quantity="one">%d codice è già tra le tue tessere: lo salto</item>
+        <item quantity="other">%d codici sono già tra le tue tessere: li salto</item>
+    </plurals>
+    <plurals name="multi_added">
+        <item quantity="one">%d tessera aggiunta</item>
+        <item quantity="other">%d tessere aggiunte</item>
+    </plurals>
+    <string name="multi_form_title">Tessera %1$d di %2$d</string>
+    <string name="multi_preview_title">Trovata qui nella foto</string>
+    <string name="multi_preview_hint">Scegli il negozio di questa tessera: numero e formato sono già compilati.</string>
 </resources>

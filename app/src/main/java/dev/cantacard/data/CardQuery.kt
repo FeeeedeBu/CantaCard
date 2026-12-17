@@ -162,7 +162,8 @@ object CardQuery {
         }
     }
 
-    private fun compactNumber(number: String): String =
+    /** Numero senza spazi e senza maiuscole, per riconoscere la stessa tessera. */
+    fun compactNumber(number: String): String =
         number.filterNot { it.isWhitespace() }.lowercase(Locale.ROOT)
 
     fun normalize(text: String): String =

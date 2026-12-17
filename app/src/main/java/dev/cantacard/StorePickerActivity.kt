@@ -9,6 +9,7 @@ import androidx.activity.ComponentActivity
 import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContract
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.runtime.collectAsState
@@ -27,6 +28,14 @@ class StorePickerActivity : ComponentActivity() {
 
     private val editLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
         if (it.resultCode == Activity.RESULT_OK) finish()
+    }
+
+    /** «Più tessere da una foto»: foto dalla galleria (Photo Picker, nessun permesso). */
+    private val multiLauncher = registerForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
+        if (uri != null) {
+            startActivity(MultiAddActivity.fromImage(this, uri))
+            finish()
+        }
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -56,6 +65,9 @@ class StorePickerActivity : ComponentActivity() {
                     },
                     onBack = ::finish,
                     onUpdate = repository::updateNow,
+                    onMulti = if (pickMode) null else {
+                        { multiLauncher.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) }
+                    },
                 )
             }
         }

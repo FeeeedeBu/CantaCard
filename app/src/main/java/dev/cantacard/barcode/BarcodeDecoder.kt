@@ -8,10 +8,49 @@ import com.google.zxing.MultiFormatReader
 import com.google.zxing.RGBLuminanceSource
 import com.google.zxing.ReaderException
 import com.google.zxing.common.HybridBinarizer
+import com.google.zxing.multi.GenericMultipleBarcodeReader
 import dev.cantacard.data.CodeFormat
 
 /** Codice letto da fotocamera o immagine. */
 data class ScannedCode(val text: String, val format: CodeFormat)
+
+/** Riquadro in pixel (estremi compresi a sinistra e in alto, esclusi a destra e in basso). */
+data class Box(val left: Int, val top: Int, val right: Int, val bottom: Int) {
+    val width: Int get() = right - left
+    val height: Int get() = bottom - top
+}
+
+/**
+ * Un codice trovato in una foto con più tessere, con i punti in cui ZXing l'ha visto (per i codici
+ * a barre due punti alle estremità di una riga, per i QR gli angoli).
+ */
+data class FoundCode(
+    val code: ScannedCode,
+    val minX: Float,
+    val minY: Float,
+    val maxX: Float,
+    val maxY: Float,
+) {
+    internal val centerX: Float get() = (minX + maxX) / 2
+    internal val centerY: Float get() = (minY + maxY) / 2
+
+    /**
+     * La parte della foto in cui probabilmente c'è la tessera di questo codice, per riconoscerla:
+     * attorno al codice, più larga che alta come una tessera (alta se il codice è in verticale),
+     * dentro l'immagine [width]×[height]. Il codice di solito è largo circa metà della tessera.
+     */
+    fun cardRegion(width: Int, height: Int): Box {
+        val size = maxOf(maxX - minX, maxY - minY, 40f)
+        val vertical = maxY - minY > maxX - minX
+        val long = size * 2.2f
+        val short = size * 1.5f
+        val w = (if (vertical) short else long).coerceAtMost(width.toFloat())
+        val h = (if (vertical) long else short).coerceAtMost(height.toFloat())
+        val left = (centerX - w / 2).coerceIn(0f, width - w).toInt()
+        val top = (centerY - h / 2).coerceIn(0f, height - h).toInt()
+        return Box(left, top, (left + w.toInt()).coerceAtMost(width), (top + h.toInt()).coerceAtMost(height))
+    }
+}
 
 /** Lettura dei codici con ZXing (JVM puro, testabile senza Android). */
 object BarcodeDecoder {
@@ -37,6 +76,60 @@ object BarcodeDecoder {
         null
     } finally {
         reader.reset()
+    }
+
+    /**
+     * Tutti i codici di un'immagine ARGB (es. foto di più tessere sul tavolo), ciascuno una volta,
+     * in ordine di lettura (dall'alto in basso, poi da sinistra a destra). Con TRY_HARDER ZXing
+     * prova anche i codici a barre in verticale. Se non ne trova nessuno così, prova la lettura di
+     * un codice solo ([decodeImage]), senza posizione: tutta l'immagine.
+     */
+    fun decodeAll(pixels: IntArray, width: Int, height: Int): List<FoundCode> {
+        val hints = HashMap<DecodeHintType, Any>()
+        hints[DecodeHintType.POSSIBLE_FORMATS] = formats
+        hints[DecodeHintType.TRY_HARDER] = true
+        val results = try {
+            GenericMultipleBarcodeReader(MultiFormatReader())
+                .decodeMultiple(BinaryBitmap(HybridBinarizer(RGBLuminanceSource(width, height, pixels))), hints)
+                .toList()
+        } catch (e: ReaderException) {
+            emptyList()
+        }
+        val found = LinkedHashMap<ScannedCode, FoundCode>()
+        for (result in results) {
+            val format = CodeFormat.fromName(result.barcodeFormat.name) ?: continue
+            if (result.text.isNullOrEmpty()) continue
+            val points = result.resultPoints?.filterNotNull().orEmpty()
+            if (points.isEmpty()) continue
+            val code = ScannedCode(result.text, format)
+            if (code in found) continue
+            found[code] = FoundCode(
+                code = code,
+                minX = points.minOf { it.x },
+                minY = points.minOf { it.y },
+                maxX = points.maxOf { it.x },
+                maxY = points.maxOf { it.y },
+            )
+        }
+        if (found.isEmpty()) {
+            val single = decodeImage(pixels, width, height) ?: return emptyList()
+            return listOf(FoundCode(single, 0f, 0f, width.toFloat(), height.toFloat()))
+        }
+        return readingOrder(found.values.toList(), height)
+    }
+
+    /**
+     * In ordine di lettura, come le tessere sul tavolo: a righe dall'alto, ogni riga da sinistra.
+     * Un codice sta nella stessa riga del primo se il suo centro è al massimo [height]/8 più in basso.
+     */
+    internal fun readingOrder(codes: List<FoundCode>, height: Int): List<FoundCode> {
+        val gap = height / 8f
+        val rows = mutableListOf<MutableList<FoundCode>>()
+        for (code in codes.sortedBy { it.centerY }) {
+            val row = rows.lastOrNull()
+            if (row != null && code.centerY - row.first().centerY <= gap) row += code else rows += mutableListOf(code)
+        }
+        return rows.flatMap { row -> row.sortedBy { it.centerX } }
     }
 
     /**

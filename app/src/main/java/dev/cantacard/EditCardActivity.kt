@@ -19,6 +19,7 @@ import dev.cantacard.data.SharedCard
 import dev.cantacard.image.ImageLoader
 import dev.cantacard.ui.CantaCardTheme
 import dev.cantacard.ui.edit.EditCardScreen
+import dev.cantacard.ui.edit.FoundInPhoto
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import java.io.IOException
@@ -41,6 +42,10 @@ class EditCardActivity : ComponentActivity() {
             CodeFormat.fromName(intent.getStringExtra(EXTRA_CODE_FORMAT))?.let { ScannedCode(text, it) }
         }
         val initialColor = if (intent.hasExtra(EXTRA_COLOR)) intent.getIntExtra(EXTRA_COLOR, 0) else null
+        val foundIn = intent.getStringExtra(EXTRA_FOUND_PREVIEW).let { preview ->
+            val total = intent.getIntExtra(EXTRA_FOUND_TOTAL, 0)
+            if (total > 0) FoundInPhoto(preview, intent.getIntExtra(EXTRA_FOUND_INDEX, 1), total) else null
+        }
         val hasCamera = packageManager.hasSystemFeature(PackageManager.FEATURE_CAMERA_ANY)
         // Nuovo modulo: via i file provvisori lasciati da modifiche annullate (non quello condiviso).
         if (savedInstanceState == null) images.clearTemp(except = initialCrop)
@@ -66,6 +71,7 @@ class EditCardActivity : ComponentActivity() {
                     initialCrop = initialCrop,
                     initialCode = initialCode,
                     initialColor = initialColor,
+                    foundIn = foundIn,
                     images = images,
                     hasCamera = hasCamera,
                     onSave = { card, changes ->
@@ -115,6 +121,9 @@ class EditCardActivity : ComponentActivity() {
         private const val EXTRA_CODE_TEXT = "dev.cantacard.extra.EDIT_CODE_TEXT"
         private const val EXTRA_CODE_FORMAT = "dev.cantacard.extra.EDIT_CODE_FORMAT"
         private const val EXTRA_COLOR = "dev.cantacard.extra.EDIT_COLOR"
+        private const val EXTRA_FOUND_PREVIEW = "dev.cantacard.extra.EDIT_FOUND_PREVIEW"
+        private const val EXTRA_FOUND_INDEX = "dev.cantacard.extra.EDIT_FOUND_INDEX"
+        private const val EXTRA_FOUND_TOTAL = "dev.cantacard.extra.EDIT_FOUND_TOTAL"
 
         /** Nuova tessera, con il negozio scelto dal catalogo (`null` = "Altro negozio"). */
         fun add(context: Context, storeId: String? = null, name: String? = null): Intent =
@@ -128,6 +137,18 @@ class EditCardActivity : ComponentActivity() {
                 .putExtra(EXTRA_CROP, cropPath)
                 .putExtra(EXTRA_CODE_TEXT, code?.text)
                 .putExtra(EXTRA_CODE_FORMAT, code?.format?.name)
+
+        /**
+         * Nuova tessera trovata in una foto con più tessere ([MultiAddActivity]): codice già letto,
+         * pezzo di foto attorno al codice ([preview], solo da guardare) e posizione ([index] di [total]).
+         */
+        fun addFromMulti(context: Context, code: ScannedCode, preview: String?, index: Int, total: Int): Intent =
+            Intent(context, EditCardActivity::class.java)
+                .putExtra(EXTRA_CODE_TEXT, code.text)
+                .putExtra(EXTRA_CODE_FORMAT, code.format.name)
+                .putExtra(EXTRA_FOUND_PREVIEW, preview)
+                .putExtra(EXTRA_FOUND_INDEX, index)
+                .putExtra(EXTRA_FOUND_TOTAL, total)
 
         /** Nuova tessera ricevuta da un'altra persona (link o QR di "Condividi"). */
         fun addShared(context: Context, shared: SharedCard): Intent =

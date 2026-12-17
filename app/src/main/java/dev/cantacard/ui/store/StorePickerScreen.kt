@@ -86,6 +86,8 @@ fun StorePickerScreen(
     onPick: (StoreChoice) -> Unit,
     onBack: () -> Unit,
     onUpdate: suspend () -> UpdateResult,
+    /** «Più tessere da una foto»: solo nell'aggiunta, `null` nel cambio negozio. */
+    onMulti: (() -> Unit)? = null,
 ) {
     var query by rememberSaveable { mutableStateOf("") }
     val stores = remember(catalog, query) { catalog?.let { StoreQuery.search(it.stores, query) } }
@@ -135,6 +137,14 @@ fun StorePickerScreen(
                             onPick(StoreChoice(storeId = null, name = trimmed.ifEmpty { null }))
                         },
                     )
+                }
+                if (onMulti != null && trimmed.isEmpty()) {
+                    item(key = "multi") {
+                        MultiPhotoRow(onClick = {
+                            focusManager.clearFocus()
+                            onMulti()
+                        })
+                    }
                 }
                 if (stores != null) {
                     if (stores.isEmpty()) {
@@ -265,6 +275,32 @@ private fun OtherStoreRow(query: String, selected: Boolean, onClick: () -> Unit)
             Text(
                 text = if (query.isEmpty()) stringResource(R.string.store_other_hint)
                 else stringResource(R.string.store_other_named, query),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis,
+            )
+        }
+    }
+}
+
+@Composable
+private fun MultiPhotoRow(onClick: () -> Unit) {
+    PickerRow(onClick = onClick, selected = false) {
+        Box(
+            contentAlignment = Alignment.Center,
+            modifier = Modifier
+                .size(44.dp)
+                .clip(CircleShape)
+                .background(MaterialTheme.colorScheme.primary),
+        ) {
+            Icon(painterResource(R.drawable.ic_image), contentDescription = null, tint = Color.White)
+        }
+        Spacer(Modifier.width(14.dp))
+        Column(Modifier.weight(1f)) {
+            Text(stringResource(R.string.multi_row_title), style = MaterialTheme.typography.titleMedium)
+            Text(
+                text = stringResource(R.string.multi_row_hint),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 maxLines = 2,

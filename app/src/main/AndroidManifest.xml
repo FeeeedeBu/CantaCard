@@ -93,6 +93,11 @@
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
 
+        <!-- Più tessere da una foto: propone un modulo di aggiunta per ogni codice trovato. -->
+        <activity
+            android:name=".MultiAddActivity"
+            android:exported="false" />
+
         <!-- Immagine condivisa da un'altra app: nuova tessera con quell'immagine. Nessuna interfaccia. -->
         <activity
             android:name=".ShareImageActivity"
