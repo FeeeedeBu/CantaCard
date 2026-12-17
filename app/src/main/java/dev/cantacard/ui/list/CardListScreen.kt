@@ -402,7 +402,7 @@ private fun Header(
                 HeaderSubtitle(count, onSync, Modifier.padding(start = 50.dp).pullUp(SUBTITLE_PULL_UP))
             }
             if (showSearch) {
-                Spacer(Modifier.height(10.dp))
+                Spacer(Modifier.height(8.dp))
                 SearchField(query, onQueryChange, placeholder = R.string.search_hint)
             }
         }
@@ -416,7 +416,7 @@ private fun Modifier.pullUp(dy: Dp): Modifier = layout { measurable, constraints
     layout(placeable.width, (placeable.height - d).coerceAtLeast(0)) { placeable.place(0, -d) }
 }
 
-private val SUBTITLE_PULL_UP = 8.dp
+private val SUBTITLE_PULL_UP = 12.dp
 
 @Composable
 private fun MenuIcon(icon: Int) {
@@ -523,7 +523,7 @@ private fun CardGrid(
         contentPadding = PaddingValues(
             start = GRID_SIDE_PADDING,
             end = GRID_SIDE_PADDING,
-            top = if (festive && cardFirst) 22.dp else 8.dp,
+            top = if (cardFirst) (if (festive) 22.dp else 8.dp) else 2.dp,
             bottom = 112.dp,
         ),
         horizontalArrangement = Arrangement.spacedBy(if (festive) 18.dp else 14.dp),
@@ -547,13 +547,14 @@ private fun CardGrid(
         if (drag.favorites.isNotEmpty()) {
             section(R.string.section_favorites)
             cardItems(drag.favorites, drag, onOpen)
-            section(R.string.section_all)
+            // Più vicina alle preferite che alle tessere sotto: è l'intestazione di quelle sotto.
+            section(R.string.section_all, pullUp = if (festive) 10.dp else 4.dp)
         }
         cardItems(drag.others, drag, onOpen)
     }
 }
 
-private fun LazyGridScope.section(title: Int) {
+private fun LazyGridScope.section(title: Int, pullUp: Dp = 0.dp) {
     item(key = "section-$title", span = { GridItemSpan(maxLineSpan) }) {
         Text(
             text = stringResource(title).uppercase(),
@@ -561,6 +562,7 @@ private fun LazyGridScope.section(title: Int) {
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier
                 .animateItem()
+                .pullUp(pullUp)
                 .padding(start = 4.dp),
         )
     }
