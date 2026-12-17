@@ -1,5 +1,5 @@
 {
-  "version": 22,
+  "version": 23,
   "stores": [
     {"id": "esselunga", "name": "Esselunga", "aliases": ["Fidaty"], "domain": "esselunga.it", "color": "#00205B", "formerColors": ["#005CA9", "#E22D33"], "format": "", "countries": ["IT"], "icon": "https://www.esselunga.it/media/icons/LOGO%20ESSE.svg"},
     {"id": "conad", "name": "Conad", "aliases": ["Carta Insieme", "Conad Superstore", "Spazio Conad"], "domain": "conad.it", "color": "#E2001A", "format": "", "countries": ["IT"]},
@@ -49,7 +49,7 @@
     {"id": "ekom", "name": "Ekom", "aliases": ["Ekom Discount"], "domain": "ekomdiscount.it", "color": "#EC6707", "format": "", "countries": ["IT"]},
 
     {"id": "sephora", "name": "Sephora", "aliases": [], "domain": "sephora.it", "color": "#111111", "format": "", "countries": ["IT"], "icon": "https://www.sephora.it/images/icons/logoSephora.svg"},
-    {"id": "douglas", "name": "Douglas", "aliases": [], "domain": "douglas.it", "color": "#1A1A1A", "format": "", "countries": ["IT"]},
+    {"id": "douglas", "name": "Douglas", "aliases": ["Limoni", "Profumerie Limoni"], "domain": "douglas.it", "color": "#1A1A1A", "format": "", "countries": ["IT"]},
     {"id": "tigota", "name": "Tigotà", "aliases": [], "domain": "tigota.it", "color": "#009CAD", "formerColors": ["#D10B48"], "format": "", "countries": ["IT"]},
     {"id": "acquaesapone", "name": "Acqua & Sapone", "aliases": ["Acqua e Sapone"], "domain": "acquaesapone.it", "color": "#1D9BD8", "formerColors": ["#129767"], "format": "", "countries": ["IT"]},
     {"id": "kiko", "name": "KIKO Milano", "aliases": ["Kiko"], "domain": "kikocosmetics.com", "color": "#252B2E", "format": "", "countries": ["IT"], "icon": "https://us.kikocosmetics.com/cdn/shop/files/KikoLogo.svg?v=1780326098&width=512&format=png"},
@@ -202,7 +202,6 @@
     {"id": "rinascente", "name": "Rinascente", "aliases": ["La Rinascente"], "domain": "rinascente.it", "color": "#37474F", "format": "", "countries": ["IT"]},
     {"id": "sandroferrone", "name": "Sandro Ferrone", "aliases": [], "domain": "sandroferrone.it", "color": "#37474F", "format": "", "countries": ["IT"]},
     {"id": "tommyhilfiger", "name": "Tommy Hilfiger", "aliases": ["Tommy"], "domain": "tommy.com", "color": "#37474F", "format": "", "countries": ["IT"]},
-    {"id": "limoni", "name": "Limoni", "aliases": ["Profumerie Limoni"], "domain": "limoni.it", "color": "#37474F", "format": "", "countries": ["IT"]},
     {"id": "drmax", "name": "Dr. Max", "aliases": ["Dr Max", "Farmacia Dr. Max"], "domain": "drmax.it", "color": "#37474F", "format": "", "countries": ["IT"]},
     {"id": "comet", "name": "Comet", "aliases": [], "domain": "comet.it", "color": "#37474F", "format": "", "countries": ["IT"]},
     {"id": "chicco", "name": "Chicco", "aliases": [], "domain": "chicco.it", "color": "#37474F", "format": "", "countries": ["IT"]},
