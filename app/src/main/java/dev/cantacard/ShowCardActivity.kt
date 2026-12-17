@@ -78,8 +78,18 @@ open class ShowCardActivity : ComponentActivity() {
             screenBrightness = WindowManager.LayoutParams.BRIGHTNESS_OVERRIDE_FULL
         }
 
+        // Aperta dall'icona «Tessere» (scorciatoia della schermata di blocco o elenco delle app):
+        // sopra il blocco solo se l'utente l'ha permesso, altrimenti (o a telefono sbloccato) la
+        // schermata normale, con lo sblocco se serve.
+        if (locked && !intent.getBooleanExtra(EXTRA_FIRST, false) &&
+            (!isKeyguardLocked() || !app.listPrefs.showWhenLocked.value)
+        ) {
+            unlockThenShow()
+            return
+        }
+
         val requestedId = intent.getStringExtra(EXTRA_CARD_ID)
-        if (requestedId == null && !intent.getBooleanExtra(EXTRA_FIRST, false)) {
+        if (requestedId == null && !locked && !intent.getBooleanExtra(EXTRA_FIRST, false)) {
             finish()
             return
         }
@@ -192,6 +202,9 @@ open class ShowCardActivity : ComponentActivity() {
      * Sopra il blocco non c'è niente da mostrare (solo tessere personali, o nessuna): si chiede lo
      * sblocco e poi si apre la schermata normale, come faceva il riquadro prima.
      */
+    private fun isKeyguardLocked(): Boolean =
+        getSystemService(KeyguardManager::class.java)?.isKeyguardLocked == true
+
     private fun unlockThenShow() {
         val keyguard = getSystemService(KeyguardManager::class.java)
         if (keyguard == null || !keyguard.isKeyguardLocked) {
@@ -262,8 +275,9 @@ open class ShowCardActivity : ComponentActivity() {
 
 /**
  * La schermata della tessera sopra il blocco dello schermo, aperta dal riquadro rapido col telefono
- * bloccato se l'utente l'ha permesso nelle impostazioni. Task suo, fuori dai recenti: non porta in
- * primo piano una tessera o un modulo aperti prima, che resterebbero dietro il blocco.
+ * bloccato o dall'icona «Tessere» ([LockScreenIcon], da mettere tra le scorciatoie della schermata
+ * di blocco), se l'utente l'ha permesso nelle impostazioni. Task suo, fuori dai recenti: non porta
+ * in primo piano una tessera o un modulo aperti prima, che resterebbero dietro il blocco.
  */
 class LockedCardActivity : ShowCardActivity() {
     override val overLockScreen: Boolean = true

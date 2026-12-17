@@ -16,18 +16,22 @@ CAT = json.load(open(stores_path, encoding='utf-8'))
 STORES = CAT['stores']
 
 # Alias che sono nomi di tessere o programmi, o parole troppo generiche: non identificano l'insegna.
-SKIP = {'fidaty', 'carta insieme', 'socio coop', 'lidl plus', 'blucard', 'premiaty', 'carta in',
+SKIP = {'fidaty', 'idla', 'carta insieme', 'socio coop', 'lidl plus', 'blucard', 'premiaty', 'carta in',
         'carta unika', 'tigre amico', 'club pan', 'ethos card', 'con te card', 'pcard', '85fan',
         'myuci', 'skin ucicard', 'ikea family', 'my action', 'gros', 'iplus', 'kuwait',
         'il viaggiator goloso', 'u2 supermercato', 'oasi', 'tigre', 'toys', 'eni live',
         'sorrisi card', 'top', 'maury s fidelity', 'giunticard', 'giunti', 'isola club',
-        'thun lovers'}
+        'thun lovers', 'club emi', 'my boots', 'love card', 'nashilovers club', 'ubik card',
+        'rp card', 'my autogrill', 'club house card', 'bofrost club', 'promod club'}
 # Nomi usati in OSM che non sono alias del catalogo (insegne, vecchi nomi) → id della catena.
 # Total Erg resta fuori: non è certo che la tessera IP valga nelle stazioni con quell'insegna.
 OSM_ALIASES = {'q8 easy': 'q8', 'tigre': 'oasitigre', 'tigre amico': 'oasitigre', 'coop fi': 'coop', 'incoop': 'coop', 'api ip': 'ip'}
 # Termini che valgono solo se uguali, mai come inizio ("Iper Tosano" non è Iper La grande i).
 EXACT_ONLY = {'iper', 'opportunity', 'mercato', 'thun', 'motivi', 'oltre', 'primadonna', 'calliope',
-              'shell', 'tedi', 'pepco', 'geox', 'ekom', 'pandora', 'bata', 'coop', 'action', 'expert', 'ma', 'md', 'ip', 'pan', 'dok', 'eni', 'q8', 'dem', 'pim', 'cts', 'tigre'}
+              'shell', 'tedi', 'pepco', 'geox', 'ekom', 'pandora', 'bata', 'coop', 'action', 'expert', 'ma', 'md', 'ip', 'pan', 'dok', 'eni', 'q8', 'dem', 'pim', 'cts', 'tigre',
+              'emi', 'conte', 'metro', 'comet', 'chicco', 'limoni', 'cmp', 'lego', 'boots', 'replay',
+              'boss', 'tommy', 'sensation', 'nashi', 'piadineria', 'payback', 'deborah', 'camomilla',
+              'zucchi', 'bassetti', 'emmezeta', 'lindt', 'intersport', 'croff'}
 
 
 def norm(s):

@@ -1,6 +1,8 @@
 package dev.cantacard
 
 import android.content.ComponentName
+import android.content.Intent
+import android.content.pm.PackageManager
 import android.os.Build
 import androidx.compose.ui.test.junit4.createEmptyComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
@@ -8,6 +10,7 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.test.core.app.ActivityScenario
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import org.junit.After
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
@@ -59,6 +62,41 @@ class LockedCardTest {
         ActivityScenario.launch<LockedCardActivity>(LockedCardActivity.intent(cards.app)).use {
             compose.waitUntil(TIMEOUT) { compose.onAllNodesWithTextExists("RSSMRA80A01H501U") }
             compose.onNodeWithContentDescription(edit).assertExists()
+        }
+    }
+
+    /**
+     * Icona «Tessere» (scorciatoia della schermata di blocco): a telefono sbloccato, come
+     * sull'emulatore, apre la schermata normale della prima tessera, con modifica e menu.
+     */
+    @Test
+    fun iconWhenUnlockedOpensTheNormalScreen() {
+        cards.add("Dall'icona", "CC-ICON-1", "CODE_128", favorite = true)
+        val launch = Intent(Intent.ACTION_MAIN).setClass(cards.app, LockedCardActivity::class.java)
+            .addCategory(Intent.CATEGORY_LAUNCHER)
+        ActivityScenario.launch<LockedCardActivity>(launch).use {
+            compose.waitUntil(TIMEOUT) { compose.onAllNodesWithTextExists("CC-ICON-1") }
+            compose.onNodeWithContentDescription(edit).assertExists()
+        }
+    }
+
+    /** L'icona c'è solo con "Tessere senza sbloccare" acceso e apre sopra il blocco. */
+    @Test
+    fun iconFollowsTheSetting() {
+        val prefs = cards.app.listPrefs
+        val before = prefs.showWhenLocked.value
+        val pm = cards.app.packageManager
+        val icon = LockScreenIcon.component(cards.app)
+        try {
+            prefs.setShowWhenLocked(true)
+            assertEquals(PackageManager.COMPONENT_ENABLED_STATE_ENABLED, pm.getComponentEnabledSetting(icon))
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O_MR1) {
+                assertTrue(pm.getActivityInfo(icon, 0).flags and FLAG_SHOW_WHEN_LOCKED != 0)
+            }
+            prefs.setShowWhenLocked(false)
+            assertEquals(PackageManager.COMPONENT_ENABLED_STATE_DEFAULT, pm.getComponentEnabledSetting(icon))
+        } finally {
+            prefs.setShowWhenLocked(before)
         }
     }
 

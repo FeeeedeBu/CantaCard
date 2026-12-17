@@ -14,6 +14,8 @@ import kotlinx.coroutines.flow.asStateFlow
  */
 class ListPrefs(context: Context) {
 
+    private val context = context.applicationContext
+
     private val prefs = context.getSharedPreferences("list", Context.MODE_PRIVATE)
     private val _sortOrder = MutableStateFlow(SortOrder.fromName(prefs.getString(KEY_SORT, null)))
 
@@ -39,6 +41,7 @@ class ListPrefs(context: Context) {
     fun setShowWhenLocked(on: Boolean) {
         _showWhenLocked.value = on
         prefs.edit().putBoolean(KEY_SHOW_WHEN_LOCKED, on).apply()
+        LockScreenIcon.setEnabled(context, on)
     }
 
     fun setSortOrder(order: SortOrder) {

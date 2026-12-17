@@ -59,6 +59,22 @@
             android:taskAffinity="io.github.loller111.cantacard.locked"
             android:theme="@style/Theme.CantaCard.Code" />
 
+        <!-- Icona «Tessere» tra le app, da mettere tra le scorciatoie della schermata di blocco:
+             apre le tessere sopra il blocco. Accesa solo con "Tessere senza sbloccare"
+             (LockScreenIcon); a telefono sbloccato apre la prima tessera normale. -->
+        <activity-alias
+            android:name=".LockedCardEntry"
+            android:targetActivity=".LockedCardActivity"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher"
+            android:label="@string/tile_label">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
         <activity
             android:name=".StorePickerActivity"
             android:exported="false"

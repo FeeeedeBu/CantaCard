@@ -58,6 +58,22 @@ class BarcodeDecoderTest {
     }
 
     @Test
+    fun keepsTheLeadingZeroOfAnEan13() {
+        assertEquals(
+            ScannedCode("0012345678905", CodeFormat.EAN_13),
+            roundTrip("0012345678905", CodeFormat.EAN_13),
+        )
+    }
+
+    @Test
+    fun readsAUpcAAsAnEan13WithTheLeadingZero() {
+        assertEquals(
+            ScannedCode("0036000291452", CodeFormat.EAN_13),
+            roundTrip("036000291452", CodeFormat.UPC_A),
+        )
+    }
+
+    @Test
     fun blankImageHasNoCode() {
         assertNull(BarcodeDecoder.decodeImage(IntArray(200 * 100) { WHITE }, 200, 100))
     }

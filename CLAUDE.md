@@ -22,7 +22,7 @@ Klarna e che spesso chiede aggiornamenti proprio alla cassa).
 - Fase 3 (aggiunta/scansione + modifica) completata: `EditCardActivity` (aggiungi e modifica),
   `scan.ScanActivity` (CameraX + ZXing, torcia, permesso chiesto solo lì), lettura da foto via
   Photo Picker. APK release 2,0 MB (CameraX è la parte più pesante del dex).
-- Fase 4 (catalogo) completata: `catalog/stores.json` (53 catene; ampliato a 81 con catene regionali, versione 3; a 95 nella versione 4; 96 nella versione 6; 100 nella versione 7; 101 nella versione 8; 102 nella versione 9; 146 nella versione 10; 154 voci nella versione 11, con 8 "Altre tessere"; versione 12 con il dominio di Sisa corretto; versione 13 con 11 loghi più grandi; versione 14 con 5 loghi da siti Shopify; 156 voci nella versione 15, con Giorgelle e Sorelle Ramonda; 157 nella versione 16, con Nuna Lie; versione 17 con 19 loghi più nitidi, 8 in SVG), `StorePickerActivity` con ricerca
+- Fase 4 (catalogo) completata: `catalog/stores.json` (53 catene; ampliato a 81 con catene regionali, versione 3; a 95 nella versione 4; 96 nella versione 6; 100 nella versione 7; 101 nella versione 8; 102 nella versione 9; 146 nella versione 10; 154 voci nella versione 11, con 8 "Altre tessere"; versione 12 con il dominio di Sisa corretto; versione 13 con 11 loghi più grandi; versione 14 con 5 loghi da siti Shopify; 156 voci nella versione 15, con Giorgelle e Sorelle Ramonda; 157 nella versione 16, con Nuna Lie; versione 17 con 19 loghi più nitidi, 8 in SVG; 158 nella versione 18, con Dpiù; versione 19 con il sito di Dpiù; versione 20 con Dpiù blu; 240 nella versione 21, con 82 catene dalla lista di Klarna; versione 22 con 7 loghi più grandi; 239 nella versione 23, con Limoni alias di Douglas), `StorePickerActivity` con ricerca
   e "Altro negozio", negozio nel modulo (cambiabile), aggiornamento da GitHub. APK release 2,06 MB.
 - Fase 5 (immagini) completata: icona dal sito scaricata da sola alla scelta del negozio (+ "Aggiorna
   icona"), foto della tessera (`scan.PhotoActivity`) e galleria con ritaglio (`ui.edit.CropDialog`),
@@ -300,7 +300,21 @@ Klarna e che spesso chiede aggiornamenti proprio alla cassa).
   `LockedCardTest.manifestDeclaresShowWhenLocked`. Note in `.github/release-notes/v0.4.16.md` e
   `play/release-notes/0.4.16.txt`; **uscita il 17/12/2026** su GitHub (pre-release,
   `CantaCard-0.4.16.apk`, 2.558.158 byte, test sull'emulatore e certificato verificati dal workflow)
-  e come AAB nell'artifact `CantaCard-0.4.16-play`. Il riquadro apre le tessere nell'ordine della lista (prima la
+  e come AAB nell'artifact `CantaCard-0.4.16-play`.
+  **Icona «Tessere» per la schermata di blocco nella 0.4.17** (versionCode 28, 17/12/2026, richiesta
+  dell'utente: la tendina era scomoda; scelta tra "aprire la prima tessera con lo sblocco" e questa):
+  `activity-alias` `.LockedCardEntry` di `LockedCardActivity` con `MAIN`/`LAUNCHER`, etichetta
+  «Tessere», **accesa solo con "Tessere senza sbloccare"** (`LockScreenIcon`, chiamato da
+  `ListPrefs.setShowWhenLocked` e all'avvio in background, perché lo stato dell'icona non torna da un
+  backup di Android), così chi non usa la funzione non vede una seconda icona. Si mette tra le
+  scorciatoie della schermata di blocco (Samsung: Impostazioni → Schermata di blocco → Scorciatoie):
+  bloccato apre le tessere sopra il blocco; sbloccato (o con l'impostazione spenta) apre la schermata
+  normale della prima tessera, con lo sblocco se serve. **Non è certo che Samsung la apra senza
+  sblocco dall'angolo: da provare sul telefono.** Test `iconWhenUnlockedOpensTheNormalScreen` e
+  `iconFollowsTheSetting`. Note in `.github/release-notes/v0.4.17.md` e
+  `play/release-notes/0.4.17.txt` (riassume anche 0.4.15 e 0.4.16); **uscita il 17/12/2026** su
+  GitHub (pre-release, `CantaCard-0.4.17.apk`, 2.558.978 byte, test sull'emulatore e certificato
+  verificati dal workflow) e come AAB nell'artifact `CantaCard-0.4.17-play`. Il riquadro apre le tessere nell'ordine della lista (prima la
   prima preferita, poi si scorre): voluto.
 - Spazi della lista (17/12/2026, richiesta dell'utente, **non ancora uscita**, vista solo nelle
   anteprime dall'emulatore): sottotitolo dell'intestazione alzato di 15 dp nello spazio sotto il titolo
@@ -318,6 +332,11 @@ Klarna e che spesso chiede aggiornamenti proprio alla cassa).
   **Unica eccezione** alla regola "nessun font aggiunto": il resto dell'app usa il font di sistema. Se
   il titolo deve mostrare altri caratteri (accenti, nuove traduzioni), rifare il sottoinsieme con
   `pyftsubset` da `Baloo2[wght].ttf` di google/fonts.
+- Zero iniziale degli EAN-13 (17/12/2026, segnalato dall'utente, **non ancora uscito**): ZXing
+  restituiva un EAN-13 che comincia con `0` come UPC-A senza lo `0` (stesse barre). Ora
+  `BarcodeDecoder.asEan13` lo riporta a EAN-13 con lo `0` (fotocamera, foto, immagine condivisa).
+  Le tessere già salvate come UPC-A **restano come sono** (scelta dell'utente: in cassa si leggono
+  uguali). Test in `BarcodeDecoderTest`.
 - Icona: la tessera con la faccia che urla, inclinata di 8°, su verde acqua (vettoriale): icona
   adattiva + monocromatica + logo dell'intestazione. Le mani del concept "Carta canta" sono state
   tolte su richiesta dell'utente. APK release 2,06 MB. Dal 13/11/2026 bocca a spicchio curvo (disegno
@@ -365,7 +384,7 @@ Klarna e che spesso chiede aggiornamenti proprio alla cassa).
 | DI | Manuale (container nell'`Application`), niente Hilt/Koin | Meno dipendenze e avvio più rapido. |
 | Rete | `HttpURLConnection` del framework, niente OkHttp/Retrofit/Jsoup | La rete serve solo per icone e catalogo; parsing HTML minimo dei tag `<link>`. |
 | Immagini | Loader proprio (`image.ImageLoader`, LruCache 8 MB), niente Coil/Glide; ritaglio con composable proprio, niente uCrop. Icone ≤ 256 px; foto della tessera ritagliata al rapporto ID-1 e larga 512 px (riempie la tessera in lista, ~20–40 KB). Il tipo si deduce dal rapporto (largo = foto a tutta tessera, altrimenti icona nel tondo). Icona scaricata da sola quando si sceglie un negozio dal catalogo (scelta dell'utente) e mai sopra una foto; pulsante "Aggiorna icona" per riscaricarla (scelta dell'utente). Cache per dominio (`image.SiteIconCache`, `cache/site-icons/<dominio>.webp`, scelta dell'utente): la scelta del negozio la riusa per 30 giorni, poi la riscarica; senza rete usa la copia vecchia; "Aggiorna icona" scavalca sempre la cache. **Icona riscaricata da sola all'apertura della tessera** (dal 08/12/2026, scelta dell'utente, uscito nella **0.4.3**, pre-release; `image.SiteIconRefresher`, chiamato da `ShowCardActivity` in background): al massimo una volta alla settimana per negozio (dopo un errore si riprova dopo un giorno; prossimo tentativo per dominio nelle preferenze `site_icon_refresh`), per tutte le tessere di quel negozio con l'icona scaricata dal sito (`Card.siteIcon`, messo dal modulo quando l'immagine è l'icona del sito) o ancora senza immagine; mai foto né immagini scelte a mano. Le tessere salvate prima della 0.4.3 contano come "icona del sito" solo se la loro icona è uguale alla copia nella cache. Si sostituisce solo se l'icona è cambiata e la tessera non è stata modificata nel frattempo; il colore automatico segue l'icona nuova; non cambia `updatedAt` (ogni telefono aggiorna la propria). Il fetcher prova anche `www.<dominio>` se il dominio nudo non dà la pagina, legge solo i primi 256 KB della pagina (i `<link>` stanno in `<head>`; MediaWorld e Toys Center superano 1 MB) e, se il sito ha solo una favicon piccola (12–31 px, es. Esselunga 16×16), la usa ingrandita di un fattore intero senza filtro (pixel netti). Verifica sull'emulatore (13/11/2026): icona per 71 negozi su 79 con dominio; restano senza Douglas e Bricocenter (anti-bot), KIKO, Piazza Italia e Pittarello (solo SVG), Trony (certificato non accettato). Niente aggiramenti delle protezioni anti-bot dei siti (niente User-Agent finti da Chrome, niente servizi di terzi): chi blocca resta senza icona. Foto con `ImageCapture` di CameraX già inclusa | Peso; nessun permesso storage. |
-| Loghi nella scelta del negozio | **Download automatico** (scelta dell'utente del 12/12/2026, preferito a "solo dalla cache" e a un interruttore spento): `image.StoreLogos` scarica il logo dal sito di ogni negozio **che compare sullo schermo** (dopo 400 ms, così le righe che passano scorrendo non scaricano niente; al massimo 3 download insieme), mai tutto il catalogo in blocco; stessa cache per dominio delle icone (`SiteIconCache`, 30 giorni), quindi scegliendo poi il negozio l'icona c'è già. Un sito senza icona si riprova dopo 7 giorni (preferenze `store_logos`, chiave = dominio). Interruttore "Loghi dei negozi" nelle impostazioni (riquadro Lista), **acceso di default**; spento, si vedono solo i loghi già in cache. Voci con `symbol` o senza dominio: come prima. Stesse regole del fetcher (niente aggiramenti anti-bot) | Lista più riconoscibile senza loghi nell'APK; il costo di rete resta limitato ai negozi che si guardano. |
+| Loghi nella scelta del negozio | **Download automatico** (scelta dell'utente del 12/12/2026, preferito a "solo dalla cache" e a un interruttore spento): `image.StoreLogos` scarica il logo dal sito di ogni negozio **che compare sullo schermo** (dopo 400 ms, così le righe che passano scorrendo non scaricano niente; al massimo 3 download insieme), mai tutto il catalogo in blocco; stessa cache per dominio delle icone (`SiteIconCache`, 30 giorni), quindi scegliendo poi il negozio l'icona c'è già. Un sito senza icona si riprova dopo 7 giorni (preferenze `store_logos`, chiave = dominio). Interruttore "Loghi dei negozi" nelle impostazioni (riquadro Lista), **acceso di default**; spento, si vedono solo i loghi già in cache. Voci con `symbol` o senza dominio: come prima. Stesse regole del fetcher (niente aggiramenti anti-bot). **Righe nel colore del negozio** (17/12/2026, richiesta dell'utente, "sfondo pieno"): ogni riga della scelta è tutta nel colore che avrà la tessera (quello del logo scaricato con `IconColors`, come nel modulo, altrimenti catalogo o nome), nome in bianco o nero (`contentColorOn`), logo sul suo tondo bianco, iniziale su un tondo velato; riga scelta con bordo spesso e spunta. "Altro negozio" resta com'era | Lista più riconoscibile senza loghi nell'APK; il costo di rete resta limitato ai negozi che si guardano. |
 | Loghi SVG | Lettore proprio (~600 righe Kotlin, pochi KB dopo R8), scelto dall'utente il 16/12/2026 invece di una libreria (AndroidSVG, ~100 KB) o di PNG convertiti su GitHub Actions e pubblicati nel repo (sarebbe stato distribuire noi i loghi dei marchi, contro la regola "nessun logo"). Legge `path` (tutti i comandi, archi compresi), `rect` (anche arrotondati), `circle`, `ellipse`, `polygon`, `polyline`, `line`, gruppi, `transform`, colori pieni (`#rgb`, `#rrggbb`, `rgb()`, nomi comuni, `currentColor`), opacità, `fill-rule`, contorni semplici, `<style>` con selettori `.classe`/`#id`/elemento. Testo, immagini, `use`, sfumature, maschere, filtri e `svg` annidati: **nessun logo** (resta l'icona di prima), mai un disegno sbagliato a metà; `clipPath` ignorato. File scaricato con i limiti di sempre (1 MB) e letto solo fino a 512 KB, 10.000 elementi, 48 livelli, 400.000 coordinate; lettore XML scritto a mano che non espande mai le entità né legge file esterni; ogni errore dà `null`. Disegnato a 1024 px sul lato lungo, poi come i loghi PNG (bordi tagliati, quadrato, 256 px). Test in `image/svg/SvgTest.kt` **solo con disegni di prova scritti da noi, mai loghi veri nel repo**; i loghi veri si provano solo nella sessione, fuori dal repo | Loghi nitidi per i negozi che hanno il logo solo in SVG, APK quasi invariato, i loghi restano scaricati dal sito del negozio da ogni telefono. |
 | Colore automatico | Dall'icona del negozio (`image.IconColors`, scelta dell'utente del 14/11/2026), poi dal catalogo, poi dal nome. Si ignorano pixel trasparenti, bianchi, neri e grigi; vince la tinta con più superficie (fasce di 15°, pesate per saturazione), media pesata per saturazione²; meno del 4% di colore = nessun colore (logo in bianco e nero). Se il colore del catalogo (saturo) è almeno il 20% del colore del logo vince lui: nei loghi a due colori resta il colore del marchio (Lidl blu, non giallo). Solo per le icone, mai per le foto. Una tessera salvata ha il colore automatico se è quello del nome, del catalogo (attuale o `formerColors`) o della sua icona salvata (letta in background all'apertura del modulo); il colore automatico cambiato da solo non conta come modifica. Le tessere già salvate prendono il nuovo colore quando si salva il modulo o con "Aggiorna icona" | Nessuna libreria (niente `androidx.palette`), APK invariato; il colore corrisponde al logo anche per "Altro negozio" con icona e per i negozi futuri. |
 | Backup | Zip scelto dall'utente via SAF, nessun permesso. Ripristino: se ci sono già tessere si chiede ogni volta "Aggiungi alle attuali" (stesso id: vince la versione con `updatedAt` più recente, a parità il telefono, statistiche d'uso unite; id diverso ma stesso numero+formato: doppione, resta il telefono) o "Sostituisci tutte" (scelta dell'utente). Niente password sul file e niente backup periodico (scelte dell'utente). Resta attivo anche l'Auto Backup di Android (`allowBackup`) | Zero dipendenze (`java.util.zip`); il formato tollera versioni future. |
@@ -660,6 +679,70 @@ CantaCard/
   Punto (nessuna immagine più grande di 57 px), Primigi (logo del 50°), Pan (solo altri marchi). I
   siti che rifiutano la sessione cloud (403: Coop, Carrefour, H&M, Decathlon, Kiabi, Leroy Merlin,
   Pandora, Sigma, Timberland, Zara, …) vanno guardati dal job "icons" su Actions o dall'emulatore.
+- Versione 18 (17/12/2026, richiesta dell'utente su segnalazione di altri): **Dpiù**, scartato nella
+  versione 7 perché senza tessera. Ora la tessera esiste almeno in parte: l'app **IDLA** (App Store
+  `id1598558139`) tiene sul telefono la carta dei supermercati Dpiù da mostrare in cassa, ma è
+  confermata solo per i negozi della zona di Livorno (Livorno, Cecina, San Pietro in Palazzi), non
+  per tutta la catena. Dominio `dpiu.it` (stesso del controllo di dicembre); il certificato del sito
+  continua a non essere verificabile, quindi niente icona nell'app, come Tamoil e Scarpe&Scarpe
+  (gruppo **C** della versione 10). Colore = rosso della "D" del logo (dall'immagine mandata
+  dall'utente), `#E00817`. Alias `Dpiu`, `D più`, `IDLA` (in `SKIP` di `tools/osm/match.py`). 157 negozi in OSM (`tools/osm/report.md`).
+- Versione 19 (17/12/2026, sito indicato dall'utente): dominio di Dpiù portato a `d-piu.com`
+  (titolo "Homepage - DPiù", ricerca dei punti vendita; il dominio nudo va su `www.`), al posto di
+  `dpiu.it`, che ha un certificato non valido. `icon` = apple-touch 152×152 del sito (la "D" rossa
+  su tondo giallo e fondo blu): ora la tessera ha il logo. La home non cita una tessera: resta valida
+  la nota della versione 18 (app IDLA, zona di Livorno). Colore del catalogo invariato (`#E00817`).
+- Versione 20 (17/12/2026, scelta dell'utente): Dpiù **blu `#025CA8`** (il fondo dell'icona del sito,
+  stesso valore calcolato dall'algoritmo dell'app), il rosso della "D" in `formerColors`.
+- Versione 21 (17/12/2026, richiesta dell'utente: "aggiungi tutti"): 82 catene trovate nella lista
+  dei negozi dell'app di Klarna (video mandati dall'utente, usati **solo per i nomi**: niente copiato
+  da Klarna), ognuna cercata sul proprio sito con `tools/sitecheck/check.py` dalla sessione cloud.
+  Gruppi come nella versione 10. **A** (il sito cita una tessera da mostrare): Contè Supermercati,
+  EMI Supermercati (Club EMI), Eurospesa, Determarket, Croff, Boots (My Boots), Alphega Farmacia,
+  Idea Bellezza, Sensation Profumerie, Nashi Argan (NashiLovers Club, "loyalty card in cassa"), Città
+  del sole, Bimbostore (`bimbostore.com`), CMP, Replay, Ubik (Ubik Card), Zoomiguana
+  (`zoomiguana.com`), Viridea, Rossopomodoro (RP Card). **B** (programma citato, tessera da mostrare
+  non certa): Autogrill, Chef Express, Burger King, Old Wild West, La Piadineria, Poke House
+  (`poke-house.com`), Pizzium, Signorvino, Bofrost, Computer Discount, Fiorella Rubino, Paul & Shark,
+  Petit Bateau, Promod, Librerie Coop, PAYBACK. **C** (sito che rifiuta un client generico, 403;
+  dominio dei marchi noti, tessera non verificata, grigio neutro): Basko, Boggi Milano, Diesel, Furla,
+  Hugo Boss, Rinascente, Sandro Ferrone, Tommy Hilfiger (`tommy.com`), Limoni, Dr. Max, Comet, Chicco,
+  Metro, McDonald's, LEGO Store, Tecnomat (alias Bricoman, l'insegna di prima), Pennyblack, MAX&Co.,
+  Okaidi, Jeckerson e Brums (`brums.com`, sito confermato con la ricerca web; non risponde alla
+  sessione). **D** (il sito risponde ma non cita tessere): Eataly, bonprix, CafèNoir, Camomilla
+  Italia, Coccinelle, Dorabella, Elena Mirò, Deborah Milano, Conforama, Bricofer, JYSK, Grancasa,
+  Intersport, Giocheria, Io Bimbo, Lindt, Sisley, Stefanel, O bag, Pompea, Scarpamondo, Zucchi,
+  Migross, Italmark, Sogegross, Unigross ed Emmezeta Moda (`emmezetamoda.it`, sito indicato
+  dall'utente: la vecchia Emmezeta della casa, ora abbigliamento, 7 negozi; `emmezeta.it` è un'altra
+  azienda). Colore dall'icona del sito con l'algoritmo dell'app (la più grande dichiarata), grigio
+  `#37474F` per il gruppo C e per i siti con icone solo SVG o senza colore; nessun `icon` (ricerca
+  automatica). **Escluse**: Leclerc, Liolà, Longoni Sport, Cineplexx, Curves, Pimkie, Esprit (dominio
+  italiano non confermato né dal sito né dalla ricerca web), Bricoman (ora Tecnomat), Emisfero
+  (`emisfero.it` è un sito di annunci), catene chiuse in Italia (Auchan, Billa, Camaieu, Blockbuster),
+  voci che non sono negozi (compagnie aeree, treni, lotterie, Telepass, centri commerciali, outlet) e
+  negozi singoli. In `tools/osm/match.py`: nomi dei programmi in `SKIP`, nomi brevi o comuni in
+  `EXACT_ONLY` (es. "metro", "comet", "conte", "boots", "lego").
+- Versione 22 (17/12/2026, richiesta dell'utente: loghi più grandi per le catene della versione 21):
+  giro con `tools/sitecheck/icons.py` sugli 82 negozi nuovi (47 con icona di almeno 96 px, 14 tra 32 e
+  95, 2 piccole, 19 senza; 18 di queste sono siti che rifiutano la sessione cloud, gruppo **C**, da
+  guardare su Actions o dall'emulatore), ogni logo guardato e gli SVG disegnati col lettore
+  dell'app (compilato nella sessione con il compilatore Kotlin di Gradle, confrontato con Chromium).
+  `icon` per Boots (PNG 300 px: l'app prendeva l'apple-touch da 57), Alphega e CMP (SVG; per CMP
+  l'indirizzo Magento senza `version…`), Dorabella ("D" di Shopify con `width=256`), Intersport
+  (simbolo SVG convertito da Shopify; colore portato dal grigio, in `formerColors`, al blu del logo
+  `#164196`), Pompea e Zucchi (scritta PNG). Scartati: loghi troppo stretti e larghi (Coccinelle
+  10:1, Sisley 8:1, Elena Mirò 6,6:1, Bricofer 6:1, Fiorella Rubino 5,6:1), loghi bianchi (Idea
+  Bellezza, Signorvino) e Migross (nessun logo sul sito, solo icone di sezione).
+- Versione 23 (17/12/2026, richiesta dell'utente): **Limoni tolta**, nome alternativo di Douglas
+  (alias `Limoni`, `Profumerie Limoni`): `limoni.it` reindirizza a `www.douglas.it` (Limoni è stata
+  assorbita da Douglas) e l'app ne prendeva già il logo. Le tessere salvate con `storeId` `limoni`
+  (catalogo 21–22, solo il 17/12/2026) restano com'erano, senza negozio del catalogo. In
+  `tools/osm/match.py` "limoni" resta in `EXACT_ONLY`: i negozi OSM chiamati "Limoni" vanno a Douglas.
+  Nello stesso giro sui siti che rifiutano la sessione cloud (17/12/2026): il blocco è per indirizzo
+  (centri dati, anche GitHub Actions), non per User-Agent; dal telefono probabilmente rispondono.
+  Con lo User-Agent dell'app rispondono anche dalla sessione Furla, Hugo Boss, Limoni, Rinascente,
+  Zara, Douglas, Unes, Iperal e Sole 365: nessun `icon` nuovo (Furla: scritta 5:1; Unes e
+  Rinascente: solo banner; Zara: nessun file del logo; gli altri hanno già un'icona grande).
 - Logo del catalogo cambiato (13/12/2026, richiesta dell'utente; versione portata a **0.4.12**
   (versionCode 23) con la voce in `News.entries` (loghi più nitidi e logo di Sisa), note in
   `.github/release-notes/v0.4.12.md` e `play/release-notes/0.4.12.txt`; **uscita il 13/12/2026**
