@@ -300,7 +300,21 @@ Klarna e che spesso chiede aggiornamenti proprio alla cassa).
   `LockedCardTest.manifestDeclaresShowWhenLocked`. Note in `.github/release-notes/v0.4.16.md` e
   `play/release-notes/0.4.16.txt`; **uscita il 17/12/2026** su GitHub (pre-release,
   `CantaCard-0.4.16.apk`, 2.558.158 byte, test sull'emulatore e certificato verificati dal workflow)
-  e come AAB nell'artifact `CantaCard-0.4.16-play`. Il riquadro apre le tessere nell'ordine della lista (prima la
+  e come AAB nell'artifact `CantaCard-0.4.16-play`.
+  **Icona «Tessere» per la schermata di blocco nella 0.4.17** (versionCode 28, 17/12/2026, richiesta
+  dell'utente: la tendina era scomoda; scelta tra "aprire la prima tessera con lo sblocco" e questa):
+  `activity-alias` `.LockedCardEntry` di `LockedCardActivity` con `MAIN`/`LAUNCHER`, etichetta
+  «Tessere», **accesa solo con "Tessere senza sbloccare"** (`LockScreenIcon`, chiamato da
+  `ListPrefs.setShowWhenLocked` e all'avvio in background, perché lo stato dell'icona non torna da un
+  backup di Android), così chi non usa la funzione non vede una seconda icona. Si mette tra le
+  scorciatoie della schermata di blocco (Samsung: Impostazioni → Schermata di blocco → Scorciatoie):
+  bloccato apre le tessere sopra il blocco; sbloccato (o con l'impostazione spenta) apre la schermata
+  normale della prima tessera, con lo sblocco se serve. **Non è certo che Samsung la apra senza
+  sblocco dall'angolo: da provare sul telefono.** Test `iconWhenUnlockedOpensTheNormalScreen` e
+  `iconFollowsTheSetting`. Note in `.github/release-notes/v0.4.17.md` e
+  `play/release-notes/0.4.17.txt` (riassume anche 0.4.15 e 0.4.16); **uscita il 17/12/2026** su
+  GitHub (pre-release, `CantaCard-0.4.17.apk`, 2.558.978 byte, test sull'emulatore e certificato
+  verificati dal workflow) e come AAB nell'artifact `CantaCard-0.4.17-play`. Il riquadro apre le tessere nell'ordine della lista (prima la
   prima preferita, poi si scorre): voluto.
 - Icona: la tessera con la faccia che urla, inclinata di 8°, su verde acqua (vettoriale): icona
   adattiva + monocromatica + logo dell'intestazione. Le mani del concept "Carta canta" sono state
