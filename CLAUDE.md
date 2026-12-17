@@ -306,11 +306,12 @@ Klarna e che spesso chiede aggiornamenti proprio alla cassa).
   anteprime dall'emulatore): sottotitolo dell'intestazione alzato di 12 dp nello spazio sotto il titolo
   (`pullUp`), 8 dp fino alla ricerca; filtri a 6 dp dall'intestazione; sopra la griglia 2 dp se in cima c'è "Preferite" o la riga "Qui
   vicino" (22/8 dp solo se in cima c'è una tessera, per i cappelli); titoli di sezione senza margine
-  sopra e "Le tue tessere" alzato di 10 dp (feste) o 4 dp verso le preferite.
+  sopra e "Le tue tessere" alzato di 10 dp (feste) o 4 dp verso le preferite. Logo dell'intestazione della lista
+  da 52 a 58 dp e titolo "CantaCard" da 24 a 28 sp (stessa richiesta).
 - Icona: la tessera con la faccia che urla, inclinata di 8°, su verde acqua (vettoriale): icona
   adattiva + monocromatica + logo dell'intestazione. Le mani del concept "Carta canta" sono state
   tolte su richiesta dell'utente. APK release 2,06 MB. Dal 13/11/2026 bocca a spicchio curvo (disegno
-  dell'utente, per non somigliare a Pac-Man), tessera dell'icona più grande e logo a 52 dp.
+  dell'utente, per non somigliare a Pac-Man), tessera dell'icona più grande e logo a 52 dp (58 dp dal 17/12/2026).
 - Repo: git locale su branch `main`, remote `origin` = https://github.com/LoLler111/CantaCard
   (pubblico). **Push solo su richiesta esplicita dell'utente.** Licenza GPL-3.0 (`LICENSE`,
   scelta dell'utente), `README.md` in italiano.
