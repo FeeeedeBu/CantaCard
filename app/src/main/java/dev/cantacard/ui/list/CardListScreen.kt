@@ -401,8 +401,9 @@ private fun Header(
             }
             if (count != null && count > 0 && !reordering) {
                 // Il logo (68 dp) è più alto del titolo: il sottotitolo sale nello spazio vuoto sotto
-                // il titolo, invece di aggiungersi sotto il logo.
-                HeaderSubtitle(count, onSync, Modifier.padding(start = 66.dp).pullUp(SUBTITLE_PULL_UP))
+                // il titolo, invece di aggiungersi sotto il logo. Rientro = logo + spazio (78 dp) + 1 dp, così la
+                // prima lettera è allineata alla "C" del titolo (Baloo ha più margine a sinistra).
+                HeaderSubtitle(count, onSync, Modifier.padding(start = 79.dp).pullUp(SUBTITLE_PULL_UP))
             }
             if (showSearch) {
                 Spacer(Modifier.height(8.dp))
