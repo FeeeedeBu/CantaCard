@@ -9,6 +9,8 @@ import androidx.test.platform.app.InstrumentationRegistry
 import dev.cantacard.data.Card
 import dev.cantacard.data.CardPlace
 import dev.cantacard.nearby.NearbySource
+import dev.cantacard.nearby.NearbyRow
+import kotlinx.coroutines.flow.MutableStateFlow
 import java.time.LocalDate
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
@@ -39,6 +41,7 @@ class PreviewScreenshotTest {
             places = if (here) listOf(CardPlace(41.9028, 12.4964, visits = 3, lastDay = today)) else emptyList(),
             createdAt = System.currentTimeMillis(), updatedAt = System.currentTimeMillis(),
         )
+        val coop = card("Coop di prova", 0xFFE30613, here = true)
         runBlocking {
             app.cards.cards.first { it != null }
             listOf(
@@ -46,7 +49,7 @@ class PreviewScreenshotTest {
                 card("Discount Giorgia", 0xFF0B1F8F, true, listOf("Giorgia")),
                 card("Arredo", 0xFF0058A3, labels = listOf("Pino")),
                 card("Farmacia", 0xFF3591D5),
-                card("Coop di prova", 0xFFE30613, here = true),
+                coop,
                 card("Market Pino", 0xFFD52B1E, labels = listOf("Pino")),
                 card("Profumeria", 0xFF3591D5),
                 card("Ferramenta", 0xFFFFCC00),
@@ -54,7 +57,12 @@ class PreviewScreenshotTest {
         }
         ActivityScenario.launch(MainActivity::class.java).use {
             compose.waitUntil(10_000) { compose.onAllNodesWithTextExists("Discount Giorgia") }
-            runCatching { compose.waitUntil(30_000) { app.nearbyCards.value.ids.isNotEmpty() } }
+            Thread.sleep(8000)
+            // Anteprima: niente riga "Nuova versione", riga "Qui vicino" con la Coop.
+            val f = app.updater.javaClass.getDeclaredField("_available").apply { isAccessible = true }
+            @Suppress("UNCHECKED_CAST")
+            (f.get(app.updater) as MutableStateFlow<Any?>).value = null
+            app.nearbyCards.value = NearbyRow(ids = listOf(coop.id), at = System.currentTimeMillis())
             Thread.sleep(3000)
             val shot: Bitmap = InstrumentationRegistry.getInstrumentation().uiAutomation.takeScreenshot()
             File(app.filesDir, "preview.png").outputStream().use { shot.compress(Bitmap.CompressFormat.PNG, 100, it) }
