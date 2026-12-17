@@ -88,6 +88,7 @@ import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextOverflow
@@ -97,6 +98,7 @@ import dev.cantacard.ui.components.CARD_RATIO
 import dev.cantacard.ui.components.CardArt
 import dev.cantacard.ui.components.SearchField
 import dev.cantacard.ui.headerColor
+import dev.cantacard.ui.TitleFont
 import dev.cantacard.ui.FestiveHats
 import dev.cantacard.ui.Snowfall
 import dev.cantacard.ui.drawFestiveHat
@@ -335,7 +337,7 @@ private fun Header(
                 Spacer(Modifier.width(10.dp))
                 Text(
                     text = stringResource(if (reordering) R.string.reorder_title else R.string.app_name),
-                    style = MaterialTheme.typography.headlineSmall.copy(fontSize = 28.sp, lineHeight = 34.sp),
+                    style = TextStyle(fontFamily = TitleFont, fontWeight = FontWeight.Bold, fontSize = 28.sp, lineHeight = 34.sp),
                     color = Color.White,
                     modifier = Modifier.weight(1f),
                 )

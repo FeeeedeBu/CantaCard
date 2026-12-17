@@ -13,9 +13,12 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.Font
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import dev.cantacard.R
 
 /** Colori del marchio CantaCard: verde acqua profondo con accento corallo. */
 object Brand {
@@ -111,6 +114,13 @@ fun CantaCardTheme(content: @Composable () -> Unit) {
         content = content,
     )
 }
+
+/**
+ * Font del titolo della lista ("CantaCard", "Riordina"): Baloo 2 Bold (SIL OFL, licenza in
+ * `fonts/OFL-Baloo2.txt`), istanza statica a peso 700 ridotta alle lettere latine senza accenti
+ * e allo spazio (~12 KB). Solo per quel titolo: il resto dell'app usa il font di sistema.
+ */
+val TitleFont = FontFamily(Font(R.font.baloo2_bold, FontWeight.Bold))
 
 /** Colore dell'intestazione: verde pieno del marchio (come la schermata di avvio), più scuro col tema scuro. */
 val headerColor: Color
