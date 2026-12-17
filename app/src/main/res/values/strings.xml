@@ -363,6 +363,9 @@
     <string name="news_version">Versione %1$s</string>
     <string name="news_latest">Nuova</string>
     <string name="badge_new">Nuovo</string>
+    <string-array name="news_0_4_17">
+        <item>Icona «Tessere» per la schermata di blocco: con «Tessere senza sbloccare» acceso, tra le app compare l\'icona «Tessere». Mettila tra le scorciatoie della schermata di blocco e apri le tessere con un gesto, senza sbloccare.</item>
+    </string-array>
     <string-array name="news_0_4_16">
         <item>Tessere senza sbloccare: corretto il riquadro «Tessere» della tendina, che su alcuni telefoni chiedeva comunque lo sblocco.</item>
     </string-array>
