@@ -388,7 +388,7 @@ fun SettingsHeader(title: String, onBack: () -> Unit) {
             verticalAlignment = Alignment.CenterVertically,
             modifier = Modifier
                 .statusBarsPadding()
-                .padding(start = 8.dp, end = 8.dp, top = 8.dp, bottom = 20.dp),
+                .padding(start = 8.dp, end = 8.dp, top = 0.dp, bottom = 16.dp),
         ) {
             IconButton(onClick = onBack) {
                 Icon(painterResource(R.drawable.ic_arrow_back), stringResource(R.string.action_back), tint = Color.White)

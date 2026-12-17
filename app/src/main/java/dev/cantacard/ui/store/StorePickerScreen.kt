@@ -207,7 +207,7 @@ private fun Header(
         Column(
             Modifier
                 .statusBarsPadding()
-                .padding(start = 8.dp, end = 8.dp, top = 8.dp, bottom = 20.dp),
+                .padding(start = 8.dp, end = 8.dp, top = 0.dp, bottom = 16.dp),
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 IconButton(onClick = onBack) {
@@ -223,7 +223,13 @@ private fun Header(
                 )
                 Box {
                     IconButton(onClick = { menu = true }) {
-                        Icon(painterResource(R.drawable.ic_more_vert), stringResource(R.string.more_options), tint = Color.White)
+                        Icon(
+                            painterResource(R.drawable.ic_more_vert),
+                            stringResource(R.string.more_options),
+                            tint = Color.White,
+                            // Più grande del solito (24 dp), come nella lista.
+                            modifier = Modifier.size(34.dp),
+                        )
                     }
                     DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
                         DropdownMenuItem(
@@ -236,7 +242,7 @@ private fun Header(
                     }
                 }
             }
-            Spacer(Modifier.height(12.dp))
+            Spacer(Modifier.height(8.dp))
             SearchField(
                 query = query,
                 onQueryChange = onQueryChange,

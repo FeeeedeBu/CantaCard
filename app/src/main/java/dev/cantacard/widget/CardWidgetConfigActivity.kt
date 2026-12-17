@@ -113,7 +113,7 @@ private fun CardPicker(cards: List<Card>?, onPick: (Card) -> Unit, onOpenApp: ()
                 .clip(RoundedCornerShape(bottomStart = 28.dp, bottomEnd = 28.dp))
                 .background(headerColor)
                 .statusBarsPadding()
-                .padding(horizontal = 8.dp, vertical = 12.dp),
+                .padding(start = 8.dp, end = 8.dp, top = 0.dp, bottom = 12.dp),
         ) {
             IconButton(onClick = onClose) {
                 Icon(painterResource(R.drawable.ic_close), stringResource(R.string.action_close), tint = Color.White)
