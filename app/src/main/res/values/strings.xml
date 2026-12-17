@@ -311,7 +311,7 @@
     <string name="settings_restore_body">Da un file .zip di CantaCard</string>
     <string name="settings_section_locked">Telefono bloccato</string>
     <string name="settings_show_when_locked">Tessere senza sbloccare</string>
-    <string name="settings_show_when_locked_body">Il riquadro «Tessere» della tendina delle impostazioni rapide apre le tessere anche col telefono bloccato: chi ha il telefono in mano può vederle, ma non modificarle. La tessera sanitaria e le altre con dati personali chiedono sempre lo sblocco. Se il riquadro non c\'è, aggiungilo modificando la tendina.</string>
+    <string name="settings_show_when_locked_body">Le tessere si aprono anche col telefono bloccato dal riquadro «Tessere» della tendina e dall\'icona «Tessere», che compare tra le app e si può mettere tra le scorciatoie della schermata di blocco (su Samsung: Impostazioni → Schermata di blocco → Scorciatoie). Chi ha il telefono in mano può vederle, ma non modificarle. La tessera sanitaria e le altre con dati personali chiedono sempre lo sblocco.</string>
     <string name="settings_section_info">Informazioni</string>
     <string name="settings_report_body">Apre GitHub con versione e telefono già scritti</string>
     <string name="settings_version">Versione %1$s</string>
