@@ -22,7 +22,7 @@ Klarna e che spesso chiede aggiornamenti proprio alla cassa).
 - Fase 3 (aggiunta/scansione + modifica) completata: `EditCardActivity` (aggiungi e modifica),
   `scan.ScanActivity` (CameraX + ZXing, torcia, permesso chiesto solo lì), lettura da foto via
   Photo Picker. APK release 2,0 MB (CameraX è la parte più pesante del dex).
-- Fase 4 (catalogo) completata: `catalog/stores.json` (53 catene; ampliato a 81 con catene regionali, versione 3; a 95 nella versione 4; 96 nella versione 6; 100 nella versione 7; 101 nella versione 8; 102 nella versione 9; 146 nella versione 10; 154 voci nella versione 11, con 8 "Altre tessere"; versione 12 con il dominio di Sisa corretto; versione 13 con 11 loghi più grandi; versione 14 con 5 loghi da siti Shopify; 156 voci nella versione 15, con Giorgelle e Sorelle Ramonda; 157 nella versione 16, con Nuna Lie; versione 17 con 19 loghi più nitidi, 8 in SVG; 158 nella versione 18, con Dpiù; versione 19 con il sito di Dpiù; versione 20 con Dpiù blu; 240 nella versione 21, con 82 catene dalla lista di Klarna), `StorePickerActivity` con ricerca
+- Fase 4 (catalogo) completata: `catalog/stores.json` (53 catene; ampliato a 81 con catene regionali, versione 3; a 95 nella versione 4; 96 nella versione 6; 100 nella versione 7; 101 nella versione 8; 102 nella versione 9; 146 nella versione 10; 154 voci nella versione 11, con 8 "Altre tessere"; versione 12 con il dominio di Sisa corretto; versione 13 con 11 loghi più grandi; versione 14 con 5 loghi da siti Shopify; 156 voci nella versione 15, con Giorgelle e Sorelle Ramonda; 157 nella versione 16, con Nuna Lie; versione 17 con 19 loghi più nitidi, 8 in SVG; 158 nella versione 18, con Dpiù; versione 19 con il sito di Dpiù; versione 20 con Dpiù blu; 240 nella versione 21, con 82 catene dalla lista di Klarna; versione 22 con 7 loghi più grandi), `StorePickerActivity` con ricerca
   e "Altro negozio", negozio nel modulo (cambiabile), aggiornamento da GitHub. APK release 2,06 MB.
 - Fase 5 (immagini) completata: icona dal sito scaricata da sola alla scelta del negozio (+ "Aggiorna
   icona"), foto della tessera (`scan.PhotoActivity`) e galleria con ritaglio (`ui.edit.CropDialog`),
@@ -701,6 +701,17 @@ CantaCard/
   voci che non sono negozi (compagnie aeree, treni, lotterie, Telepass, centri commerciali, outlet) e
   negozi singoli. In `tools/osm/match.py`: nomi dei programmi in `SKIP`, nomi brevi o comuni in
   `EXACT_ONLY` (es. "metro", "comet", "conte", "boots", "lego").
+- Versione 22 (17/12/2026, richiesta dell'utente: loghi più grandi per le catene della versione 21):
+  giro con `tools/sitecheck/icons.py` sugli 82 negozi nuovi (47 con icona di almeno 96 px, 14 tra 32 e
+  95, 2 piccole, 19 senza; 18 di queste sono siti che rifiutano la sessione cloud, gruppo **C**, da
+  guardare su Actions o dall'emulatore), ogni logo guardato e gli SVG disegnati col lettore
+  dell'app (compilato nella sessione con il compilatore Kotlin di Gradle, confrontato con Chromium).
+  `icon` per Boots (PNG 300 px: l'app prendeva l'apple-touch da 57), Alphega e CMP (SVG; per CMP
+  l'indirizzo Magento senza `version…`), Dorabella ("D" di Shopify con `width=256`), Intersport
+  (simbolo SVG convertito da Shopify; colore portato dal grigio, in `formerColors`, al blu del logo
+  `#164196`), Pompea e Zucchi (scritta PNG). Scartati: loghi troppo stretti e larghi (Coccinelle
+  10:1, Sisley 8:1, Elena Mirò 6,6:1, Bricofer 6:1, Fiorella Rubino 5,6:1), loghi bianchi (Idea
+  Bellezza, Signorvino) e Migross (nessun logo sul sito, solo icone di sezione).
 - Logo del catalogo cambiato (13/12/2026, richiesta dell'utente; versione portata a **0.4.12**
   (versionCode 23) con la voce in `News.entries` (loghi più nitidi e logo di Sisa), note in
   `.github/release-notes/v0.4.12.md` e `play/release-notes/0.4.12.txt`; **uscita il 13/12/2026**
