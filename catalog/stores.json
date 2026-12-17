@@ -1,5 +1,5 @@
 {
-  "version": 18,
+  "version": 19,
   "stores": [
     {"id": "esselunga", "name": "Esselunga", "aliases": ["Fidaty"], "domain": "esselunga.it", "color": "#00205B", "formerColors": ["#005CA9", "#E22D33"], "format": "", "countries": ["IT"], "icon": "https://www.esselunga.it/media/icons/LOGO%20ESSE.svg"},
     {"id": "conad", "name": "Conad", "aliases": ["Carta Insieme", "Conad Superstore", "Spazio Conad"], "domain": "conad.it", "color": "#E2001A", "format": "", "countries": ["IT"]},
@@ -42,7 +42,7 @@
     {"id": "topsupermercati", "name": "Top Supermercati", "aliases": ["Top", "Gros"], "domain": "topsupermercati.it", "color": "#E40F1B", "formerColors": ["#37474F"], "format": "", "countries": ["IT"]},
     {"id": "todis", "name": "Todis", "aliases": ["Supermercati Todis"], "domain": "todis.it", "color": "#EA6319", "format": "", "countries": ["IT"]},
     {"id": "prix", "name": "Prix", "aliases": ["Prix Quality", "Prix Qualità Italiana"], "domain": "prixquality.com", "color": "#79BD1F", "format": "", "countries": ["IT"]},
-    {"id": "dpiu", "name": "Dpiù", "aliases": ["Dpiu", "D più", "IDLA"], "domain": "dpiu.it", "color": "#E00817", "format": "", "countries": ["IT"]},
+    {"id": "dpiu", "name": "Dpiù", "aliases": ["Dpiu", "D più", "IDLA"], "domain": "d-piu.com", "color": "#E00817", "format": "", "countries": ["IT"], "icon": "https://www.d-piu.com/wp-content/uploads/2019/06/apple-icon-152x152.png"},
     {"id": "sisa", "name": "Sisa", "aliases": ["SuperSisa", "Sorrisi Card"], "domain": "www.supersisa.com", "color": "#5B8C32", "format": "", "countries": ["IT"]},
     {"id": "arddiscount", "name": "ARD Discount", "aliases": ["ARD"], "domain": "arddiscount.it", "color": "#1D3A90", "format": "", "countries": ["IT"]},
     {"id": "mercato", "name": "Mercatò", "aliases": ["Mercatò Local"], "domain": "mymercato.it", "color": "#EB3500", "format": "", "countries": ["IT"]},
