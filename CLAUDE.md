@@ -256,6 +256,22 @@ Klarna e che spesso chiede aggiornamenti proprio alla cassa).
   precedenti ignorano gli `icon` `.svg`: ricerca automatica come prima). **Uscita il 16/12/2026** su
   GitHub (pre-release, `CantaCard-0.4.14.apk`, 2.555.454 byte, certificato verificato dal workflow) e
   come AAB nell'artifact `CantaCard-0.4.14-play`.
+- Test sull'emulatore (17/12/2026, richiesta dell'utente): workflow `.github/workflows/emulator.yml`
+  ("Test sull'emulatore"), **solo a mano** ("Run workflow", da `main`) e **richiamato da
+  `release.yml` prima di firmare** (job `emulator`, `needs`): se un test fallisce la release non parte
+  (scelte dell'utente). Android **8.0 (API 26) e 16 (API 36)** in parallelo, immagini `google_apis`
+  x86_64 con KVM, profilo `pixel_6`, animazioni spente (`reactivecircus/android-emulator-runner@v2`;
+  con le animazioni spente anche la neve delle feste si ferma). Test in `app/src/androidTest/`
+  (11): `ShowCardTest` (la tessera aperta: si cattura lo schermo e ZXing deve rileggere numero e
+  formato per EAN-13, Code 128, Code 39 e QR; luminosità al massimo, schermo acceso, apertura contata
+  come uso), `CardListTest` (la lista mostra le tessere e un tocco apre quella giusta),
+  `image.SvgRendererDeviceTest` (lettore SVG col Canvas vero, poi icona WebP da 256 px),
+  `data.CardStoreDeviceTest` (salvataggio con `AtomicFile`/`org.json` del telefono, file rovinato
+  messo da parte). **Solo dati inventati**: tessere senza negozio (nessuna icona scaricata), cancellate
+  dopo ogni test (`TestCards`), disegni SVG scritti nel test, mai loghi veri. Dipendenze solo
+  `androidTestImplementation` (runner 1.7.0, ext-junit 1.3.0, Compose ui-test dal BOM) e
+  `debugImplementation` di `ui-test-manifest`: APK release invariato (2.555.454 byte). Prima prova sul
+  branch il 17/12/2026: 11 test su 11 riusciti su API 26 e 36, ~10 minuti in tutto.
 - Icona: la tessera con la faccia che urla, inclinata di 8°, su verde acqua (vettoriale): icona
   adattiva + monocromatica + logo dell'intestazione. Le mani del concept "Carta canta" sono state
   tolte su richiesta dell'utente. APK release 2,06 MB. Dal 13/11/2026 bocca a spicchio curvo (disegno
@@ -325,6 +341,7 @@ Klarna e che spesso chiede aggiornamenti proprio alla cassa).
 | Condivisione tra persone | Link con i dati dopo il `#` + lo stesso link come QR (`data.SharedCard`), pagina `docs/t/` che riapre l'app con un link `intent:`; nessun file allegato, nessun server. Solo negozio, nome, numero, formato e colore scelto a mano (scelta dell'utente del 10/12/2026) | Funziona con qualsiasi app di messaggi e di persona anche offline; zero dipendenze. I link restano validi per sempre: **non cambiare il formato in modo incompatibile** (`v` per le versioni future, campi sconosciuti ignorati) né spostare la pagina. |
 | Grafica delle feste | Dall'8 dicembre al 6 gennaio, **per tutti, senza impostazioni** (scelte dell'utente del 12/12/2026): cappello sulla faccia del logo della lista e sull'angolo delle tessere della lista, neve che scende sulla lista, fiocchi fermi nelle altre intestazioni verdi. La neve è un `Canvas` senza gesti né semantica (tocchi, scorrimento e TalkBack arrivano alle tessere), ~30 aggiornamenti al secondo letti solo nel disegno, ferma con le animazioni tolte in Android; fiocchi bianchi con un bordo verde leggero per vedersi sullo sfondo chiaro. **Mai nella schermata della tessera** (il codice deve leggersi in cassa), né in widget, scorciatoie, schermata di avvio o icona del launcher (cambiarla per data richiede `activity-alias`, che alcuni launcher gestiscono male) | Logo e neve vettoriali e Canvas (pochi KB); i sei cappelli delle tessere sono WebP (~53 KB, accettati dall'utente perché sono disegni cartoon, non ricalcabili in vettoriale); nessuna rete; la cassa resta com'è. |
 | Novità dell'app | Pagina nell'app con i testi nell'APK, pallino sul ⋮ e sulla riga "Novità", etichetta "Nuovo" sulle funzioni nuove; mai finestre all'avvio, mai nella schermata della tessera (scelte dell'utente del 10/12/2026) | Mostrare una tessera in cassa resta immediato; nessuna rete, nessuna notifica, nessun permesso. |
+| Test sull'emulatore | Su GitHub Actions (la sessione cloud non ha l'SDK), solo a mano e prima di ogni release, su API 26 e 36 (scelte dell'utente del 17/12/2026); controllano soprattutto che il codice mostrato in cassa si legga dallo schermo | Nessun peso sull'APK; prova le parti che i test JVM non vedono (Canvas, AtomicFile, Compose, finestra). **Ogni funzione nuova importante in cassa: aggiungere un test in `app/src/androidTest/`**, con dati inventati e senza rete. |
 | Moduli | Un solo modulo `:app` | Progetto piccolo, multi-modulo non porta benefici. |
 | Varianti | Dimensione `store`: `github` (APK delle GitHub Releases, con il controllo aggiornamenti) e `play` (AAB per Google Play, senza; e senza il link al repo GitHub nella riga "Versione" delle impostazioni, che lì mostra solo "Licenza GPL-3.0": `BuildConfig.SOURCE_LINK`, scelta dell'utente del 10/12/2026). Stesso `applicationId`, stesso `versionCode`, stessa firma | Si passa da un canale all'altro senza disinstallare e senza perdere le tessere. |
 
@@ -344,8 +361,9 @@ CantaCard/
 │   └── sitecheck/             # verifica dei siti delle catene candidate (check.py) e misura delle
 │                              # icone dei negozi del catalogo (icons.py)
 ├── play/                      # Google Play: procedura (README), testi della scheda, grafica
-├── .github/workflows/         # build.yml (test e build), osm-places.yml (il 2 e il 16, apre una PR),
-│                              # site-check.yml
+├── .github/workflows/         # build.yml (test e build), emulator.yml (test sull'emulatore, a mano e
+│                              # prima della release), release.yml, osm-places.yml (il 2 e il 16,
+│                              # apre una PR), site-check.yml
 ├── app/
 │   ├── build.gradle.kts
 │   ├── proguard-rules.pro

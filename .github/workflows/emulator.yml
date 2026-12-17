@@ -8,9 +8,6 @@ name: Test sull'emulatore
 on:
   workflow_dispatch:
   workflow_call:
-  # PROVVISORIO, solo per la prima prova sul branch (workflow_dispatch vale solo da main): da togliere.
-  push:
-    branches: [claude/clever-cori-0sts0y]
 
 permissions:
   contents: read
