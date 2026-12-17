@@ -308,7 +308,10 @@ Klarna e che spesso chiede aggiornamenti proprio alla cassa).
   vicino" (22/8 dp solo se in cima c'è una tessera, per i cappelli); titoli di sezione senza margine
   sopra e "Le tue tessere" alzato di 10 dp (feste) o 4 dp verso le preferite. Logo dell'intestazione della lista
   da 52 a 68 dp e titolo "CantaCard" da 24 a 34 sp (stessa richiesta e, il 17/12/2026, "ingrandiscili ancora"). Intestazione più bassa: nessuno spazio sopra la riga del logo (prima 16 dp) e 16 dp sotto la
-  ricerca (prima 20); puntini del menu ⋮ a 34 dp (prima 24). Titolo della lista ("CantaCard", "Riordina") in **Baloo 2 Bold** (scelto dall'utente il
+  ricerca (prima 20); puntini del menu ⋮ a 34 dp (prima 24). Le stesse riduzioni (stessa richiesta) anche nelle altre intestazioni verdi: scelta del negozio e
+  impostazioni/Novità senza spazio sopra la riga del titolo (prima 8 dp) e 16 dp sotto (prima 20), nella scelta
+  del negozio 8 dp tra titolo e ricerca (prima 12) e ⋮ a 34 dp; configurazione del widget 0 dp sopra e 12 sotto
+  (prima 12 e 12). La barra del modulo resta com'era (già bassa). Logo e Baloo 2 solo nella lista. Titolo della lista ("CantaCard", "Riordina") in **Baloo 2 Bold** (scelto dall'utente il
   17/12/2026 tra vari font liberi; Anthropic Sans scartato perché non ha una licenza libera):
   `res/font/baloo2_bold.ttf`, istanza statica a peso 700 ridotta alle lettere latine senza accenti e allo
   spazio (11,6 KB, ~7 KB compresso), licenza SIL OFL in `fonts/OFL-Baloo2.txt`, `ui.TitleFont`.
