@@ -1,11 +1,14 @@
 package dev.cantacard
 
+import android.content.ComponentName
+import android.os.Build
 import androidx.compose.ui.test.junit4.createEmptyComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.test.core.app.ActivityScenario
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import org.junit.After
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -61,5 +64,21 @@ class LockedCardTest {
 
     private companion object {
         const val TIMEOUT = 10_000L
+        const val FLAG_SHOW_WHEN_LOCKED = 0x800000
+    }
+
+    /**
+     * La tendina decide PRIMA di aprire la schermata se chiedere lo sblocco, leggendo il manifest:
+     * senza `showWhenLocked` dichiarato lì (non basta `setShowWhenLocked` nel codice) chiede sempre
+     * lo sblocco. Successo su un Samsung con la 0.4.15.
+     */
+    @Test
+    fun manifestDeclaresShowWhenLocked() {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O_MR1) return
+        val info = cards.app.packageManager.getActivityInfo(
+            ComponentName(cards.app, LockedCardActivity::class.java), 0,
+        )
+        // ActivityInfo.FLAG_SHOW_WHEN_LOCKED è nascosto nell'SDK: stesso valore scritto qui.
+        assertTrue(info.flags and FLAG_SHOW_WHEN_LOCKED != 0)
     }
 }
