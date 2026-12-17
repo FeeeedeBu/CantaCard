@@ -16,7 +16,7 @@ CAT = json.load(open(stores_path, encoding='utf-8'))
 STORES = CAT['stores']
 
 # Alias che sono nomi di tessere o programmi, o parole troppo generiche: non identificano l'insegna.
-SKIP = {'fidaty', 'carta insieme', 'socio coop', 'lidl plus', 'blucard', 'premiaty', 'carta in',
+SKIP = {'fidaty', 'idla', 'carta insieme', 'socio coop', 'lidl plus', 'blucard', 'premiaty', 'carta in',
         'carta unika', 'tigre amico', 'club pan', 'ethos card', 'con te card', 'pcard', '85fan',
         'myuci', 'skin ucicard', 'ikea family', 'my action', 'gros', 'iplus', 'kuwait',
         'il viaggiator goloso', 'u2 supermercato', 'oasi', 'tigre', 'toys', 'eni live',
