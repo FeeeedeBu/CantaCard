@@ -302,6 +302,11 @@ Klarna e che spesso chiede aggiornamenti proprio alla cassa).
   `CantaCard-0.4.16.apk`, 2.558.158 byte, test sull'emulatore e certificato verificati dal workflow)
   e come AAB nell'artifact `CantaCard-0.4.16-play`. Il riquadro apre le tessere nell'ordine della lista (prima la
   prima preferita, poi si scorre): voluto.
+- Spazi della lista (17/12/2026, richiesta dell'utente, **non ancora uscita**, vista solo nelle
+  anteprime dall'emulatore): sottotitolo dell'intestazione alzato di 12 dp nello spazio sotto il titolo
+  (`pullUp`), 8 dp fino alla ricerca; sopra la griglia 2 dp se in cima c'è "Preferite" o la riga "Qui
+  vicino" (22/8 dp solo se in cima c'è una tessera, per i cappelli); titoli di sezione senza margine
+  sopra e "Le tue tessere" alzato di 10 dp (feste) o 4 dp verso le preferite.
 - Icona: la tessera con la faccia che urla, inclinata di 8°, su verde acqua (vettoriale): icona
   adattiva + monocromatica + logo dell'intestazione. Le mani del concept "Carta canta" sono state
   tolte su richiesta dell'utente. APK release 2,06 MB. Dal 13/11/2026 bocca a spicchio curvo (disegno
