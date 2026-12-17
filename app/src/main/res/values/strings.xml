@@ -363,6 +363,9 @@
     <string name="news_version">Versione %1$s</string>
     <string name="news_latest">Nuova</string>
     <string name="badge_new">Nuovo</string>
+    <string-array name="news_0_4_16">
+        <item>Tessere senza sbloccare: corretto il riquadro «Tessere» della tendina, che su alcuni telefoni chiedeva comunque lo sblocco.</item>
+    </string-array>
     <string-array name="news_0_4_15">
         <item>Tessere senza sbloccare: se vuoi, puoi mostrare le tessere in cassa anche con il telefono bloccato, dal riquadro «Tessere» nella tendina. Si accende nelle Impostazioni, alla voce «Telefono bloccato». Le tessere si possono solo guardare, e quelle con dati personali, come la tessera sanitaria, chiedono sempre lo sblocco.</item>
     </string-array>

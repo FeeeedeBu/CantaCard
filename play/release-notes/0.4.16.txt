@@ -1,0 +1,8 @@
+<it-IT>
+• Tessere senza sbloccare: se vuoi, mostri le tessere anche con il telefono bloccato, dal riquadro «Tessere» nella tendina. Si accende in Impostazioni › Telefono bloccato.
+• Corretto il riquadro che su alcuni telefoni chiedeva comunque lo sblocco.
+</it-IT>
+<en-US>
+• Cards without unlocking: if you want, show your cards even when the phone is locked, from the «Cards» tile in quick settings. Turn it on in Settings › Locked phone.
+• Fixed the tile asking to unlock anyway on some phones.
+</en-US>

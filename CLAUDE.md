@@ -293,6 +293,13 @@ Klarna e che spesso chiede aggiornamenti proprio alla cassa).
   non sono disponibili alle app sui telefoni). Nessun permesso, connessione o dato nuovo
   (informativa invariata). Test: `CardQueryTest.lockScreenLeavesOutArchivedAndPersonalCards`,
   `LockedCardTest` (3 sull'emulatore). APK `github` 2.557.074 byte (+1,6 KB).
+  **Correzione nella 0.4.16** (versionCode 27, 17/12/2026, segnalata dall'utente su un Samsung: il
+  riquadro chiedeva comunque lo sblocco): `android:showWhenLocked="true"` anche nel **manifest** di
+  `LockedCardActivity`. La tendina decide se chiedere lo sblocco prima di aprire la schermata,
+  leggendo il manifest: `setShowWhenLocked` nel codice arriva troppo tardi. Test
+  `LockedCardTest.manifestDeclaresShowWhenLocked`. Note in `.github/release-notes/v0.4.16.md` e
+  `play/release-notes/0.4.16.txt`. Il riquadro apre le tessere nell'ordine della lista (prima la
+  prima preferita, poi si scorre): voluto.
 - Icona: la tessera con la faccia che urla, inclinata di 8°, su verde acqua (vettoriale): icona
   adattiva + monocromatica + logo dell'intestazione. Le mani del concept "Carta canta" sono state
   tolte su richiesta dell'utente. APK release 2,06 MB. Dal 13/11/2026 bocca a spicchio curvo (disegno

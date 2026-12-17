@@ -359,6 +359,9 @@
     <string name="news_version">Version %1$s</string>
     <string name="news_latest">New</string>
     <string name="badge_new">New</string>
+    <string-array name="news_0_4_16">
+        <item>Cards without unlocking: fixed the «Cards» tile in quick settings, which on some phones still asked you to unlock.</item>
+    </string-array>
     <string-array name="news_0_4_15">
         <item>Cards without unlocking: if you want, you can show your cards at the checkout even when the phone is locked, from the «Cards» tile in the quick settings. Turn it on in Settings, under «Locked phone». Cards can only be viewed, and those with personal data, like the health card, always ask you to unlock.</item>
     </string-array>
