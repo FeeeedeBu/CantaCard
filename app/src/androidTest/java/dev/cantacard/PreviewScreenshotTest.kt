@@ -42,6 +42,9 @@ class PreviewScreenshotTest {
             createdAt = System.currentTimeMillis(), updatedAt = System.currentTimeMillis(),
         )
         val coop = card("Coop di prova", 0xFFE30613, here = true)
+        // Niente controllo aggiornamenti nell'anteprima (riga "Nuova versione").
+        app.updater.javaClass.getDeclaredField("checked").apply { isAccessible = true }
+            .let { (it.get(app.updater) as java.util.concurrent.atomic.AtomicBoolean).set(true) }
         runBlocking {
             app.cards.cards.first { it != null }
             listOf(
@@ -57,15 +60,14 @@ class PreviewScreenshotTest {
         }
         ActivityScenario.launch(MainActivity::class.java).use {
             compose.waitUntil(10_000) { compose.onAllNodesWithTextExists("Discount Giorgia") }
-            Thread.sleep(8000)
-            // Anteprima: niente riga "Nuova versione", riga "Qui vicino" con la Coop.
-            val f = app.updater.javaClass.getDeclaredField("_available").apply { isAccessible = true }
-            @Suppress("UNCHECKED_CAST")
-            (f.get(app.updater) as MutableStateFlow<Any?>).value = null
-            app.nearbyCards.value = NearbyRow(ids = listOf(coop.id), at = android.os.SystemClock.elapsedRealtime())
-            // Il clock di Compose nei test avanza solo così: Thread.sleep lascia lo schermo fermo.
-            compose.mainClock.advanceTimeBy(2000)
-            runCatching { compose.waitForIdle() }
+            val row = NearbyRow(ids = listOf(coop.id), at = android.os.SystemClock.elapsedRealtime())
+            runCatching {
+                compose.waitUntil(15_000) {
+                    if (app.nearbyCards.value != row) app.nearbyCards.value = row
+                    compose.onAllNodesWithTextExists("NEARBY") || compose.onAllNodesWithTextExists("QUI VICINO")
+                }
+            }
+            Thread.sleep(500)
             val shot: Bitmap = InstrumentationRegistry.getInstrumentation().uiAutomation.takeScreenshot()
             File(app.filesDir, "preview.png").outputStream().use { shot.compress(Bitmap.CompressFormat.PNG, 100, it) }
         }
