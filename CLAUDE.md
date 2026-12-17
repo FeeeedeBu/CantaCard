@@ -304,7 +304,7 @@ Klarna e che spesso chiede aggiornamenti proprio alla cassa).
   prima preferita, poi si scorre): voluto.
 - Spazi della lista (17/12/2026, richiesta dell'utente, **non ancora uscita**, vista solo nelle
   anteprime dall'emulatore): sottotitolo dell'intestazione alzato di 15 dp nello spazio sotto il titolo
-  (`pullUp`), 8 dp fino alla ricerca; filtri a 6 dp dall'intestazione; sopra la griglia 2 dp se in cima c'è "Preferite" o la riga "Qui
+  (`pullUp`) e allineato alla "C" del titolo (rientro 79 dp), 8 dp fino alla ricerca; filtri a 6 dp dall'intestazione; sopra la griglia 2 dp se in cima c'è "Preferite" o la riga "Qui
   vicino" (22/8 dp solo se in cima c'è una tessera, per i cappelli); titoli di sezione senza margine
   sopra e "Le tue tessere" alzato di 10 dp (feste) o 4 dp verso le preferite. Logo dell'intestazione della lista
   da 52 a 68 dp e titolo "CantaCard" da 24 a 34 sp (stessa richiesta e, il 17/12/2026, "ingrandiscili ancora"). Titolo della lista ("CantaCard", "Riordina") in **Baloo 2 Bold** (scelto dall'utente il
