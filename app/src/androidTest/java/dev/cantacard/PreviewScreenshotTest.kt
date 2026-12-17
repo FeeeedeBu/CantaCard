@@ -62,8 +62,10 @@ class PreviewScreenshotTest {
             val f = app.updater.javaClass.getDeclaredField("_available").apply { isAccessible = true }
             @Suppress("UNCHECKED_CAST")
             (f.get(app.updater) as MutableStateFlow<Any?>).value = null
-            app.nearbyCards.value = NearbyRow(ids = listOf(coop.id), at = System.currentTimeMillis())
-            Thread.sleep(3000)
+            app.nearbyCards.value = NearbyRow(ids = listOf(coop.id), at = android.os.SystemClock.elapsedRealtime())
+            // Il clock di Compose nei test avanza solo così: Thread.sleep lascia lo schermo fermo.
+            compose.mainClock.advanceTimeBy(2000)
+            runCatching { compose.waitForIdle() }
             val shot: Bitmap = InstrumentationRegistry.getInstrumentation().uiAutomation.takeScreenshot()
             File(app.filesDir, "preview.png").outputStream().use { shot.compress(Bitmap.CompressFormat.PNG, 100, it) }
         }

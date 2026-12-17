@@ -66,6 +66,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import dev.cantacard.BuildConfig
 import dev.cantacard.R
 import dev.cantacard.ui.news.NewsDot
@@ -329,12 +330,12 @@ private fun Header(
                 Image(
                     painter = painterResource(if (festive) R.drawable.ic_logo_festive else R.drawable.ic_logo),
                     contentDescription = null,
-                    modifier = Modifier.size(52.dp),
+                    modifier = Modifier.size(58.dp),
                 )
                 Spacer(Modifier.width(10.dp))
                 Text(
                     text = stringResource(if (reordering) R.string.reorder_title else R.string.app_name),
-                    style = MaterialTheme.typography.headlineSmall,
+                    style = MaterialTheme.typography.headlineSmall.copy(fontSize = 28.sp, lineHeight = 34.sp),
                     color = Color.White,
                     modifier = Modifier.weight(1f),
                 )
@@ -397,9 +398,9 @@ private fun Header(
                 }
             }
             if (count != null && count > 0 && !reordering) {
-                // Il logo (52 dp) è più alto del titolo: il sottotitolo sale nello spazio vuoto sotto
+                // Il logo (58 dp) è più alto del titolo: il sottotitolo sale nello spazio vuoto sotto
                 // il titolo, invece di aggiungersi sotto il logo.
-                HeaderSubtitle(count, onSync, Modifier.padding(start = 50.dp).pullUp(SUBTITLE_PULL_UP))
+                HeaderSubtitle(count, onSync, Modifier.padding(start = 56.dp).pullUp(SUBTITLE_PULL_UP))
             }
             if (showSearch) {
                 Spacer(Modifier.height(8.dp))
