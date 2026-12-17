@@ -96,6 +96,8 @@ fun ShowCardScreen(
     onArchive: (Boolean) -> Unit,
     /** Pagina visibile (con lo scorrimento tra tessere ne sono composte due alla volta). */
     isCurrent: Boolean = true,
+    /** Sopra il blocco dello schermo: solo il codice, niente preferita, modifica né menu. */
+    readOnly: Boolean = false,
     /** Letto solo quando si chiede la conferma: la schermata della tessera resta leggera. */
     isSynced: () -> Boolean = { false },
     /** "Aggiungi alla schermata Home", `null` se il launcher non lo permette. */
@@ -137,6 +139,7 @@ fun ShowCardScreen(
                 card = card,
                 tint = onColor,
                 showTitle = landscape,
+                readOnly = readOnly,
                 onBack = onBack,
                 onToggleFavorite = onToggleFavorite,
                 onEdit = onEdit,
@@ -347,6 +350,7 @@ private fun TopBar(
     card: Card,
     tint: Color,
     showTitle: Boolean,
+    readOnly: Boolean,
     onBack: () -> Unit,
     onToggleFavorite: () -> Unit,
     onEdit: () -> Unit,
@@ -380,6 +384,7 @@ private fun TopBar(
         } else {
             Spacer(Modifier.weight(1f))
         }
+        if (readOnly) return@Row
         IconButton(onClick = onToggleFavorite) {
             Icon(
                 painter = painterResource(if (card.favorite) R.drawable.ic_star else R.drawable.ic_star_outline),

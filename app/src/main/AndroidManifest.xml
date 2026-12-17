@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
 
     <!-- Solo per scansionare le tessere; l'app si installa anche senza fotocamera. -->
     <uses-permission android:name="android.permission.CAMERA" />
@@ -46,6 +47,33 @@
             android:exported="false"
             android:taskAffinity="io.github.loller111.cantacard.card"
             android:theme="@style/Theme.CantaCard.Code" />
+
+        <!-- La tessera sopra il blocco dello schermo (riquadro rapido, se permesso nelle impostazioni):
+             task suo e fuori dai recenti, solo da guardare. -->
+        <activity
+            android:name=".LockedCardActivity"
+            android:exported="false"
+            android:showWhenLocked="true"
+            tools:targetApi="27"
+            android:excludeFromRecents="true"
+            android:taskAffinity="io.github.loller111.cantacard.locked"
+            android:theme="@style/Theme.CantaCard.Code" />
+
+        <!-- Icona «Tessere» tra le app, da mettere tra le scorciatoie della schermata di blocco:
+             apre le tessere sopra il blocco. Accesa solo con "Tessere senza sbloccare"
+             (LockScreenIcon); a telefono sbloccato apre la prima tessera normale. -->
+        <activity-alias
+            android:name=".LockedCardEntry"
+            android:targetActivity=".LockedCardActivity"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher"
+            android:label="@string/tile_label">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
 
         <activity
             android:name=".StorePickerActivity"

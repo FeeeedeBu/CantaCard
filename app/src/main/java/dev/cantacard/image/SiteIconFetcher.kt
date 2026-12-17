@@ -32,11 +32,15 @@ object SiteIconFetcher {
      * Icona di [domain] (es. "esselunga.it") già ridotta a [ImageStore.ICON_MAX_SIDE]. Se il
      * catalogo indica un'immagine del logo ([iconUrl], già validata), si prova prima quella:
      * un logo largo viene centrato su un quadrato trasparente, così resta un'icona nel tondo.
+     * Il logo del catalogo può essere anche un SVG ([SvgRenderer]); nella ricerca automatica
+     * gli SVG restano scartati, perché lì nessuno ha guardato com'è il disegno.
      */
     suspend fun fetch(domain: String, iconUrl: String? = null): Bitmap? = withContext(Dispatchers.IO) {
         iconUrl?.let { url ->
             val logo = try {
-                get(URL(url), MAX_IMAGE_BYTES, "image/*")?.bytes?.let(Bitmaps::decodeBytes)
+                get(URL(url), MAX_IMAGE_BYTES, "image/*")?.bytes?.let { bytes ->
+                    Bitmaps.decodeBytes(bytes) ?: bytes.takeIf(SvgRenderer::looksLikeSvg)?.let { SvgRenderer.render(it) }
+                }
             } catch (e: MalformedURLException) {
                 null
             }

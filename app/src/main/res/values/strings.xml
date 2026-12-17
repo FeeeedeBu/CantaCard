@@ -309,6 +309,9 @@
     <string name="settings_sync_off">Disattivata: tieni allineati due telefoni</string>
     <string name="settings_export_body">Un file .zip con tessere e immagini</string>
     <string name="settings_restore_body">Da un file .zip di CantaCard</string>
+    <string name="settings_section_locked">Telefono bloccato</string>
+    <string name="settings_show_when_locked">Tessere senza sbloccare</string>
+    <string name="settings_show_when_locked_body">Le tessere si aprono anche col telefono bloccato dal riquadro «Tessere» della tendina e dall\'icona «Tessere», che compare tra le app e si può mettere tra le scorciatoie della schermata di blocco (su Samsung: Impostazioni → Schermata di blocco → Scorciatoie). Chi ha il telefono in mano può vederle, ma non modificarle. La tessera sanitaria e le altre con dati personali chiedono sempre lo sblocco.</string>
     <string name="settings_section_info">Informazioni</string>
     <string name="settings_report_body">Apre GitHub con versione e telefono già scritti</string>
     <string name="settings_version">Versione %1$s</string>
@@ -360,6 +363,19 @@
     <string name="news_version">Versione %1$s</string>
     <string name="news_latest">Nuova</string>
     <string name="badge_new">Nuovo</string>
+    <string-array name="news_0_4_17">
+        <item>Icona «Tessere» per la schermata di blocco: con «Tessere senza sbloccare» acceso, tra le app compare l\'icona «Tessere». Mettila tra le scorciatoie della schermata di blocco e apri le tessere con un gesto, senza sbloccare.</item>
+    </string-array>
+    <string-array name="news_0_4_16">
+        <item>Tessere senza sbloccare: corretto il riquadro «Tessere» della tendina, che su alcuni telefoni chiedeva comunque lo sblocco.</item>
+    </string-array>
+    <string-array name="news_0_4_15">
+        <item>Tessere senza sbloccare: se vuoi, puoi mostrare le tessere in cassa anche con il telefono bloccato, dal riquadro «Tessere» nella tendina. Si accende nelle Impostazioni, alla voce «Telefono bloccato». Le tessere si possono solo guardare, e quelle con dati personali, come la tessera sanitaria, chiedono sempre lo sblocco.</item>
+    </string-array>
+    <string-array name="news_0_4_14">
+        <item>Loghi più nitidi: Esselunga, IKEA, Penny, KIKO, Sephora, la Feltrinelli, Calzedonia, Yamamay, Aldi, Bata e altri negozi hanno un logo grande e nitido al posto della piccola icona. Le tessere già salvate lo prendono da sole quando le apri.</item>
+        <item>Esselunga: le tessere diventano blu come il loro logo (se il colore non l\'hai scelto tu).</item>
+    </string-array>
     <string-array name="news_0_4_13">
         <item>Cappelli di Natale: durante le feste ogni tessera della lista ha il suo cappello sull\'angolo, scelto a caso tra sei diversi e sempre lo stesso per la stessa tessera. Dal 7 gennaio la lista torna com\'era, da sola.</item>
     </string-array>

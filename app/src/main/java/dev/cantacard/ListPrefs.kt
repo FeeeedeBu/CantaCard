@@ -9,9 +9,12 @@ import kotlinx.coroutines.flow.asStateFlow
 
 /**
  * Preferenze della lista che restano su questo telefono (non vanno nel backup né nella
- * sincronizzazione): l'ordine delle preferite e quello delle altre tessere.
+ * sincronizzazione): l'ordine delle preferite e quello delle altre tessere, e se le tessere si
+ * aprono dal riquadro rapido anche col telefono bloccato.
  */
 class ListPrefs(context: Context) {
+
+    private val context = context.applicationContext
 
     private val prefs = context.getSharedPreferences("list", Context.MODE_PRIVATE)
     private val _sortOrder = MutableStateFlow(SortOrder.fromName(prefs.getString(KEY_SORT, null)))
@@ -27,6 +30,20 @@ class ListPrefs(context: Context) {
     /** Ordine delle preferite: nella lista, nelle scorciatoie, nei widget e nel riquadro rapido. */
     val favoritesOrder: StateFlow<SortOrder> = _favoritesOrder.asStateFlow()
 
+    private val _showWhenLocked = MutableStateFlow(prefs.getBoolean(KEY_SHOW_WHEN_LOCKED, false))
+
+    /**
+     * Il riquadro "Tessere" apre le tessere anche col telefono bloccato, senza sblocco (spento di
+     * default, scelta dell'utente del 17/12/2026). Le tessere personali chiedono sempre lo sblocco.
+     */
+    val showWhenLocked: StateFlow<Boolean> = _showWhenLocked.asStateFlow()
+
+    fun setShowWhenLocked(on: Boolean) {
+        _showWhenLocked.value = on
+        prefs.edit().putBoolean(KEY_SHOW_WHEN_LOCKED, on).apply()
+        LockScreenIcon.setEnabled(context, on)
+    }
+
     fun setSortOrder(order: SortOrder) {
         _sortOrder.value = order
         prefs.edit().putString(KEY_SORT, order.name).apply()
@@ -40,6 +57,7 @@ class ListPrefs(context: Context) {
     private companion object {
         const val KEY_SORT = "sort"
         const val KEY_SORT_FAVORITES = "sortFavorites"
+        const val KEY_SHOW_WHEN_LOCKED = "showWhenLocked"
     }
 }
 

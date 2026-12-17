@@ -73,10 +73,10 @@ object CatalogJson {
     }
 
     /**
-     * L'indirizzo dell'icona solo se è HTTPS, non SVG e sul sito del negozio ([domain] o un suo
+     * L'indirizzo dell'icona solo se è HTTPS e sul sito del negozio ([domain] o un suo
      * sottodominio): mai immagini da servizi di terzi. Altrimenti `null` (si cerca come sempre).
-     * Un file `.svg` va bene solo se l'indirizzo chiede al sito di convertirlo (`format=png`, `jpg`
-     * o `webp`, come fanno i negozi su Shopify): l'immagine che arriva non è SVG.
+     * Può essere anche un SVG (dalla versione dopo la 0.4.13 l'app lo disegna, [dev.cantacard.image.SvgRenderer];
+     * le versioni precedenti scartano gli indirizzi `.svg` e usano la ricerca automatica).
      */
     fun iconOrNull(url: String?, domain: String?): String? {
         if (url == null || domain == null) return null
@@ -87,12 +87,8 @@ object CatalogJson {
         }
         val host = uri.host?.lowercase(Locale.ROOT) ?: return null
         val ownSite = host == domain || host.endsWith(".$domain")
-        val converted = uri.query.orEmpty().split('&').any { it.lowercase(Locale.ROOT) in RASTER_FORMATS }
-        val svg = uri.path.orEmpty().endsWith(".svg", ignoreCase = true) && !converted
-        return url.takeIf { uri.scheme.equals("https", ignoreCase = true) && ownSite && !svg }
+        return url.takeIf { uri.scheme.equals("https", ignoreCase = true) && ownSite }
     }
-
-    private val RASTER_FORMATS = setOf("format=png", "format=jpg", "format=jpeg", "format=webp")
 
     /** Come gli id: la chiave è la prima parola di una riga di `places.txt` (vale anche per `symbol`). */
     private val PLACES_KEY = Regex("[a-z0-9_]+")

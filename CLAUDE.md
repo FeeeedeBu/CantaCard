@@ -22,7 +22,7 @@ Klarna e che spesso chiede aggiornamenti proprio alla cassa).
 - Fase 3 (aggiunta/scansione + modifica) completata: `EditCardActivity` (aggiungi e modifica),
   `scan.ScanActivity` (CameraX + ZXing, torcia, permesso chiesto solo lì), lettura da foto via
   Photo Picker. APK release 2,0 MB (CameraX è la parte più pesante del dex).
-- Fase 4 (catalogo) completata: `catalog/stores.json` (53 catene; ampliato a 81 con catene regionali, versione 3; a 95 nella versione 4; 96 nella versione 6; 100 nella versione 7; 101 nella versione 8; 102 nella versione 9; 146 nella versione 10; 154 voci nella versione 11, con 8 "Altre tessere"; versione 12 con il dominio di Sisa corretto; versione 13 con 11 loghi più grandi; versione 14 con 5 loghi da siti Shopify; 156 voci nella versione 15, con Giorgelle e Sorelle Ramonda; 157 nella versione 16, con Nuna Lie; 158 nella versione 17, con Dpiù), `StorePickerActivity` con ricerca
+- Fase 4 (catalogo) completata: `catalog/stores.json` (53 catene; ampliato a 81 con catene regionali, versione 3; a 95 nella versione 4; 96 nella versione 6; 100 nella versione 7; 101 nella versione 8; 102 nella versione 9; 146 nella versione 10; 154 voci nella versione 11, con 8 "Altre tessere"; versione 12 con il dominio di Sisa corretto; versione 13 con 11 loghi più grandi; versione 14 con 5 loghi da siti Shopify; 156 voci nella versione 15, con Giorgelle e Sorelle Ramonda; 157 nella versione 16, con Nuna Lie; versione 17 con 19 loghi più nitidi, 8 in SVG; 158 nella versione 18, con Dpiù), `StorePickerActivity` con ricerca
   e "Altro negozio", negozio nel modulo (cambiabile), aggiornamento da GitHub. APK release 2,06 MB.
 - Fase 5 (immagini) completata: icona dal sito scaricata da sola alla scelta del negozio (+ "Aggiorna
   icona"), foto della tessera (`scan.PhotoActivity`) e galleria con ritaglio (`ui.edit.CropDialog`),
@@ -242,6 +242,80 @@ Klarna e che spesso chiede aggiornamenti proprio alla cassa).
   e le altre intestazioni verdi
   (impostazioni e Novità, scelta del negozio, modulo) hanno fiocchi fermi (`Modifier.snowflakes`).
   Vedi "Grafica delle feste" nelle decisioni.
+- Loghi SVG (16/12/2026, richiesta dell'utente, uscito nella **0.4.14**, mai provato su emulatore o
+  telefono; test del lettore provati in locale su JVM, build e test Android solo su Actions):
+  lettore SVG scritto da noi (`image.svg.SvgXml`, `SvgPath`, `Svg`; disegno in
+  `image.SvgRenderer`), **nessuna libreria**. Si usa **solo per l'`icon` del catalogo** (la ricerca
+  automatica scarta ancora gli SVG: lì nessuno ha guardato il disegno) e solo al download
+  dell'icona, mai in cassa: l'SVG diventa il solito WebP da 256 px nella cache. Vedi "Loghi SVG"
+  nelle decisioni. Catalogo versione 17 (vedi "Catalogo negozi"). Informativa invariata (nessuna
+  connessione, permesso o dato nuovo). Versione portata a **0.4.14** (versionCode 25, 16/12/2026,
+  richiesta dell'utente) con la voce in `News.entries` (loghi più nitidi, Esselunga blu; testi non
+  tecnici, richiesta dell'utente), note in `.github/release-notes/v0.4.14.md` e
+  `play/release-notes/0.4.14.txt`; portata su `main` insieme al catalogo 17 (le versioni
+  precedenti ignorano gli `icon` `.svg`: ricerca automatica come prima). **Uscita il 16/12/2026** su
+  GitHub (pre-release, `CantaCard-0.4.14.apk`, 2.555.454 byte, certificato verificato dal workflow) e
+  come AAB nell'artifact `CantaCard-0.4.14-play`.
+- Test sull'emulatore (17/12/2026, richiesta dell'utente): workflow `.github/workflows/emulator.yml`
+  ("Test sull'emulatore"), **solo a mano** ("Run workflow", da `main`) e **richiamato da
+  `release.yml` prima di firmare** (job `emulator`, `needs`): se un test fallisce la release non parte
+  (scelte dell'utente). Android **8.0 (API 26) e 16 (API 36)** in parallelo, immagini `google_apis`
+  x86_64 con KVM, profilo `pixel_6`, animazioni spente (`reactivecircus/android-emulator-runner@v2`;
+  con le animazioni spente anche la neve delle feste si ferma). Test in `app/src/androidTest/`
+  (11): `ShowCardTest` (la tessera aperta: si cattura lo schermo e ZXing deve rileggere numero e
+  formato per EAN-13, Code 128, Code 39 e QR; luminosità al massimo, schermo acceso, apertura contata
+  come uso), `CardListTest` (la lista mostra le tessere e un tocco apre quella giusta),
+  `image.SvgRendererDeviceTest` (lettore SVG col Canvas vero, poi icona WebP da 256 px),
+  `data.CardStoreDeviceTest` (salvataggio con `AtomicFile`/`org.json` del telefono, file rovinato
+  messo da parte). **Solo dati inventati**: tessere senza negozio (nessuna icona scaricata), cancellate
+  dopo ogni test (`TestCards`), disegni SVG scritti nel test, mai loghi veri. Dipendenze solo
+  `androidTestImplementation` (runner 1.7.0, ext-junit 1.3.0, Compose ui-test dal BOM) e
+  `debugImplementation` di `ui-test-manifest`: APK release invariato (2.555.454 byte). Prima prova sul
+  branch il 17/12/2026: 11 test su 11 riusciti su API 26 e 36, ~10 minuti in tutto.
+- Tessere senza sbloccare (17/12/2026, richiesta dell'utente; versione portata a **0.4.15**
+  (versionCode 26) con la voce in `News.entries`, note in `.github/release-notes/v0.4.15.md` e
+  `play/release-notes/0.4.15.txt`, portata su `main`; **uscita il 17/12/2026** su GitHub (pre-release, `CantaCard-0.4.15.apk`,
+  2.557.806 byte, certificato verificato dal workflow, test sull'emulatore riusciti prima della firma) e
+  come AAB nell'artifact `CantaCard-0.4.15-play`; mai provata
+  col telefono bloccato vero; provata solo dai test sull'emulatore, schermo sbloccato): interruttore
+  "Tessere senza sbloccare" nel riquadro "Telefono bloccato" delle impostazioni
+  (`ListPrefs.showWhenLocked`, **spento di default**, solo su questo telefono). Acceso, il riquadro
+  "Tessere" della tendina col telefono bloccato apre `LockedCardActivity` (sottoclasse di
+  `ShowCardActivity` con `setShowWhenLocked`, task suo `…locked`, fuori dai recenti, `CLEAR_TASK`)
+  invece di chiedere lo sblocco. Sopra il blocco: **tutte le tessere attive** (scelta dell'utente)
+  tranne le **personali** (voci `personal` del catalogo o codice fiscale nel numero, scelta
+  dell'utente: chiedono sempre lo sblocco; `CardQuery.lockScreen`), **solo da guardare** (niente
+  preferita, modifica né menu ⋮: `ShowCardScreen(readOnly)`). Se non resta nessuna tessera si chiede
+  lo sblocco (`requestDismissKeyguard`) e poi si apre la schermata normale. Il sottotitolo del
+  riquadro col telefono bloccato mostra la prima tessera che si aprirà. Accendendo l'interruttore,
+  da Android 13 si propone di aggiungere il riquadro alla tendina (`CardTileService.requestAdd`).
+  Unico accesso dal blocco: il riquadro rapido (scorciatoie del blocco schermo e widget del blocco
+  non sono disponibili alle app sui telefoni). Nessun permesso, connessione o dato nuovo
+  (informativa invariata). Test: `CardQueryTest.lockScreenLeavesOutArchivedAndPersonalCards`,
+  `LockedCardTest` (3 sull'emulatore). APK `github` 2.557.074 byte (+1,6 KB).
+  **Correzione nella 0.4.16** (versionCode 27, 17/12/2026, segnalata dall'utente su un Samsung: il
+  riquadro chiedeva comunque lo sblocco): `android:showWhenLocked="true"` anche nel **manifest** di
+  `LockedCardActivity`. La tendina decide se chiedere lo sblocco prima di aprire la schermata,
+  leggendo il manifest: `setShowWhenLocked` nel codice arriva troppo tardi. Test
+  `LockedCardTest.manifestDeclaresShowWhenLocked`. Note in `.github/release-notes/v0.4.16.md` e
+  `play/release-notes/0.4.16.txt`; **uscita il 17/12/2026** su GitHub (pre-release,
+  `CantaCard-0.4.16.apk`, 2.558.158 byte, test sull'emulatore e certificato verificati dal workflow)
+  e come AAB nell'artifact `CantaCard-0.4.16-play`.
+  **Icona «Tessere» per la schermata di blocco nella 0.4.17** (versionCode 28, 17/12/2026, richiesta
+  dell'utente: la tendina era scomoda; scelta tra "aprire la prima tessera con lo sblocco" e questa):
+  `activity-alias` `.LockedCardEntry` di `LockedCardActivity` con `MAIN`/`LAUNCHER`, etichetta
+  «Tessere», **accesa solo con "Tessere senza sbloccare"** (`LockScreenIcon`, chiamato da
+  `ListPrefs.setShowWhenLocked` e all'avvio in background, perché lo stato dell'icona non torna da un
+  backup di Android), così chi non usa la funzione non vede una seconda icona. Si mette tra le
+  scorciatoie della schermata di blocco (Samsung: Impostazioni → Schermata di blocco → Scorciatoie):
+  bloccato apre le tessere sopra il blocco; sbloccato (o con l'impostazione spenta) apre la schermata
+  normale della prima tessera, con lo sblocco se serve. **Non è certo che Samsung la apra senza
+  sblocco dall'angolo: da provare sul telefono.** Test `iconWhenUnlockedOpensTheNormalScreen` e
+  `iconFollowsTheSetting`. Note in `.github/release-notes/v0.4.17.md` e
+  `play/release-notes/0.4.17.txt` (riassume anche 0.4.15 e 0.4.16); **uscita il 17/12/2026** su
+  GitHub (pre-release, `CantaCard-0.4.17.apk`, 2.558.978 byte, test sull'emulatore e certificato
+  verificati dal workflow) e come AAB nell'artifact `CantaCard-0.4.17-play`. Il riquadro apre le tessere nell'ordine della lista (prima la
+  prima preferita, poi si scorre): voluto.
 - Icona: la tessera con la faccia che urla, inclinata di 8°, su verde acqua (vettoriale): icona
   adattiva + monocromatica + logo dell'intestazione. Le mani del concept "Carta canta" sono state
   tolte su richiesta dell'utente. APK release 2,06 MB. Dal 13/11/2026 bocca a spicchio curvo (disegno
@@ -290,6 +364,7 @@ Klarna e che spesso chiede aggiornamenti proprio alla cassa).
 | Rete | `HttpURLConnection` del framework, niente OkHttp/Retrofit/Jsoup | La rete serve solo per icone e catalogo; parsing HTML minimo dei tag `<link>`. |
 | Immagini | Loader proprio (`image.ImageLoader`, LruCache 8 MB), niente Coil/Glide; ritaglio con composable proprio, niente uCrop. Icone ≤ 256 px; foto della tessera ritagliata al rapporto ID-1 e larga 512 px (riempie la tessera in lista, ~20–40 KB). Il tipo si deduce dal rapporto (largo = foto a tutta tessera, altrimenti icona nel tondo). Icona scaricata da sola quando si sceglie un negozio dal catalogo (scelta dell'utente) e mai sopra una foto; pulsante "Aggiorna icona" per riscaricarla (scelta dell'utente). Cache per dominio (`image.SiteIconCache`, `cache/site-icons/<dominio>.webp`, scelta dell'utente): la scelta del negozio la riusa per 30 giorni, poi la riscarica; senza rete usa la copia vecchia; "Aggiorna icona" scavalca sempre la cache. **Icona riscaricata da sola all'apertura della tessera** (dal 08/12/2026, scelta dell'utente, uscito nella **0.4.3**, pre-release; `image.SiteIconRefresher`, chiamato da `ShowCardActivity` in background): al massimo una volta alla settimana per negozio (dopo un errore si riprova dopo un giorno; prossimo tentativo per dominio nelle preferenze `site_icon_refresh`), per tutte le tessere di quel negozio con l'icona scaricata dal sito (`Card.siteIcon`, messo dal modulo quando l'immagine è l'icona del sito) o ancora senza immagine; mai foto né immagini scelte a mano. Le tessere salvate prima della 0.4.3 contano come "icona del sito" solo se la loro icona è uguale alla copia nella cache. Si sostituisce solo se l'icona è cambiata e la tessera non è stata modificata nel frattempo; il colore automatico segue l'icona nuova; non cambia `updatedAt` (ogni telefono aggiorna la propria). Il fetcher prova anche `www.<dominio>` se il dominio nudo non dà la pagina, legge solo i primi 256 KB della pagina (i `<link>` stanno in `<head>`; MediaWorld e Toys Center superano 1 MB) e, se il sito ha solo una favicon piccola (12–31 px, es. Esselunga 16×16), la usa ingrandita di un fattore intero senza filtro (pixel netti). Verifica sull'emulatore (13/11/2026): icona per 71 negozi su 79 con dominio; restano senza Douglas e Bricocenter (anti-bot), KIKO, Piazza Italia e Pittarello (solo SVG), Trony (certificato non accettato). Niente aggiramenti delle protezioni anti-bot dei siti (niente User-Agent finti da Chrome, niente servizi di terzi): chi blocca resta senza icona. Foto con `ImageCapture` di CameraX già inclusa | Peso; nessun permesso storage. |
 | Loghi nella scelta del negozio | **Download automatico** (scelta dell'utente del 12/12/2026, preferito a "solo dalla cache" e a un interruttore spento): `image.StoreLogos` scarica il logo dal sito di ogni negozio **che compare sullo schermo** (dopo 400 ms, così le righe che passano scorrendo non scaricano niente; al massimo 3 download insieme), mai tutto il catalogo in blocco; stessa cache per dominio delle icone (`SiteIconCache`, 30 giorni), quindi scegliendo poi il negozio l'icona c'è già. Un sito senza icona si riprova dopo 7 giorni (preferenze `store_logos`, chiave = dominio). Interruttore "Loghi dei negozi" nelle impostazioni (riquadro Lista), **acceso di default**; spento, si vedono solo i loghi già in cache. Voci con `symbol` o senza dominio: come prima. Stesse regole del fetcher (niente aggiramenti anti-bot) | Lista più riconoscibile senza loghi nell'APK; il costo di rete resta limitato ai negozi che si guardano. |
+| Loghi SVG | Lettore proprio (~600 righe Kotlin, pochi KB dopo R8), scelto dall'utente il 16/12/2026 invece di una libreria (AndroidSVG, ~100 KB) o di PNG convertiti su GitHub Actions e pubblicati nel repo (sarebbe stato distribuire noi i loghi dei marchi, contro la regola "nessun logo"). Legge `path` (tutti i comandi, archi compresi), `rect` (anche arrotondati), `circle`, `ellipse`, `polygon`, `polyline`, `line`, gruppi, `transform`, colori pieni (`#rgb`, `#rrggbb`, `rgb()`, nomi comuni, `currentColor`), opacità, `fill-rule`, contorni semplici, `<style>` con selettori `.classe`/`#id`/elemento. Testo, immagini, `use`, sfumature, maschere, filtri e `svg` annidati: **nessun logo** (resta l'icona di prima), mai un disegno sbagliato a metà; `clipPath` ignorato. File scaricato con i limiti di sempre (1 MB) e letto solo fino a 512 KB, 10.000 elementi, 48 livelli, 400.000 coordinate; lettore XML scritto a mano che non espande mai le entità né legge file esterni; ogni errore dà `null`. Disegnato a 1024 px sul lato lungo, poi come i loghi PNG (bordi tagliati, quadrato, 256 px). Test in `image/svg/SvgTest.kt` **solo con disegni di prova scritti da noi, mai loghi veri nel repo**; i loghi veri si provano solo nella sessione, fuori dal repo | Loghi nitidi per i negozi che hanno il logo solo in SVG, APK quasi invariato, i loghi restano scaricati dal sito del negozio da ogni telefono. |
 | Colore automatico | Dall'icona del negozio (`image.IconColors`, scelta dell'utente del 14/11/2026), poi dal catalogo, poi dal nome. Si ignorano pixel trasparenti, bianchi, neri e grigi; vince la tinta con più superficie (fasce di 15°, pesate per saturazione), media pesata per saturazione²; meno del 4% di colore = nessun colore (logo in bianco e nero). Se il colore del catalogo (saturo) è almeno il 20% del colore del logo vince lui: nei loghi a due colori resta il colore del marchio (Lidl blu, non giallo). Solo per le icone, mai per le foto. Una tessera salvata ha il colore automatico se è quello del nome, del catalogo (attuale o `formerColors`) o della sua icona salvata (letta in background all'apertura del modulo); il colore automatico cambiato da solo non conta come modifica. Le tessere già salvate prendono il nuovo colore quando si salva il modulo o con "Aggiorna icona" | Nessuna libreria (niente `androidx.palette`), APK invariato; il colore corrisponde al logo anche per "Altro negozio" con icona e per i negozi futuri. |
 | Backup | Zip scelto dall'utente via SAF, nessun permesso. Ripristino: se ci sono già tessere si chiede ogni volta "Aggiungi alle attuali" (stesso id: vince la versione con `updatedAt` più recente, a parità il telefono, statistiche d'uso unite; id diverso ma stesso numero+formato: doppione, resta il telefono) o "Sostituisci tutte" (scelta dell'utente). Niente password sul file e niente backup periodico (scelte dell'utente). Resta attivo anche l'Auto Backup di Android (`allowBackup`) | Zero dipendenze (`java.util.zip`); il formato tollera versioni future. |
 | Sincronizzazione (fase 6b) | Un file di sincronizzazione scelto una volta dall'utente con il SAF (es. su Drive), aggiornato dall'app a ogni modifica e riletto all'apertura; due telefoni tenuti allineati (scelte dell'utente). Niente API di Google Drive né "Accedi con Google". Regole (`SyncMerge`): stesso id vince `updatedAt` più recente (a parità il telefono), statistiche d'uso unite; una cancellazione vince se successiva all'ultima modifica; stessa tessera aggiunta su due telefoni (id diversi, stesso codice, nuova da entrambe le parti) resta la creata prima. Le aperture in cassa non fanno partire la sincronizzazione. Un file che non è di CantaCard non viene mai sovrascritto | Nessuna libreria, nessun progetto Google Cloud, funziona con qualsiasi app di archiviazione. Ogni telefono tiene tutte le tessere: il file serve solo allo scambio, quindi una scrittura persa si recupera alla sincronizzazione successiva. |
@@ -310,6 +385,8 @@ Klarna e che spesso chiede aggiornamenti proprio alla cassa).
 | Condivisione tra persone | Link con i dati dopo il `#` + lo stesso link come QR (`data.SharedCard`), pagina `docs/t/` che riapre l'app con un link `intent:`; nessun file allegato, nessun server. Solo negozio, nome, numero, formato e colore scelto a mano (scelta dell'utente del 10/12/2026) | Funziona con qualsiasi app di messaggi e di persona anche offline; zero dipendenze. I link restano validi per sempre: **non cambiare il formato in modo incompatibile** (`v` per le versioni future, campi sconosciuti ignorati) né spostare la pagina. |
 | Grafica delle feste | Dall'8 dicembre al 6 gennaio, **per tutti, senza impostazioni** (scelte dell'utente del 12/12/2026): cappello sulla faccia del logo della lista e sull'angolo delle tessere della lista, neve che scende sulla lista, fiocchi fermi nelle altre intestazioni verdi. La neve è un `Canvas` senza gesti né semantica (tocchi, scorrimento e TalkBack arrivano alle tessere), ~30 aggiornamenti al secondo letti solo nel disegno, ferma con le animazioni tolte in Android; fiocchi bianchi con un bordo verde leggero per vedersi sullo sfondo chiaro. **Mai nella schermata della tessera** (il codice deve leggersi in cassa), né in widget, scorciatoie, schermata di avvio o icona del launcher (cambiarla per data richiede `activity-alias`, che alcuni launcher gestiscono male) | Logo e neve vettoriali e Canvas (pochi KB); i sei cappelli delle tessere sono WebP (~53 KB, accettati dall'utente perché sono disegni cartoon, non ricalcabili in vettoriale); nessuna rete; la cassa resta com'è. |
 | Novità dell'app | Pagina nell'app con i testi nell'APK, pallino sul ⋮ e sulla riga "Novità", etichetta "Nuovo" sulle funzioni nuove; mai finestre all'avvio, mai nella schermata della tessera (scelte dell'utente del 10/12/2026) | Mostrare una tessera in cassa resta immediato; nessuna rete, nessuna notifica, nessun permesso. |
+| Test sull'emulatore | Su GitHub Actions (la sessione cloud non ha l'SDK), solo a mano e prima di ogni release, su API 26 e 36 (scelte dell'utente del 17/12/2026); controllano soprattutto che il codice mostrato in cassa si legga dallo schermo | Nessun peso sull'APK; prova le parti che i test JVM non vedono (Canvas, AtomicFile, Compose, finestra). **Ogni funzione nuova importante in cassa: aggiungere un test in `app/src/androidTest/`**, con dati inventati e senza rete. |
+| Tessere col telefono bloccato | Facoltative e spente di default, solo dal riquadro rapido, tutte le attive tranne le personali, sola lettura (scelte dell'utente del 17/12/2026); schermata separata (`LockedCardActivity`) invece di `showWhenLocked` su `ShowCardActivity` | Chi prende il telefono vede i codici ma non può modificare, cancellare o condividere; codice fiscale mai senza sblocco; una tessera o un modulo aperti prima non finiscono sopra il blocco. |
 | Moduli | Un solo modulo `:app` | Progetto piccolo, multi-modulo non porta benefici. |
 | Varianti | Dimensione `store`: `github` (APK delle GitHub Releases, con il controllo aggiornamenti) e `play` (AAB per Google Play, senza; e senza il link al repo GitHub nella riga "Versione" delle impostazioni, che lì mostra solo "Licenza GPL-3.0": `BuildConfig.SOURCE_LINK`, scelta dell'utente del 10/12/2026). Stesso `applicationId`, stesso `versionCode`, stessa firma | Si passa da un canale all'altro senza disinstallare e senza perdere le tessere. |
 
@@ -329,8 +406,9 @@ CantaCard/
 │   └── sitecheck/             # verifica dei siti delle catene candidate (check.py) e misura delle
 │                              # icone dei negozi del catalogo (icons.py)
 ├── play/                      # Google Play: procedura (README), testi della scheda, grafica
-├── .github/workflows/         # build.yml (test e build), osm-places.yml (il 2 e il 16, apre una PR),
-│                              # site-check.yml
+├── .github/workflows/         # build.yml (test e build), emulator.yml (test sull'emulatore, a mano e
+│                              # prima della release), release.yml, osm-places.yml (il 2 e il 16,
+│                              # apre una PR), site-check.yml
 ├── app/
 │   ├── build.gradle.kts
 │   ├── proguard-rules.pro
@@ -404,7 +482,7 @@ CantaCard/
 - `catalog/stores.json`: `{"version": N, "stores": [{ "id", "name", "aliases": [], "domain",
   "color": "#RRGGBB", "format", "countries": ["IT"], "icon"? }]}`.
 - `icon` (facoltativo, dalla versione 5, scelta dell'utente): indirizzo HTTPS di un'immagine del logo
-  **sul sito del negozio** (stesso dominio o sottodominio, mai servizi di terzi, niente SVG), provato
+  **sul sito del negozio** (stesso dominio o sottodominio, mai servizi di terzi; SVG accettati dalla versione 17 del catalogo, disegnati dall'app), provato
   prima della ricerca automatica; serve per i siti che dichiarano solo icone SVG. Bordi trasparenti
   tagliati e logo centrato su un quadrato trasparente (resta un'icona nel tondo bianco, non una foto).
   Stessa cache per dominio delle altre icone. Un indirizzo non valido viene ignorato (il test
@@ -536,6 +614,7 @@ CantaCard/
   server di terzi (Iper, Despar), solo logo bianco (Original Marines), icone dichiarate ma
   inesistenti (Pam, 404). Idea per l'app, non fatta: per gli indirizzi `/cdn/shop/` chiedere
   `width=256` al posto della copia piccola dichiarata, tornando all'indirizzo originale se non risponde.
+  (La libreria SVG "non decisa" qui sopra è stata sostituita dal lettore proprio della versione 17.)
 - Versione 15 (16/12/2026, richiesta dell'utente): Giorgelle ("Negozio di bellezza", profumerie ai
   Castelli Romani: Ariccia, Genzano, Albano, Frascati, Morena e Pomezia, elencati nel sito), dominio
   `giorgelle.it` trovato con la ricerca web e confermato dal sito (`giorgelle.com` e
@@ -553,7 +632,33 @@ CantaCard/
   negozio". `icon` = favicon "N" chiesta con `width=256` (Shopify la dà a 180 px invece di 32); il
   rosa del fondo è poco saturo e l'algoritmo dell'app non ne ricava un colore, quindi vale quello del
   catalogo, `#E2BEC0` (tessera chiara, testo scuro). Alias `Nunalie`, `Nuna Lie Awards`.
-- Versione 17 (17/12/2026, richiesta dell'utente su segnalazione di altri): **Dpiù**, scartato nella
+- Versione 17 (16/12/2026, richiesta dell'utente; preparata come "15" e "16" su un branch mentre su `main`
+  uscivano le 15 e 16 qui sopra, poi unite): `icon` **SVG** (disegnati dall'app, vedi "Loghi
+  SVG" nelle decisioni) per Esselunga (`/media/icons/LOGO%20ESSE.svg`), Penny, IKEA, Kasanova,
+  Sport85 e Yves Rocher, e PNG convertiti da Shopify per KIKO (`us.kikocosmetics.com`, il sito
+  italiano non è su Shopify) e Pittarello (la "P" nel tondo rosso). Ogni logo provato con il
+  lettore dell'app (in locale, su JVM) e confrontato con Chromium. Indirizzi senza il numero di
+  versione dove il sito lo permette (Kasanova, Sport85). Kasanova: dominio portato a
+  `kasanova.com` (`kasanova.it` reindirizza lì, e il logo deve stare sul dominio del negozio).
+  Colori allineati al logo: Esselunga **blu `#00205B`** (prima rosso `#E22D33`, dalla favicon; ora
+  il logo è la scritta blu; scelta dell'utente del 16/12/2026: logo nitido con le tessere blu,
+  invece della favicon piccola con le tessere rosse) e Yves Rocher `#014F2E`, i vecchi in `formerColors`. Restano esclusi
+  Piazza Italia (logo solo dentro la pagina, nessun file) e Thun (logo bianco, invisibile sul tondo
+  bianco). Gli altri negozi "solo SVG" della versione 14 andranno guardati uno per uno.
+- Sempre nella versione 17 (16/12/2026, richiesta dell'utente: giro sulle icone piccole con
+  `tools/sitecheck/icons.py`, ogni logo guardato e, se SVG, disegnato col lettore dell'app): `icon`
+  per Aldi (apple-touch 180 px), Bata (favicon 96 px, prima 16; indirizzo Demandware con versione),
+  Calliope e Yamamay (SVG convertiti da Shopify), Ethos (PNG nero 500×145), Idromarket
+  (android-chrome 512 px), Salmoiraghi & Viganò (apple-touch 180 px), Calzedonia, la Feltrinelli,
+  Sephora e Piazza Italia (SVG; Piazza Italia ha la "Z" in `/favicon.svg`). Bata: colore dal logo
+  `#E00117` (il grigio in `formerColors`). Aldi resta `#1C2C6C` nel catalogo, ma il logo del sito ha
+  solo le strisce celesti, quindi le tessere con l'icona diventano celesti (già così con la favicon
+  di prima). Senza soluzione: AW LAB (logo solo dentro la pagina), Despar e Iper (server di terzi),
+  Intimissimi e Original Marines (logo bianco), Deichmann, Decò, Mondadori, Tigros, Pam, Giunti al
+  Punto (nessuna immagine più grande di 57 px), Primigi (logo del 50°), Pan (solo altri marchi). I
+  siti che rifiutano la sessione cloud (403: Coop, Carrefour, H&M, Decathlon, Kiabi, Leroy Merlin,
+  Pandora, Sigma, Timberland, Zara, …) vanno guardati dal job "icons" su Actions o dall'emulatore.
+- Versione 18 (17/12/2026, richiesta dell'utente su segnalazione di altri): **Dpiù**, scartato nella
   versione 7 perché senza tessera. Ora la tessera esiste almeno in parte: l'app **IDLA** (App Store
   `id1598558139`) tiene sul telefono la carta dei supermercati Dpiù da mostrare in cassa, ma è
   confermata solo per i negozi della zona di Livorno (Livorno, Cecina, San Pietro in Palazzi), non

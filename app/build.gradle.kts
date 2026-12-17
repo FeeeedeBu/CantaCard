@@ -24,8 +24,10 @@ android {
         applicationId = "io.github.loller111.cantacard"
         minSdk = 26
         targetSdk = 36
-        versionCode = 24
-        versionName = "0.4.13"
+        versionCode = 28
+        versionName = "0.4.17"
+        // Test sull'emulatore (src/androidTest, workflow "Test sull'emulatore").
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
     signingConfigs {
@@ -133,6 +135,13 @@ dependencies {
 
     testImplementation(libs.junit)
     testImplementation(libs.org.json)
+
+    // Solo per i test sull'emulatore: il manifest di prova va nelle build di debug, mai in release.
+    androidTestImplementation(platform(libs.androidx.compose.bom))
+    androidTestImplementation(libs.androidx.test.runner)
+    androidTestImplementation(libs.androidx.test.ext.junit)
+    androidTestImplementation(libs.androidx.compose.ui.test.junit4)
+    debugImplementation(libs.androidx.compose.ui.test.manifest)
 }
 
 // CatalogJsonTest legge ../catalog/stores.json, che Gradle non vede tra gli input dei test: senza

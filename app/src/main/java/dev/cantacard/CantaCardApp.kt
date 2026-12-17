@@ -16,8 +16,10 @@ import dev.cantacard.nearby.Nearby
 import dev.cantacard.nearby.NearbyRow
 import dev.cantacard.update.AppUpdater
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.launch
 import java.io.File
 
 /** Contenitore delle dipendenze (DI manuale, niente framework). */
@@ -81,6 +83,9 @@ class CantaCardApp : Application() {
         // Avvia subito la lettura in background, così la lista è pronta al primo frame utile.
         cards
         quickAccess.start()
+        // Icona «Tessere» allineata all'impostazione (le preferenze possono tornare da un backup di
+        // Android, lo stato dell'icona no). In background: non rallenta l'avvio.
+        appScope.launch(Dispatchers.IO) { LockScreenIcon.setEnabled(this@CantaCardApp, listPrefs.showWhenLocked.value) }
     }
 }
 

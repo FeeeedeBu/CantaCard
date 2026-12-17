@@ -187,4 +187,16 @@ class CardQueryTest {
         val cards = listOf(card("A").copy(archived = true), card("B"))
         assertEquals(listOf("B"), CardQuery.quickAccess(cards).map { it.name })
     }
+
+    @Test
+    fun lockScreenLeavesOutArchivedAndPersonalCards() {
+        val cards = listOf(
+            card("normale", lastUsed = 100),
+            card("preferita", favorite = true),
+            card("archiviata", lastUsed = 300).copy(archived = true),
+            card("sanitaria", number = "RSSMRA80A01H501U", lastUsed = 200),
+        )
+        val shown = CardQuery.lockScreen(cards, SortOrder.RECENT) { PersonalData.isPersonal(it.number, null) }
+        assertEquals(listOf("preferita", "normale"), shown.map { it.id })
+    }
 }

@@ -2,7 +2,9 @@
 # Rifà le scelte di image.SiteIconFetcher / SiteIconParser: campo "icon" del catalogo, poi dominio
 # e "www." (il secondo solo se il primo non dà la pagina), manifest PWA → apple-touch-icon →
 # link rel="icon" → /favicon.ico, SVG scartati, al massimo 8 tentativi, prima icona con il lato
-# corto >= 32 px, altrimenti la più grande tra le piccole (12–31 px).
+# corto >= 32 px, altrimenti la più grande tra le piccole (12–31 px). Un SVG va bene solo se è
+# l'"icon" del catalogo (l'app lo disegna a 256 px con SvgRenderer; qui non si controlla che il
+# disegno riesca: va guardato a mano prima di metterlo nel catalogo).
 # Per i negozi con l'icona piccola o senza icona elenca anche altre immagini del sito che
 # potrebbero andare nel campo "icon" del catalogo (og:image, msapplication-TileImage, <img> con
 # "logo"), e segnala i siti che reindirizzano a un altro dominio (com'era Sisa → Sigma).
@@ -101,8 +103,8 @@ def parse_manifest(text, base):
     return sort_by_size(out)
 
 
-def image(url):
-    """(larghezza, altezza) o un messaggio d'errore."""
+def image(url, svg_ok=False):
+    """(larghezza, altezza) o un messaggio d'errore; un SVG conta 256×256 se [svg_ok]."""
     try:
         final, ctype, data = fetch(url, 1024 * 1024 + 1)
         if not final.startswith('https:'):
@@ -110,7 +112,7 @@ def image(url):
         if len(data) > 1024 * 1024:
             return None, 'oltre 1 MB'
         if 'svg' in ctype:
-            return None, 'SVG'
+            return ((256, 256), final) if svg_ok else (None, 'SVG')
         img = Image.open(io.BytesIO(data))
         return img.size, final
     except Exception as e:
@@ -126,7 +128,7 @@ def check_store(store):
     domain = store['domain']
     res = {'store': store, 'chosen': None, 'small': None, 'notes': [], 'extras': [], 'tried': []}
     if store.get('icon'):
-        size, info = image(store['icon'])
+        size, info = image(store['icon'], svg_ok=True)
         if size and max(size) >= MIN_SIDE:
             res['chosen'] = (store['icon'], size, 'icon del catalogo')
             return res
