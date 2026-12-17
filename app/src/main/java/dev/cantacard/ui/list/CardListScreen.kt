@@ -332,7 +332,7 @@ private fun Header(
                 Image(
                     painter = painterResource(if (festive) R.drawable.ic_logo_festive else R.drawable.ic_logo),
                     contentDescription = null,
-                    modifier = Modifier.size(58.dp),
+                    modifier = Modifier.size(68.dp),
                 )
                 Spacer(Modifier.width(10.dp))
                 Text(
@@ -400,9 +400,9 @@ private fun Header(
                 }
             }
             if (count != null && count > 0 && !reordering) {
-                // Il logo (58 dp) è più alto del titolo: il sottotitolo sale nello spazio vuoto sotto
+                // Il logo (68 dp) è più alto del titolo: il sottotitolo sale nello spazio vuoto sotto
                 // il titolo, invece di aggiungersi sotto il logo.
-                HeaderSubtitle(count, onSync, Modifier.padding(start = 56.dp).pullUp(SUBTITLE_PULL_UP))
+                HeaderSubtitle(count, onSync, Modifier.padding(start = 66.dp).pullUp(SUBTITLE_PULL_UP))
             }
             if (showSearch) {
                 Spacer(Modifier.height(8.dp))
@@ -419,7 +419,7 @@ private fun Modifier.pullUp(dy: Dp): Modifier = layout { measurable, constraints
     layout(placeable.width, (placeable.height - d).coerceAtLeast(0)) { placeable.place(0, -d) }
 }
 
-private val SUBTITLE_PULL_UP = 12.dp
+private val SUBTITLE_PULL_UP = 15.dp
 
 @Composable
 private fun MenuIcon(icon: Int) {
