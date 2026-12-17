@@ -326,7 +326,7 @@ private fun Header(
         Column(
             Modifier
                 .statusBarsPadding()
-                .padding(start = 20.dp, end = 20.dp, top = 16.dp, bottom = 20.dp),
+                .padding(start = 20.dp, end = 20.dp, top = 0.dp, bottom = 16.dp),
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Image(
