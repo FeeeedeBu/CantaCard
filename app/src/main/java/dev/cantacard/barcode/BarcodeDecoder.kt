@@ -32,12 +32,25 @@ object BarcodeDecoder {
     fun decode(reader: MultiFormatReader, source: LuminanceSource): ScannedCode? = try {
         val result = reader.decodeWithState(BinaryBitmap(HybridBinarizer(source)))
         val format = CodeFormat.fromName(result.barcodeFormat.name)
-        if (format != null && !result.text.isNullOrEmpty()) ScannedCode(result.text, format) else null
+        if (format != null && !result.text.isNullOrEmpty()) asEan13(ScannedCode(result.text, format)) else null
     } catch (e: ReaderException) {
         null
     } finally {
         reader.reset()
     }
+
+    /**
+     * ZXing restituisce un EAN-13 che comincia con `0` come UPC-A, senza lo `0`: le barre sono le
+     * stesse. Lo si riporta a EAN-13, così il numero resta quello stampato sulla tessera e il
+     * controllo dei doppioni lo riconosce uguale a quello scritto a mano. Le tessere già salvate
+     * come UPC-A restano come sono (scelta dell'utente): in cassa si leggono uguali.
+     */
+    internal fun asEan13(code: ScannedCode): ScannedCode =
+        if (code.format == CodeFormat.UPC_A && code.text.length == 12) {
+            ScannedCode("0" + code.text, CodeFormat.EAN_13)
+        } else {
+            code
+        }
 
     /**
      * Cerca un codice in un'immagine ARGB (foto o screenshot), provando anche ruotata di 90°:
