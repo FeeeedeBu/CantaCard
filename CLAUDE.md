@@ -274,7 +274,9 @@ Klarna e che spesso chiede aggiornamenti proprio alla cassa).
   branch il 17/12/2026: 11 test su 11 riusciti su API 26 e 36, ~10 minuti in tutto.
 - Tessere senza sbloccare (17/12/2026, richiesta dell'utente; versione portata a **0.4.15**
   (versionCode 26) con la voce in `News.entries`, note in `.github/release-notes/v0.4.15.md` e
-  `play/release-notes/0.4.15.txt`, portata su `main`; **release non ancora fatta**; mai provata
+  `play/release-notes/0.4.15.txt`, portata su `main`; **uscita il 17/12/2026** su GitHub (pre-release, `CantaCard-0.4.15.apk`,
+  2.557.806 byte, certificato verificato dal workflow, test sull'emulatore riusciti prima della firma) e
+  come AAB nell'artifact `CantaCard-0.4.15-play`; mai provata
   col telefono bloccato vero; provata solo dai test sull'emulatore, schermo sbloccato): interruttore
   "Tessere senza sbloccare" nel riquadro "Telefono bloccato" delle impostazioni
   (`ListPrefs.showWhenLocked`, **spento di default**, solo su questo telefono). Acceso, il riquadro
