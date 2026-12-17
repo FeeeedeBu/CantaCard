@@ -1,6 +1,11 @@
 package dev.cantacard.ui.store
 
 import androidx.compose.foundation.Image
+import dev.cantacard.image.IconColors
+import androidx.compose.ui.graphics.asAndroidBitmap
+import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.material3.LocalContentColor
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -274,14 +279,21 @@ private fun OtherStoreRow(query: String, selected: Boolean, onClick: () -> Unit)
     }
 }
 
+/**
+ * Riga di un negozio nel suo colore pieno, come le tessere della lista: il colore che avrà la
+ * tessera (quello del logo scaricato, come nel modulo, altrimenti quello del catalogo o del nome).
+ */
 @Composable
 private fun StoreRow(store: Store, selected: Boolean, onClick: () -> Unit) {
-    PickerRow(onClick = onClick, selected = selected) {
-        StoreBadge(store, 44.dp)
+    val logo = rememberStoreLogo(store)
+    val background = remember(store, logo) { Color(storeRowColor(store, logo)) }
+    PickerRow(onClick = onClick, selected = selected, background = background) {
+        StoreBadge(store, 44.dp, logo = logo, onColor = true)
         Spacer(Modifier.width(14.dp))
         Text(
             text = store.name,
             style = MaterialTheme.typography.titleMedium,
+            fontWeight = FontWeight.SemiBold,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
             modifier = Modifier.weight(1f),
@@ -289,14 +301,35 @@ private fun StoreRow(store: Store, selected: Boolean, onClick: () -> Unit) {
     }
 }
 
+private fun storeRowColor(store: Store, logo: ImageBitmap?): Int =
+    logo?.let { IconColors.dominant(it.asAndroidBitmap(), store.color) }
+        ?: store.color
+        ?: CardColors.forName(store.name)
+
+/**
+ * Riquadro di una riga della scelta. Con [background] (righe dei negozi) la riga è tutta di quel
+ * colore e, se scelta, ha un bordo spesso; senza, i colori del tema.
+ */
 @Composable
-private fun PickerRow(onClick: () -> Unit, selected: Boolean, content: @Composable RowScope.() -> Unit) {
+private fun PickerRow(
+    onClick: () -> Unit,
+    selected: Boolean,
+    background: Color? = null,
+    content: @Composable RowScope.() -> Unit,
+) {
     val colors = MaterialTheme.colorScheme
+    val container = background ?: if (selected) colors.primaryContainer else colors.surfaceContainerLowest
+    val onContainer = when {
+        background != null -> contentColorOn(background)
+        selected -> colors.onPrimaryContainer
+        else -> colors.onSurface
+    }
     Surface(
         onClick = onClick,
         shape = RoundedCornerShape(18.dp),
-        color = if (selected) colors.primaryContainer else colors.surfaceContainerLowest,
-        contentColor = if (selected) colors.onPrimaryContainer else colors.onSurface,
+        color = container,
+        contentColor = onContainer,
+        border = if (background != null && selected) BorderStroke(3.dp, colors.onSurface) else null,
         modifier = Modifier.fillMaxWidth(),
     ) {
         Row(
@@ -308,7 +341,7 @@ private fun PickerRow(onClick: () -> Unit, selected: Boolean, content: @Composab
                 Icon(
                     painter = painterResource(R.drawable.ic_check),
                     contentDescription = stringResource(R.string.store_selected),
-                    tint = colors.primary,
+                    tint = if (background != null) onContainer else colors.primary,
                     modifier = Modifier.padding(start = 8.dp),
                 )
             }
@@ -320,11 +353,17 @@ private fun PickerRow(onClick: () -> Unit, selected: Boolean, content: @Composab
  * Tondo pieno col colore del negozio e la sua iniziale (nessun logo incluso nell'APK); con il logo
  * scaricato dal sito del negozio ([rememberStoreLogo]), il logo su un tondo bianco. Per le voci con
  * un simbolo disegnato da noi ([StoreSymbols], es. la tessera sanitaria), il simbolo su un tondo
- * chiaro del loro colore (su bianco sparirebbe nelle righe bianche).
+ * chiaro del loro colore (su bianco sparirebbe nelle righe bianche). Con [onColor] il badge sta su
+ * una riga già nel colore del negozio: l'iniziale va su un tondo velato, non dello stesso colore.
  */
 @Composable
-fun StoreBadge(store: Store, size: Dp, modifier: Modifier = Modifier) {
-    val logo = rememberStoreLogo(store)
+fun StoreBadge(
+    store: Store,
+    size: Dp,
+    modifier: Modifier = Modifier,
+    logo: ImageBitmap? = rememberStoreLogo(store),
+    onColor: Boolean = false,
+) {
     if (logo != null) {
         Box(
             contentAlignment = Alignment.Center,
@@ -361,16 +400,17 @@ fun StoreBadge(store: Store, size: Dp, modifier: Modifier = Modifier) {
         return
     }
     val background = Color(store.color ?: CardColors.forName(store.name))
+    val onBackground = contentColorOn(background)
     Box(
         contentAlignment = Alignment.Center,
         modifier = modifier
             .size(size)
             .clip(CircleShape)
-            .background(background),
+            .background(if (onColor) onBackground.copy(alpha = 0.18f) else background),
     ) {
         Text(
             text = store.initial,
-            color = contentColorOn(background),
+            color = if (onColor) LocalContentColor.current else onBackground,
             fontWeight = FontWeight.Black,
             fontSize = (size.value * 0.42f).sp,
         )
