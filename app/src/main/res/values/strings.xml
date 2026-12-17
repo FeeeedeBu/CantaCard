@@ -363,6 +363,12 @@
     <string name="news_version">Versione %1$s</string>
     <string name="news_latest">Nuova</string>
     <string name="badge_new">Nuovo</string>
+    <string-array name="news_0_4_18">
+        <item>Lista rinnovata: logo e titolo più grandi, con un carattere nuovo, e meno spazio vuoto, così si vedono più tessere.</item>
+        <item>Scelta del negozio più colorata: ogni negozio ha il colore che avrà la sua tessera.</item>
+        <item>Oltre 80 catene in più nell\'elenco dei negozi.</item>
+        <item>Codici a barre che cominciano con 0: ora la scansione tiene lo 0 iniziale.</item>
+    </string-array>
     <string-array name="news_0_4_17">
         <item>Icona «Tessere» per la schermata di blocco: con «Tessere senza sbloccare» acceso, tra le app compare l\'icona «Tessere». Mettila tra le scorciatoie della schermata di blocco e apri le tessere con un gesto, senza sbloccare.</item>
     </string-array>

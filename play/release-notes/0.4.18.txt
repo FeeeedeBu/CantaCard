@@ -1,0 +1,12 @@
+<it-IT>
+• Lista rinnovata: logo e titolo più grandi e meno spazio vuoto, così si vedono più tessere.
+• Scelta del negozio a colori: ogni negozio ha il colore della sua tessera.
+• Oltre 80 catene in più nell'elenco dei negozi.
+• La scansione tiene lo 0 iniziale dei codici a barre.
+</it-IT>
+<en-US>
+• Refreshed list: bigger logo and title and less empty space, so you see more cards.
+• Colourful store picker: each store has the colour of its card.
+• Over 80 more chains in the store list.
+• Scanning keeps the leading 0 of barcodes.
+</en-US>
