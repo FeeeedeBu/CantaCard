@@ -22,7 +22,7 @@ Klarna e che spesso chiede aggiornamenti proprio alla cassa).
 - Fase 3 (aggiunta/scansione + modifica) completata: `EditCardActivity` (aggiungi e modifica),
   `scan.ScanActivity` (CameraX + ZXing, torcia, permesso chiesto solo lì), lettura da foto via
   Photo Picker. APK release 2,0 MB (CameraX è la parte più pesante del dex).
-- Fase 4 (catalogo) completata: `catalog/stores.json` (53 catene; ampliato a 81 con catene regionali, versione 3; a 95 nella versione 4; 96 nella versione 6; 100 nella versione 7; 101 nella versione 8; 102 nella versione 9; 146 nella versione 10; 154 voci nella versione 11, con 8 "Altre tessere"; versione 12 con il dominio di Sisa corretto; versione 13 con 11 loghi più grandi; versione 14 con 5 loghi da siti Shopify; 156 voci nella versione 15, con Giorgelle e Sorelle Ramonda; 157 nella versione 16, con Nuna Lie; versione 17 con 19 loghi più nitidi, 8 in SVG; 158 nella versione 18, con Dpiù; versione 19 con il sito di Dpiù; versione 20 con Dpiù blu), `StorePickerActivity` con ricerca
+- Fase 4 (catalogo) completata: `catalog/stores.json` (53 catene; ampliato a 81 con catene regionali, versione 3; a 95 nella versione 4; 96 nella versione 6; 100 nella versione 7; 101 nella versione 8; 102 nella versione 9; 146 nella versione 10; 154 voci nella versione 11, con 8 "Altre tessere"; versione 12 con il dominio di Sisa corretto; versione 13 con 11 loghi più grandi; versione 14 con 5 loghi da siti Shopify; 156 voci nella versione 15, con Giorgelle e Sorelle Ramonda; 157 nella versione 16, con Nuna Lie; versione 17 con 19 loghi più nitidi, 8 in SVG; 158 nella versione 18, con Dpiù; versione 19 con il sito di Dpiù; versione 20 con Dpiù blu; 240 nella versione 21, con 82 catene dalla lista di Klarna), `StorePickerActivity` con ricerca
   e "Altro negozio", negozio nel modulo (cambiabile), aggiornamento da GitHub. APK release 2,06 MB.
 - Fase 5 (immagini) completata: icona dal sito scaricata da sola alla scelta del negozio (+ "Aggiorna
   icona"), foto della tessera (`scan.PhotoActivity`) e galleria con ritaglio (`ui.edit.CropDialog`),
@@ -673,6 +673,34 @@ CantaCard/
   la nota della versione 18 (app IDLA, zona di Livorno). Colore del catalogo invariato (`#E00817`).
 - Versione 20 (17/12/2026, scelta dell'utente): Dpiù **blu `#025CA8`** (il fondo dell'icona del sito,
   stesso valore calcolato dall'algoritmo dell'app), il rosso della "D" in `formerColors`.
+- Versione 21 (17/12/2026, richiesta dell'utente: "aggiungi tutti"): 82 catene trovate nella lista
+  dei negozi dell'app di Klarna (video mandati dall'utente, usati **solo per i nomi**: niente copiato
+  da Klarna), ognuna cercata sul proprio sito con `tools/sitecheck/check.py` dalla sessione cloud.
+  Gruppi come nella versione 10. **A** (il sito cita una tessera da mostrare): Contè Supermercati,
+  EMI Supermercati (Club EMI), Eurospesa, Determarket, Croff, Boots (My Boots), Alphega Farmacia,
+  Idea Bellezza, Sensation Profumerie, Nashi Argan (NashiLovers Club, "loyalty card in cassa"), Città
+  del sole, Bimbostore (`bimbostore.com`), CMP, Replay, Ubik (Ubik Card), Zoomiguana
+  (`zoomiguana.com`), Viridea, Rossopomodoro (RP Card). **B** (programma citato, tessera da mostrare
+  non certa): Autogrill, Chef Express, Burger King, Old Wild West, La Piadineria, Poke House
+  (`poke-house.com`), Pizzium, Signorvino, Bofrost, Computer Discount, Fiorella Rubino, Paul & Shark,
+  Petit Bateau, Promod, Librerie Coop, PAYBACK. **C** (sito che rifiuta un client generico, 403;
+  dominio dei marchi noti, tessera non verificata, grigio neutro): Basko, Boggi Milano, Diesel, Furla,
+  Hugo Boss, Rinascente, Sandro Ferrone, Tommy Hilfiger (`tommy.com`), Limoni, Dr. Max, Comet, Chicco,
+  Metro, McDonald's, LEGO Store, Tecnomat (alias Bricoman, l'insegna di prima), Pennyblack, MAX&Co.,
+  Okaidi, Jeckerson e Brums (`brums.com`, sito confermato con la ricerca web; non risponde alla
+  sessione). **D** (il sito risponde ma non cita tessere): Eataly, bonprix, CafèNoir, Camomilla
+  Italia, Coccinelle, Dorabella, Elena Mirò, Deborah Milano, Conforama, Bricofer, JYSK, Grancasa,
+  Intersport, Giocheria, Io Bimbo, Lindt, Sisley, Stefanel, O bag, Pompea, Scarpamondo, Zucchi,
+  Migross, Italmark, Sogegross, Unigross ed Emmezeta Moda (`emmezetamoda.it`, sito indicato
+  dall'utente: la vecchia Emmezeta della casa, ora abbigliamento, 7 negozi; `emmezeta.it` è un'altra
+  azienda). Colore dall'icona del sito con l'algoritmo dell'app (la più grande dichiarata), grigio
+  `#37474F` per il gruppo C e per i siti con icone solo SVG o senza colore; nessun `icon` (ricerca
+  automatica). **Escluse**: Leclerc, Liolà, Longoni Sport, Cineplexx, Curves, Pimkie, Esprit (dominio
+  italiano non confermato né dal sito né dalla ricerca web), Bricoman (ora Tecnomat), Emisfero
+  (`emisfero.it` è un sito di annunci), catene chiuse in Italia (Auchan, Billa, Camaieu, Blockbuster),
+  voci che non sono negozi (compagnie aeree, treni, lotterie, Telepass, centri commerciali, outlet) e
+  negozi singoli. In `tools/osm/match.py`: nomi dei programmi in `SKIP`, nomi brevi o comuni in
+  `EXACT_ONLY` (es. "metro", "comet", "conte", "boots", "lego").
 - Logo del catalogo cambiato (13/12/2026, richiesta dell'utente; versione portata a **0.4.12**
   (versionCode 23) con la voce in `News.entries` (loghi più nitidi e logo di Sisa), note in
   `.github/release-notes/v0.4.12.md` e `play/release-notes/0.4.12.txt`; **uscita il 13/12/2026**
