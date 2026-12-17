@@ -272,6 +272,23 @@ Klarna e che spesso chiede aggiornamenti proprio alla cassa).
   `androidTestImplementation` (runner 1.7.0, ext-junit 1.3.0, Compose ui-test dal BOM) e
   `debugImplementation` di `ui-test-manifest`: APK release invariato (2.555.454 byte). Prima prova sul
   branch il 17/12/2026: 11 test su 11 riusciti su API 26 e 36, ~10 minuti in tutto.
+- Tessere senza sbloccare (17/12/2026, richiesta dell'utente, **non ancora uscita**, mai provata
+  col telefono bloccato vero; provata solo dai test sull'emulatore, schermo sbloccato): interruttore
+  "Tessere senza sbloccare" nel riquadro "Telefono bloccato" delle impostazioni
+  (`ListPrefs.showWhenLocked`, **spento di default**, solo su questo telefono). Acceso, il riquadro
+  "Tessere" della tendina col telefono bloccato apre `LockedCardActivity` (sottoclasse di
+  `ShowCardActivity` con `setShowWhenLocked`, task suo `…locked`, fuori dai recenti, `CLEAR_TASK`)
+  invece di chiedere lo sblocco. Sopra il blocco: **tutte le tessere attive** (scelta dell'utente)
+  tranne le **personali** (voci `personal` del catalogo o codice fiscale nel numero, scelta
+  dell'utente: chiedono sempre lo sblocco; `CardQuery.lockScreen`), **solo da guardare** (niente
+  preferita, modifica né menu ⋮: `ShowCardScreen(readOnly)`). Se non resta nessuna tessera si chiede
+  lo sblocco (`requestDismissKeyguard`) e poi si apre la schermata normale. Il sottotitolo del
+  riquadro col telefono bloccato mostra la prima tessera che si aprirà. Accendendo l'interruttore,
+  da Android 13 si propone di aggiungere il riquadro alla tendina (`CardTileService.requestAdd`).
+  Unico accesso dal blocco: il riquadro rapido (scorciatoie del blocco schermo e widget del blocco
+  non sono disponibili alle app sui telefoni). Nessun permesso, connessione o dato nuovo
+  (informativa invariata). Test: `CardQueryTest.lockScreenLeavesOutArchivedAndPersonalCards`,
+  `LockedCardTest` (3 sull'emulatore). APK `github` 2.557.074 byte (+1,6 KB).
 - Icona: la tessera con la faccia che urla, inclinata di 8°, su verde acqua (vettoriale): icona
   adattiva + monocromatica + logo dell'intestazione. Le mani del concept "Carta canta" sono state
   tolte su richiesta dell'utente. APK release 2,06 MB. Dal 13/11/2026 bocca a spicchio curvo (disegno
@@ -342,6 +359,7 @@ Klarna e che spesso chiede aggiornamenti proprio alla cassa).
 | Grafica delle feste | Dall'8 dicembre al 6 gennaio, **per tutti, senza impostazioni** (scelte dell'utente del 12/12/2026): cappello sulla faccia del logo della lista e sull'angolo delle tessere della lista, neve che scende sulla lista, fiocchi fermi nelle altre intestazioni verdi. La neve è un `Canvas` senza gesti né semantica (tocchi, scorrimento e TalkBack arrivano alle tessere), ~30 aggiornamenti al secondo letti solo nel disegno, ferma con le animazioni tolte in Android; fiocchi bianchi con un bordo verde leggero per vedersi sullo sfondo chiaro. **Mai nella schermata della tessera** (il codice deve leggersi in cassa), né in widget, scorciatoie, schermata di avvio o icona del launcher (cambiarla per data richiede `activity-alias`, che alcuni launcher gestiscono male) | Logo e neve vettoriali e Canvas (pochi KB); i sei cappelli delle tessere sono WebP (~53 KB, accettati dall'utente perché sono disegni cartoon, non ricalcabili in vettoriale); nessuna rete; la cassa resta com'è. |
 | Novità dell'app | Pagina nell'app con i testi nell'APK, pallino sul ⋮ e sulla riga "Novità", etichetta "Nuovo" sulle funzioni nuove; mai finestre all'avvio, mai nella schermata della tessera (scelte dell'utente del 10/12/2026) | Mostrare una tessera in cassa resta immediato; nessuna rete, nessuna notifica, nessun permesso. |
 | Test sull'emulatore | Su GitHub Actions (la sessione cloud non ha l'SDK), solo a mano e prima di ogni release, su API 26 e 36 (scelte dell'utente del 17/12/2026); controllano soprattutto che il codice mostrato in cassa si legga dallo schermo | Nessun peso sull'APK; prova le parti che i test JVM non vedono (Canvas, AtomicFile, Compose, finestra). **Ogni funzione nuova importante in cassa: aggiungere un test in `app/src/androidTest/`**, con dati inventati e senza rete. |
+| Tessere col telefono bloccato | Facoltative e spente di default, solo dal riquadro rapido, tutte le attive tranne le personali, sola lettura (scelte dell'utente del 17/12/2026); schermata separata (`LockedCardActivity`) invece di `showWhenLocked` su `ShowCardActivity` | Chi prende il telefono vede i codici ma non può modificare, cancellare o condividere; codice fiscale mai senza sblocco; una tessera o un modulo aperti prima non finiscono sopra il blocco. |
 | Moduli | Un solo modulo `:app` | Progetto piccolo, multi-modulo non porta benefici. |
 | Varianti | Dimensione `store`: `github` (APK delle GitHub Releases, con il controllo aggiornamenti) e `play` (AAB per Google Play, senza; e senza il link al repo GitHub nella riga "Versione" delle impostazioni, che lì mostra solo "Licenza GPL-3.0": `BuildConfig.SOURCE_LINK`, scelta dell'utente del 10/12/2026). Stesso `applicationId`, stesso `versionCode`, stessa firma | Si passa da un canale all'altro senza disinstallare e senza perdere le tessere. |
 
