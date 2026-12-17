@@ -64,6 +64,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import dev.cantacard.BuildConfig
 import dev.cantacard.R
@@ -396,15 +397,26 @@ private fun Header(
                 }
             }
             if (count != null && count > 0 && !reordering) {
-                HeaderSubtitle(count, onSync, Modifier.padding(start = 50.dp))
+                // Il logo (52 dp) è più alto del titolo: il sottotitolo sale nello spazio vuoto sotto
+                // il titolo, invece di aggiungersi sotto il logo.
+                HeaderSubtitle(count, onSync, Modifier.padding(start = 50.dp).pullUp(SUBTITLE_PULL_UP))
             }
             if (showSearch) {
-                Spacer(Modifier.height(16.dp))
+                Spacer(Modifier.height(10.dp))
                 SearchField(query, onQueryChange, placeholder = R.string.search_hint)
             }
         }
     }
 }
+
+/** Sposta il contenuto in alto di [dy], togliendo lo stesso spazio dall'altezza occupata. */
+private fun Modifier.pullUp(dy: Dp): Modifier = layout { measurable, constraints ->
+    val placeable = measurable.measure(constraints)
+    val d = dy.roundToPx()
+    layout(placeable.width, (placeable.height - d).coerceAtLeast(0)) { placeable.place(0, -d) }
+}
+
+private val SUBTITLE_PULL_UP = 8.dp
 
 @Composable
 private fun MenuIcon(icon: Int) {
@@ -501,15 +513,17 @@ private fun CardGrid(
         }
         if (hasNearby && atTop) gridState.requestScrollToItem(0)
     }
-    // Con i cappelli delle feste più spazio sopra le tessere, perché non tocchino la riga di sopra.
+    // Con i cappelli delle feste più spazio sopra le tessere, perché non tocchino la riga di sopra;
+    // solo se in cima c'è una tessera: sopra la scritta "Preferite" o la riga "Qui vicino" non serve.
     val festive = rememberFestive()
+    val cardFirst = !nearbyInvite && nearby.isEmpty() && drag.favorites.isEmpty()
     LazyVerticalGrid(
         columns = GridCells.Adaptive(minSize = 150.dp),
         state = gridState,
         contentPadding = PaddingValues(
             start = GRID_SIDE_PADDING,
             end = GRID_SIDE_PADDING,
-            top = if (festive) 22.dp else 8.dp,
+            top = if (festive && cardFirst) 22.dp else 8.dp,
             bottom = 112.dp,
         ),
         horizontalArrangement = Arrangement.spacedBy(if (festive) 18.dp else 14.dp),
@@ -547,7 +561,7 @@ private fun LazyGridScope.section(title: Int) {
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier
                 .animateItem()
-                .padding(start = 4.dp, top = 12.dp),
+                .padding(start = 4.dp),
         )
     }
 }
