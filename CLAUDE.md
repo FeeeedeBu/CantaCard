@@ -272,7 +272,9 @@ Klarna e che spesso chiede aggiornamenti proprio alla cassa).
   `androidTestImplementation` (runner 1.7.0, ext-junit 1.3.0, Compose ui-test dal BOM) e
   `debugImplementation` di `ui-test-manifest`: APK release invariato (2.555.454 byte). Prima prova sul
   branch il 17/12/2026: 11 test su 11 riusciti su API 26 e 36, ~10 minuti in tutto.
-- Tessere senza sbloccare (17/12/2026, richiesta dell'utente, **non ancora uscita**, mai provata
+- Tessere senza sbloccare (17/12/2026, richiesta dell'utente; versione portata a **0.4.15**
+  (versionCode 26) con la voce in `News.entries`, note in `.github/release-notes/v0.4.15.md` e
+  `play/release-notes/0.4.15.txt`, portata su `main`; **release non ancora fatta**; mai provata
   col telefono bloccato vero; provata solo dai test sull'emulatore, schermo sbloccato): interruttore
   "Tessere senza sbloccare" nel riquadro "Telefono bloccato" delle impostazioni
   (`ListPrefs.showWhenLocked`, **spento di default**, solo su questo telefono). Acceso, il riquadro

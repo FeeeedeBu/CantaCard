@@ -1,0 +1,8 @@
+<it-IT>
+• Tessere senza sbloccare: se vuoi, mostri le tessere anche con il telefono bloccato, dal riquadro «Tessere» nella tendina. Si accende in Impostazioni › Telefono bloccato.
+• Con il telefono bloccato le tessere si possono solo guardare; quelle con dati personali, come la tessera sanitaria, chiedono sempre lo sblocco.
+</it-IT>
+<en-US>
+• Cards without unlocking: if you want, show your cards even when the phone is locked, from the «Cards» tile in quick settings. Turn it on in Settings › Locked phone.
+• On a locked phone cards can only be viewed; those with personal data, like the health card, always ask you to unlock.
+</en-US>
