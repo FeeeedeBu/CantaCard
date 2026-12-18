@@ -67,7 +67,8 @@ Klarna e che spesso chiede aggiornamenti proprio alla cassa).
   Provato sull'emulatore (menu, impostazioni, dialogo, trascinamento, ordine dopo il riavvio, tocco
   che apre ancora la tessera). APK release 2,39 MB (+20 KB).
 - Tessere vicine (07/12/2026, richiesta dell'utente, uscito nella **0.4.0** (07/12/2026, pre-release,
-  prima release fatta da GitHub Actions), **mai provata su emulatore o telefono**; primo
+  prima release fatta da GitHub Actions), **mai provata sul telefono**, provata dai test
+  sull'emulatore dal 18/12/2026 (`nearby.NearbyRowTest`, posizione inventata); primo
   `places/places.txt` del 07/12/2026 su `main`, 33.850 negozi delle 99 catene allora nel catalogo
   (Top Supermercati arriva col prossimo file)):
   riga "Qui vicino" sopra la lista con le tessere dei negozi in cui ci si trova, unendo due fonti:
@@ -207,7 +208,8 @@ Klarna e che spesso chiede aggiornamenti proprio alla cassa).
   **Logo della tessera sanitaria**: quello ufficiale no; c'è un simbolo disegnato da noi e la
   tessera è celeste (vedi "Versione 11" sotto "Catalogo negozi"). Provato sull'emulatore
   l'11/12/2026: sezione "Altre tessere", ricerca per alias, Code 39, simbolo, avviso su "Condividi".
-  Non ancora provata la riga "Qui vicino" con le farmacie (serve `places.txt` nuovo su `main`).
+  Riga "Qui vicino" con le farmacie provata dal 18/12/2026 solo con una farmacia inventata
+  (`nearby.NearbyRowTest`), mai sul telefono.
 - "Negozi delle catene" acceso di default (11/12/2026, richiesta dell'utente, uscito nella **0.4.10**
   (versionCode 21, 12/12/2026, pre-release su GitHub e AAB per il test chiuso; note in
   `.github/release-notes/v0.4.10.md` e `play/release-notes/0.4.10.txt`), **mai provato su emulatore o
@@ -267,11 +269,31 @@ Klarna e che spesso chiede aggiornamenti proprio alla cassa).
   come uso), `CardListTest` (la lista mostra le tessere e un tocco apre quella giusta),
   `image.SvgRendererDeviceTest` (lettore SVG col Canvas vero, poi icona WebP da 256 px),
   `data.CardStoreDeviceTest` (salvataggio con `AtomicFile`/`org.json` del telefono, file rovinato
-  messo da parte). **Solo dati inventati**: tessere senza negozio (nessuna icona scaricata), cancellate
+  messo da parte). **Solo dati inventati**: tessere senza negozio, con id di negozio inventati o con
+  voci del catalogo senza sito (nessuna icona scaricata), cancellate
   dopo ogni test (`TestCards`), disegni SVG scritti nel test, mai loghi veri. Dipendenze solo
   `androidTestImplementation` (runner 1.7.0, ext-junit 1.3.0, Compose ui-test dal BOM) e
   `debugImplementation` di `ui-test-manifest`: APK release invariato (2.555.454 byte). Prima prova sul
   branch il 17/12/2026: 11 test su 11 riusciti su API 26 e 36, ~10 minuti in tutto.
+  **Riga "Qui vicino"** (18/12/2026, richiesta dell'utente): `nearby.NearbyRowTest` (3 test, in
+  ordine con `FixMethodOrder`): invito "Attiva" senza permesso e nessun download; con il permesso
+  (`pm grant`) le catene con un negozio entro il raggio e la tessera sanitaria vicino a una farmacia
+  (categoria `pharmacy` del catalogo), non quelle a 400 m e 5,5 km, tocco che apre la tessera; luoghi
+  imparati (conta solo un luogo visto in due giorni) e "Non mostrarla qui". Posizione inventata con i
+  fornitori di prova del `LocationManager` (`nearby.MockLocation`: app op `mock_location` dalla shell,
+  posizione rimandata ogni mezzo secondo come un GPS), così si prova anche `Locator`; file dei punti
+  vendita scritto dal test con `lastCheck` appena messo (nessuna rete), catene con id inventati. Il
+  permesso di posizione non si toglie durante i test (Android chiuderebbe l'app): il test lo concede
+  e lo lascia. Le tessere oltre il bordo dello schermo la riga non le crea: chi c'è nella riga si
+  controlla da `nearbyCards`, sullo schermo solo la prima. Provato il 18/12/2026 sull'emulatore
+  locale (API 37), anche con un errore voluto (negozio "fuori" spostato a 100 m: il test fallisce).
+  **Prova in locale** (non su Actions): `connectedGithubDebugAndroidTest` alla fine **disinstalla
+  l'app**, quindi su un emulatore con dati da tenere si usano `adb install -r` e `adb shell am
+  instrument -w -e class …` (dopo un backup dei dati con `run-as … tar`). Su Android 17 (API 37)
+  Espresso 3.5.0, portato dal Compose ui-test, si ferma (`InputManager.getInstance` tolto): per provare
+  lì serve Espresso 3.8.0-alpha04 (forzato con uno script `-I` di Gradle fuori dal repo, dipendenze del
+  progetto invariate). Durante le feste servono le animazioni spente (la neve tiene Compose sempre
+  occupato). `LockedCardTest` si aspetta un'app senza altre tessere: con tessere vere fallisce.
 - Tessere senza sbloccare (17/12/2026, richiesta dell'utente; versione portata a **0.4.15**
   (versionCode 26) con la voce in `News.entries`, note in `.github/release-notes/v0.4.15.md` e
   `play/release-notes/0.4.15.txt`, portata su `main`; **uscita il 17/12/2026** su GitHub (pre-release, `CantaCard-0.4.15.apk`,

@@ -1,5 +1,6 @@
 # Test sull'emulatore (app/src/androidTest): la tessera aperta mostra un codice leggibile dallo
-# schermo, la lista apre le tessere, i loghi SVG si disegnano davvero, il salvataggio su disco.
+# schermo, la lista apre le tessere, i loghi SVG si disegnano davvero, il salvataggio su disco, la
+# riga "Qui vicino" con una posizione inventata (fornitori di prova del LocationManager).
 # Su Android 8.0 (API 26, la versione minima) e Android 16 (API 36), in parallelo.
 # Si avvia a mano ("Run workflow") e lo richiama il workflow Release prima di firmare: se un test
 # fallisce la release non parte. Dati inventati, nessuna rete richiesta dai test.
