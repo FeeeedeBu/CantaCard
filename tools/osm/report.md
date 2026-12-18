@@ -2,32 +2,32 @@
 
 Catalogo versione 25 (240 voci). Oggetti OSM letti (negozi, distributori, cinema con nome o marchio, farmacie e biblioteche): 262632.
 
-**Totale punti vendita abbinati: 42793** (prima di togliere i doppioni entro 50 m: 43285).
+**Totale punti vendita abbinati: 42910** (prima di togliere i doppioni entro 50 m: 43458).
 
 Categoria `library` (Biblioteca): 5384 luoghi (prima di togliere i doppioni entro 50 m: 5706).
 
 Categoria `pharmacy` (Tessera sanitaria, Ricetta elettronica): 16654 luoghi (prima di togliere i doppioni entro 50 m: 16909).
 
-File di prova `places.txt` (una riga per negozio): 1598 KB, compresso gzip 483 KB.
+File di prova `places.txt` (una riga per negozio): 1600 KB, compresso gzip 484 KB.
 
 Catene con almeno un punto: 220 su 232.
 
 | Catena | Punti | da brand | da nome | brand:wikidata più frequente | Nomi più frequenti |
 |---|---:|---:|---:|---|---|
-| Enilive | 4079 | 4106 | 41 | Q565594 (2366) | Eni (2383), Agip Eni (1179), Enilive (397) |
+| Enilive | 4082 | 4140 | 60 | Q565594 (2400) | Eni (2383), Agip Eni (1179), Enilive (397) |
 | IP | 3818 | 3774 | 75 | Q3788748 (1516) | IP (2612), Api-Ip (1182), Total Erg (13) |
 | Q8 | 2829 | 2821 | 37 | Q4119207 (1019) | Q8 (2546), Q8 Easy (297), Grazi Petroli (2) |
+| Conad | 2277 | 1954 | 356 | Q639075 (1288) | Conad (1481), Conad City (470), Conad Superstore (133) |
 | Esso | 2258 | 2271 | 43 | Q867662 (1711) | Esso (2287), Esso Shop (9), Esso Express (7) |
-| Conad | 2205 | 1919 | 316 | Q639075 (1288) | Conad (1481), Conad City (470), Conad Superstore (133) |
 | Tamoil | 1504 | 1509 | 16 | Q706793 (1081) | Tamoil (1515), Repsol (2), Energyca (1) |
-| Coop | 1408 | 1243 | 175 | Q1129774 (915) | Coop (1033), Coop.fi (113), InCoop (104) |
+| Coop | 1407 | 1243 | 174 | Q1129774 (915) | Coop (1033), Coop.fi (113), InCoop (104) |
 | Eurospin | 1131 | 1033 | 103 | Q1374674 (1018) | EuroSpin (1005), Eurospin (124), Eurospin - Discount (1) |
 | Carrefour | 976 | 893 | 93 | Q2940190 (510) | Carrefour Express (564), Carrefour (208), Carrefour Market (189) |
 | Despar | 950 | 722 | 232 | Q610492 (445) | Spar (456), Despar (203), Eurospar (165) |
 | Lidl | 807 | 794 | 19 | Q151954 (790) | Lidl (805), LIDL (6), Lidl Casalecchio di Reno (1) |
 | MD | 645 | 588 | 61 | Q3841263 (577) | MD (635), MD Discount (12), MD discount (1) |
+| OVS | 605 | 576 | 37 | Q2042514 (575) | OVS (558), OVS Kids (45), Ovs (9) |
 | Crai | 574 | 426 | 150 | Q3696429 (409) | Crai (482), CRAI (45), Crai Supermercato (3) |
-| OVS | 562 | 533 | 34 | Q2042514 (531) | OVS (558), Ovs (9) |
 | Tigotà | 516 | 453 | 67 | Q107464330 (445) | Tigotà (515), Tigotà Cattolica (2), TiGoTà (1) |
 | Acqua & Sapone | 497 | 467 | 35 | Q51079044 (466) | Acqua & Sapone (485), Acqua e Sapone (8), Acqua&Sapone (7) |
 | Penny | 426 | 384 | 47 | Q284688 (380) | Penny (313), PENNY (81), Penny Market (24) |
@@ -281,7 +281,6 @@ Marchi con almeno 10 oggetti, esclusi i distributori e i tipi senza tessere da m
 | Lovable | clothes | 46 | Q122223926 |
 | Camicissima | clothes | 46 | Q140471177 |
 | Levi's | clothes | 46 | Q127962 |
-| OVS Kids | clothes | 43 | Q2042514 |
 | Gamelife | video_games | 43 | Q105713299 |
 | Harmont & Blaine | clothes | 43 | Q3783405 |
 | Just in Case | mobile_phone_accessories | 42 | Q139700407 |
@@ -293,13 +292,11 @@ Marchi con almeno 10 oggetti, esclusi i distributori e i tipi senza tessere da m
 | Pinko | clothes | 36 | Q3905226 |
 | Jack & Jones | clothes | 36 | Q6077665 |
 | Pull & Bear | clothes | 35 | Q691029 |
-| Margherita Conad | convenience | 35 | Q126035555 |
 | Takko Fashion | clothes | 35 | Q1371302 |
 | Calvin Klein | clothes | 35 | Q1068628 |
 | Marella | clothes | 35 | Q118111682 |
 | The Space Cinema | cinema | 34 | Q3989406 |
 | Nespresso | coffee | 34 | Q301301 |
-| Eni Shop | convenience | 34 | Q565594 |
 | Nike | clothes | 32 | Q483915 |
 | Triumph | clothes | 32 | Q671216 |
 | Splendidi e Splendenti | chemist | 32 | Q121745022 |
