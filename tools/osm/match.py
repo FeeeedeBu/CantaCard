@@ -78,6 +78,8 @@ rows = list(csv.DictReader(open(pois_path, encoding='utf-8'), delimiter='\t'))
 hits = collections.defaultdict(list)
 via = collections.defaultdict(collections.Counter)
 unmatched_brand = collections.Counter()
+unmatched_kind = collections.defaultdict(collections.Counter)
+unmatched_wd = collections.defaultdict(collections.Counter)
 category_hits = collections.defaultdict(list)
 for r in rows:
     for c in used_categories:
@@ -90,7 +92,10 @@ for r in rows:
     if r['brand']:
         sid, how = match(r['brand']), 'brand'
         if not sid:
-            unmatched_brand[(r['brand'], r['shop'] or r['amenity'])] += 1
+            unmatched_brand[r['brand']] += 1
+            unmatched_kind[r['brand']][r['shop'] or r['amenity']] += 1
+            if r['brand:wikidata']:
+                unmatched_wd[r['brand']][r['brand:wikidata']] += 1
     if not sid and r['name']:
         sid, how = match(r['name']), 'nome'
     if sid:
@@ -155,10 +160,34 @@ for st, n, nraw, v, wd, names in sorted(shops_table, key=lambda t: -t[1]):
     wds = f"{wd[0][0]} ({wd[0][1]})" if wd else ''
     nm = ', '.join(f'{k} ({c})' for k, c in names)
     out.append(f"| {st['name']} | {n} | {v['brand']} | {v['nome']} | {wds} | {nm} |")
-out.append('\n## Marchi OSM non abbinati più frequenti (per scoprire catene o alias mancanti)\n')
-out.append('| brand | tipo | oggetti |')
-out.append('|---|---|---:|')
-for (b, kind), c in unmatched_brand.most_common(80):
-    out.append(f'| {b} | {kind} | {c} |')
+# Tipi di negozio che non hanno tessere da mostrare in cassa (auto, telefonia, scommesse, finanziarie...):
+# restano fuori dall'elenco dei candidati.
+NOT_CANDIDATE = {'car', 'car_repair', 'car_parts', 'tyres', 'motorcycle', 'truck', 'mobile_phone',
+                 'telecommunication', 'bookmaker', 'lottery', 'money_lender', 'pawnbroker', 'funeral_directors',
+                 'travel_agency', 'gas', 'hearing_aids', 'estate_agent', 'vacant', 'kiosk', 'newsagent',
+                 'tobacco', 'e-cigarette', 'agrarian', 'wholesale', 'trade', 'storage_rental', 'copyshop',
+                 'laundry', 'dry_cleaning', 'fuel'}
+MIN_CANDIDATE = 10
+out.append('\n## Marchi OSM non abbinati (per scoprire catene o alias mancanti)\n')
+out.append(f'Marchi con almeno {MIN_CANDIDATE} oggetti, esclusi i distributori e i tipi senza tessere da '
+           f'mostrare in cassa ({", ".join(sorted(NOT_CANDIDATE - {"fuel"}))}).\n')
+out.append('| brand | tipo | oggetti | brand:wikidata |')
+out.append('|---|---|---:|---|')
+for b, c in unmatched_brand.most_common():
+    if c < MIN_CANDIDATE:
+        break
+    kind = unmatched_kind[b].most_common(1)[0][0]
+    if kind in NOT_CANDIDATE:
+        continue
+    wd = unmatched_wd[b].most_common(1)
+    out.append(f'| {b} | {kind} | {c} | {wd[0][0] if wd else ""} |')
+out.append('\n## Distributori non abbinati\n')
+out.append('| brand | oggetti |')
+out.append('|---|---:|')
+for b, c in unmatched_brand.most_common():
+    if c < MIN_CANDIDATE:
+        break
+    if unmatched_kind[b].most_common(1)[0][0] == 'fuel':
+        out.append(f'| {b} | {c} |')
 open(report_path, 'w', encoding='utf-8').write('\n'.join(out) + '\n')
 print('\n'.join(out[:6]))
