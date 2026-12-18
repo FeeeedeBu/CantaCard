@@ -22,7 +22,9 @@ SKIP = {'fidaty', 'idla', 'carta insieme', 'socio coop', 'lidl plus', 'blucard',
         'il viaggiator goloso', 'u2 supermercato', 'oasi', 'tigre', 'toys', 'eni live',
         'sorrisi card', 'top', 'maury s fidelity', 'giunticard', 'giunti', 'isola club',
         'thun lovers', 'club emi', 'my boots', 'love card', 'nashilovers club', 'ubik card',
-        'rp card', 'my autogrill', 'club house card', 'bofrost club', 'promod club'}
+        'rp card', 'my autogrill', 'club house card', 'bofrost club', 'promod club',
+        'card naima', 'special card si con te', 'club lovable', 'twinset for you', 'camicissima club',
+        'doppelganger club', 'bb club', 'falconeri club', 'giaplus'}
 # Nomi usati in OSM che non sono alias del catalogo (insegne, vecchi nomi) → id della catena.
 # Total Erg resta fuori: non è certo che la tessera IP valga nelle stazioni con quell'insegna.
 OSM_ALIASES = {'q8 easy': 'q8', 'tigre': 'oasitigre', 'tigre amico': 'oasitigre', 'coop fi': 'coop', 'incoop': 'coop', 'api ip': 'ip',
