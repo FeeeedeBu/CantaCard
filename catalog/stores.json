@@ -1,5 +1,5 @@
 {
-  "version": 24,
+  "version": 25,
   "stores": [
     {"id": "esselunga", "name": "Esselunga", "aliases": ["Fidaty"], "domain": "esselunga.it", "color": "#00205B", "formerColors": ["#005CA9", "#E22D33"], "format": "", "countries": ["IT"], "icon": "https://www.esselunga.it/media/icons/LOGO%20ESSE.svg"},
     {"id": "conad", "name": "Conad", "aliases": ["Carta Insieme", "Conad Superstore", "Spazio Conad"], "domain": "conad.it", "color": "#E2001A", "format": "", "countries": ["IT"]},
@@ -232,6 +232,7 @@
     {"id": "lindt", "name": "Lindt", "aliases": ["Lindt Boutique"], "domain": "lindt.it", "color": "#E1C17F", "format": "", "countries": ["IT"]},
     {"id": "sisley", "name": "Sisley", "aliases": [], "domain": "sisley.com", "color": "#37474F", "format": "", "countries": ["IT"]},
     {"id": "stefanel", "name": "Stefanel", "aliases": [], "domain": "stefanel.com", "color": "#37474F", "format": "", "countries": ["IT"]},
+    {"id": "rinascimento", "name": "Rinascimento", "aliases": [], "domain": "rinascimento.com", "color": "#37474F", "format": "", "countries": ["IT"], "icon": "https://www.rinascimento.com/cdn/shop/files/logo_rinascimento.svg?width=256&format=png"},
     {"id": "obag", "name": "O bag", "aliases": ["Obag"], "domain": "obag.it", "color": "#37474F", "format": "", "countries": ["IT"]},
     {"id": "pompea", "name": "Pompea", "aliases": [], "domain": "pompea.com", "color": "#37474F", "format": "", "countries": ["IT"], "icon": "https://www.pompea.com/cdn/shop/files/logo.png"},
     {"id": "scarpamondo", "name": "Scarpamondo", "aliases": [], "domain": "scarpamondo.it", "color": "#003866", "format": "", "countries": ["IT"]},
