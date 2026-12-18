@@ -1,0 +1,598 @@
+# Icone dei negozi del catalogo
+
+229 negozi con dominio: 138 con icona di almeno 96 px, 25 tra 32 e 95 px, 10 con icona piccola, 56 senza icona.
+
+User-Agent `CantaCard-catalog-tools (+https://github.com/LoLler111/CantaCard)` (l'app usa un User-Agent da browser generico: qualche sito che qui rifiuta la richiesta all'app può rispondere).
+
+## Reindirizzamenti verso altri domini (11)
+
+- **Bimbostore** (`bimbostore`, `bimbostore.com`): apple-touch-icon 300×300 https://media.bimbo.prenatal-services.com/2019/06/dc01f340-cropped-682ae048-bimbo-favicon-removebg-300x300.png
+  - **icona presa da un altro dominio: https://media.bimbo.prenatal-services.com/2019/06/dc01f340-cropped-682ae048-bimbo-favicon-removebg-300x300.png**
+- **Bottega Verde** (`bottegaverde`, `bottegaverde.it`): apple-touch-icon 180×180 https://www.bottegaverde.com/on/demandware.static/Sites-bv_row-Site/-/default/dw40f845ea/favicons/apple-touch-icon.png
+  - **https://bottegaverde.it/ reindirizza a https://www.bottegaverde.com/en/**
+  - **icona presa da un altro dominio: https://www.bottegaverde.com/on/demandware.static/Sites-bv_row-Site/-/default/dw40f845ea/favicons/apple-touch-icon.png**
+- **Eurospin** (`eurospin`, `eurospin.it`): manifest 512×512 https://www.eurospin.com/etc.clientlibs/eurospin/clientlibs/clientlib-site/resources/images/favicon/web-app-manifest-512x512.png
+  - **https://eurospin.it/ reindirizza a https://www.eurospin.com/it-it/**
+  - **icona presa da un altro dominio: https://www.eurospin.com/etc.clientlibs/eurospin/clientlibs/clientlib-site/resources/images/favicon/web-app-manifest-512x512.png**
+- **Iperal** (`iperal`, `iperal.it`): apple-touch-icon 1024×877 https://iperal-cdn.azureedge.net/wp-content/uploads/2023/04/favicon-iperall-1.png?x86511
+  - **icona presa da un altro dominio: https://iperal-cdn.azureedge.net/wp-content/uploads/2023/04/favicon-iperall-1.png?x86511**
+- **PAYBACK** (`payback`, `payback.it`): link icon 168×172 https://images.payback.it/static/img/payback/favicons/favicon.ico
+  - **icona presa da un altro dominio: https://images.payback.it/static/img/payback/favicons/favicon.ico**
+- **Promod** (`promod`, `promod.it`): apple-touch-icon 180×180 https://asset.promod.com/ecom/favicons/apple-touch-icon-180x180.png?v=2
+  - **icona presa da un altro dominio: https://asset.promod.com/ecom/favicons/apple-touch-icon-180x180.png?v=2**
+- **Prénatal** (`prenatal`, `prenatal.com`): apple-touch-icon 180×180 https://media.prenatal-it.prenatal-services.com/2023/02/a6c34b4c-cropped-fdc5cba7-pnt-logo-favicon-180x180.jpg
+  - **icona presa da un altro dominio: https://media.prenatal-it.prenatal-services.com/2023/02/a6c34b4c-cropped-fdc5cba7-pnt-logo-favicon-180x180.jpg**
+- **Sensation Profumerie** (`sensation`, `sensationprofumerie.it`): link icon 150×150 https://www.sensationprofumerie.it:443/favicon.ico
+  - **https://sensationprofumerie.it/ reindirizza a https://www.sensationprofumerie.it:443/**
+  - **icona presa da un altro dominio: https://www.sensationprofumerie.it:443/favicon.ico**
+- **Sisley** (`sisley`, `sisley.com`): apple-touch-icon 48×48 https://it.sisley.com/cdn/shop/files/sisley-favicon.png?v=1773130280&width=180
+  - **https://sisley.com/ reindirizza a https://it.sisley.com/**
+  - **icona presa da un altro dominio: https://it.sisley.com/cdn/shop/files/sisley-favicon.png?v=1773130280&width=180**
+- **Ubik** (`ubik`, `ubiklibri.it`): apple-touch-icon 205×205 https://media.ubiklibri.it/ux/resources/icon.png
+  - **icona presa da un altro dominio: https://media.ubiklibri.it/ux/resources/icon.png**
+- **Unigross** (`unigross`, `unigross.it`): apple-touch-icon 180×180 https://shop.unigross.it/wp-content/uploads/2022/02/cropped-144x144-apple-touch-icon-180x180.jpeg
+  - **https://unigross.it/ reindirizza a https://shop.unigross.it/**
+  - **icona presa da un altro dominio: https://shop.unigross.it/wp-content/uploads/2022/02/cropped-144x144-apple-touch-icon-180x180.jpeg**
+
+## Icona piccola (12–31 px): l'app la ingrandisce a pixel netti (10)
+
+- **AW LAB** (`awlab`, `aw-lab.com`): favicon.ico 16×16 https://aw-lab.com/favicon.ico
+  - https://aw-lab.com/: The read operation timed out
+  - https://www.aw-lab.com/: The read operation timed out
+  - provata: favicon.ico https://aw-lab.com/favicon.ico → 16×16
+  - provata: favicon.ico https://www.aw-lab.com/favicon.ico → The read operation timed out
+- **Coccinelle** (`coccinelle`, `coccinelle.com`): link icon 16×16 https://www.coccinelle.com/media/favicon/default/favicon_coccinelle.png
+  - provata: link icon https://www.coccinelle.com/media/favicon/default/favicon_coccinelle.png → 16×16
+  - provata: favicon.ico https://www.coccinelle.com/favicon.ico → HTTP Error 404: Not Found
+  - possibile logo: img logo: https://www.coccinelle.com/media/logo/default/Coccinelle_logo.png — 215×22
+- **Despar** (`despar`, `despar.it`): favicon.ico 16×15 https://www.despar.it/favicon.ico
+  - https://despar.it/: <urlopen error _ssl.c:994: The handshake operation timed out>
+  - provata: favicon.ico https://despar.it/favicon.ico → <urlopen error _ssl.c:994: The handshake operation timed out>
+  - provata: favicon.ico https://www.despar.it/favicon.ico → 16×15
+  - possibile logo: og:image: https://despar.s3-eu-west-1.amazonaws.com/webroot/img/asset/immagine_lavora_con_noi_despar.jpg — 1200×627
+  - possibile logo: img logo: https://despartribuprod01.blob.core.windows.net/despartribu/landing/insegne/logo_despar_insegna_anno_2026_ita.png?sp=r&st=2026-12-09T20:11:31Z&se=2050-12-31T22:59:59Z&spr=https&sv=2026-02-06&sr=c&sig=uKo5WSKG%2BsCcA5fJvu9DwxXfO9VA3EKd2vMxDKT2NL0%3D — 220×67
+  - possibile logo: img logo: https://despartribuprod01.blob.core.windows.net/despartribu/sezioni/home/social_fb.png?sp=r&st=2026-12-09T20:11:31Z&se=2050-12-31T22:59:59Z&spr=https&sv=2026-02-06&sr=c&sig=uKo5WSKG%2BsCcA5fJvu9DwxXfO9VA3EKd2vMxDKT2NL0%3D — 40×40
+  - possibile logo: img logo: https://despartribuprod01.blob.core.windows.net/despartribu/sezioni/home/social_ig.png?sp=r&st=2026-12-09T20:11:31Z&se=2050-12-31T22:59:59Z&spr=https&sv=2026-02-06&sr=c&sig=uKo5WSKG%2BsCcA5fJvu9DwxXfO9VA3EKd2vMxDKT2NL0%3D — 40×40
+  - possibile logo: img logo: https://despartribuprod01.blob.core.windows.net/despartribu/sezioni/home/social_yt.png?sp=r&st=2026-12-09T20:11:31Z&se=2050-12-31T22:59:59Z&spr=https&sv=2026-02-06&sr=c&sig=uKo5WSKG%2BsCcA5fJvu9DwxXfO9VA3EKd2vMxDKT2NL0%3D — 40×40
+  - possibile logo: img logo: https://despartribuprod01.blob.core.windows.net/despartribu/sezioni/home/social_wa.png?sp=r&st=2026-12-09T20:11:31Z&se=2050-12-31T22:59:59Z&spr=https&sv=2026-02-06&sr=c&sig=uKo5WSKG%2BsCcA5fJvu9DwxXfO9VA3EKd2vMxDKT2NL0%3D — 40×40
+- **Giunti al Punto** (`giuntialpunto`, `giuntialpunto.it`): link icon 16×16 https://giuntialpunto.it/cdn/shop/files/Giunti-favicon_1.png?crop=center&height=32&v=1674485900&width=32
+  - provata: link icon https://giuntialpunto.it/cdn/shop/files/Giunti-favicon_1.png?crop=center&height=32&v=1674485900&width=32 → 16×16
+  - provata: favicon.ico https://giuntialpunto.it/favicon.ico → HTTP Error 404: Not Found
+  - possibile logo: img logo: https://giuntialpunto.it/cdn/shop/files/amo-questo-libro-banner-sito-desktop-senza-logo.png?v=1796296219&width=1920 — 1500×597
+  - possibile logo: img logo: https://giuntialpunto.it/cdn/shop/files/amo-questo-libro-banner-sito-mobile-senza-logo.png?v=1796296202&width=1024 — 1024×1121
+- **Guess** (`guess`, `guess.eu`): favicon.ico 16×16 https://guess.eu/favicon.ico
+  - https://guess.eu/: HTTP Error 403: Forbidden
+  - https://www.guess.eu/: HTTP Error 403: Forbidden
+  - provata: favicon.ico https://guess.eu/favicon.ico → 16×16
+  - provata: favicon.ico https://www.guess.eu/favicon.ico → 16×16
+- **Intimissimi** (`intimissimi`, `intimissimi.com`): link icon 14×14 https://www.intimissimi.com/on/demandware.static/Sites-intimissimi-us-Site/-/default/dw67be8ea6/images/favicon.ico
+  - https://intimissimi.com/: <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ss
+  - provata: favicon.ico https://intimissimi.com/favicon.ico → <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ss
+  - provata: link icon https://www.intimissimi.com/on/demandware.static/Sites-intimissimi-us-Site/-/default/dw67be8ea6/images/favicon.ico → 14×14
+  - provata: favicon.ico https://www.intimissimi.com/favicon.ico → 14×14
+- **Iper** (`iper`, `iper.it`): link icon 26×32 https://www.iper.it/favicon.ico
+  - provata: link icon https://www.iper.it/favicon.ico → 26×32
+  - possibile logo: og:image: https://a.storyblok.com/f/193084/1920x1086/9b1a230801/iper_la_grande_i_logo.png — 1920×1086
+- **Migross** (`migross`, `migross.it`): favicon.ico 16×16 https://www.migross.it/favicon.ico
+  - provata: favicon.ico https://www.migross.it/favicon.ico → 16×16
+- **Mondadori Store** (`mondadori`, `mondadoristore.it`): link icon 24×24 https://www.mondadoristore.it/favicon.ico
+  - provata: link icon https://www.mondadoristore.it/favicon.ico → 24×24
+- **Original Marines** (`originalmarines`, `originalmarines.com`): link icon 16×16 https://cdn-media.originalmarines.com/pub/media/favicon/stores/32/mlogo.ico
+  - provata: link icon https://cdn-media.originalmarines.com/pub/media/favicon/stores/32/mlogo.ico → 16×16
+  - provata: favicon.ico https://www.originalmarines.com/favicon.ico → HTTP Error 404: Not Found
+  - possibile logo: img logo: https://cdn-media.originalmarines.com/pub/media/promotions/default/logo-XMAS_360x135_FW26.gif — 360×135
+  - possibile logo: img logo: https://cdn-static.originalmarines.com/pub/static/version1784120435/frontend/Mgs/claue_child/it_IT//images/header/logo-white.png — 1168×213
+  - possibile logo: img logo: https://cdn-media.originalmarines.com/pub/media/wysiwyg/Trustpilot_logo.png — 320×83
+
+## Nessuna icona (56)
+
+- **Acqua & Sapone** (`acquaesapone`, `acquaesapone.it`)
+  - https://acquaesapone.it/: HTTP Error 403: Forbidden
+  - https://www.acquaesapone.it/: HTTP Error 403: Forbidden
+  - provata: favicon.ico https://acquaesapone.it/favicon.ico → HTTP Error 403: Forbidden
+  - provata: favicon.ico https://www.acquaesapone.it/favicon.ico → HTTP Error 403: Forbidden
+- **Alì** (`ali`, `alisupermercati.it`)
+  - https://alisupermercati.it/: Remote end closed connection without response
+  - https://www.alisupermercati.it/: Remote end closed connection without response
+  - provata: favicon.ico https://alisupermercati.it/favicon.ico → Remote end closed connection without response
+  - provata: favicon.ico https://www.alisupermercati.it/favicon.ico → Remote end closed connection without response
+- **Basko** (`basko`, `basko.it`)
+  - https://basko.it/: HTTP Error 403: Forbidden
+  - https://www.basko.it/: HTTP Error 403: Forbidden
+  - provata: favicon.ico https://basko.it/favicon.ico → HTTP Error 403: Forbidden
+  - provata: favicon.ico https://www.basko.it/favicon.ico → HTTP Error 403: Forbidden
+- **Bata** (`bata`, `bata.com`)
+  - icon del catalogo non usabile: The read operation timed out
+  - https://bata.com/: The read operation timed out
+  - https://www.bata.com/: The read operation timed out
+  - provata: favicon.ico https://bata.com/favicon.ico → The read operation timed out
+  - provata: favicon.ico https://www.bata.com/favicon.ico → The read operation timed out
+- **Bennet** (`bennet`, `bennet.com`)
+  - https://bennet.com/: HTTP Error 403: Forbidden
+  - https://www.bennet.com/: HTTP Error 403: Forbidden
+  - provata: favicon.ico https://bennet.com/favicon.ico → HTTP Error 403: Forbidden
+  - provata: favicon.ico https://www.bennet.com/favicon.ico → HTTP Error 403: Forbidden
+- **Bluespirit** (`bluespirit`, `bluespirit.com`)
+  - https://bluespirit.com/: HTTP Error 403: Forbidden
+  - https://www.bluespirit.com/: HTTP Error 403: Forbidden
+  - provata: favicon.ico https://bluespirit.com/favicon.ico → HTTP Error 403: Forbidden
+  - provata: favicon.ico https://www.bluespirit.com/favicon.ico → HTTP Error 403: Forbidden
+- **Brico io** (`bricoio`, `bricoio.it`)
+  - https://bricoio.it/: <urlopen error timed out>
+  - https://www.bricoio.it/: <urlopen error timed out>
+  - provata: favicon.ico https://bricoio.it/favicon.ico → <urlopen error timed out>
+  - provata: favicon.ico https://www.bricoio.it/favicon.ico → <urlopen error timed out>
+- **Bricocenter** (`bricocenter`, `bricocenter.it`)
+  - https://bricocenter.it/: HTTP Error 403: Forbidden
+  - https://www.bricocenter.it/: HTTP Error 403: Forbidden
+  - provata: favicon.ico https://bricocenter.it/favicon.ico → HTTP Error 404: Not Found
+  - provata: favicon.ico https://www.bricocenter.it/favicon.ico → HTTP Error 404: Not Found
+- **Brums** (`brums`, `brums.com`)
+  - https://brums.com/: <urlopen error [Errno 104] Connection reset by peer>
+  - https://www.brums.com/: <urlopen error [Errno 104] Connection reset by peer>
+  - provata: favicon.ico https://brums.com/favicon.ico → <urlopen error [Errno 104] Connection reset by peer>
+  - provata: favicon.ico https://www.brums.com/favicon.ico → <urlopen error [Errno 104] Connection reset by peer>
+- **Carrefour** (`carrefour`, `carrefour.it`)
+  - https://carrefour.it/: HTTP Error 403: Forbidden
+  - https://www.carrefour.it/: HTTP Error 403: Forbidden
+  - provata: favicon.ico https://carrefour.it/favicon.ico → HTTP Error 403: Forbidden
+  - provata: favicon.ico https://www.carrefour.it/favicon.ico → HTTP Error 403: Forbidden
+- **Chicco** (`chicco`, `chicco.it`)
+  - https://chicco.it/: HTTP Error 403: Forbidden
+  - https://www.chicco.it/: HTTP Error 403: Forbidden
+  - provata: favicon.ico https://chicco.it/favicon.ico → HTTP Error 403: Forbidden
+  - provata: favicon.ico https://www.chicco.it/favicon.ico → HTTP Error 403: Forbidden
+- **Comet** (`comet`, `comet.it`)
+  - https://comet.it/: HTTP Error 403: Forbidden
+  - https://www.comet.it/: HTTP Error 403: Forbidden
+  - provata: favicon.ico https://comet.it/favicon.ico → HTTP Error 403: Forbidden
+  - provata: favicon.ico https://www.comet.it/favicon.ico → HTTP Error 403: Forbidden
+- **Conforama** (`conforama`, `conforama.it`)
+  - https://conforama.it/: HTTP Error 307: Temporary Redirect
+  - https://www.conforama.it/: HTTP Error 307: Temporary Redirect
+  - provata: favicon.ico https://conforama.it/favicon.ico → HTTP Error 404: Not Found
+  - provata: favicon.ico https://www.conforama.it/favicon.ico → HTTP Error 404: Not Found
+- **Coop** (`coop`, `coop.it`)
+  - https://coop.it/: HTTP Error 403: Forbidden
+  - https://www.coop.it/: HTTP Error 403: Forbidden
+  - provata: favicon.ico https://coop.it/favicon.ico → HTTP Error 403: Forbidden
+  - provata: favicon.ico https://www.coop.it/favicon.ico → HTTP Error 403: Forbidden
+- **Diesel** (`diesel`, `diesel.com`)
+  - https://diesel.com/: HTTP Error 403: Forbidden
+  - https://www.diesel.com/: HTTP Error 403: Forbidden
+  - provata: favicon.ico https://diesel.com/favicon.ico → HTTP Error 403: Forbidden
+  - provata: favicon.ico https://www.diesel.com/favicon.ico → HTTP Error 403: Forbidden
+- **Douglas** (`douglas`, `douglas.it`)
+  - https://douglas.it/: HTTP Error 403: Forbidden
+  - https://www.douglas.it/: HTTP Error 403: Forbidden
+  - provata: favicon.ico https://douglas.it/favicon.ico → HTTP Error 403: Forbidden
+  - provata: favicon.ico https://www.douglas.it/favicon.ico → HTTP Error 403: Forbidden
+- **Dr. Max** (`drmax`, `drmax.it`)
+  - https://drmax.it/: HTTP Error 403: Forbidden
+  - https://www.drmax.it/: HTTP Error 403: Forbidden
+  - provata: favicon.ico https://drmax.it/favicon.ico → HTTP Error 403: Forbidden
+  - provata: favicon.ico https://www.drmax.it/favicon.ico → HTTP Error 403: Forbidden
+- **Ekom** (`ekom`, `ekomdiscount.it`)
+  - https://ekomdiscount.it/: <urlopen error [Errno -5] No address associated with hostname>
+  - https://www.ekomdiscount.it/: HTTP Error 403: Forbidden
+  - provata: favicon.ico https://ekomdiscount.it/favicon.ico → <urlopen error [Errno -5] No address associated with hostname>
+  - provata: favicon.ico https://www.ekomdiscount.it/favicon.ico → HTTP Error 403: Forbidden
+- **Ethos Profumerie** (`ethos`, `ethos.it`)
+  - icon del catalogo non usabile: HTTP Error 403: Forbidden
+  - https://ethos.it/: HTTP Error 403: Forbidden
+  - https://www.ethos.it/: HTTP Error 403: Forbidden
+  - provata: favicon.ico https://ethos.it/favicon.ico → HTTP Error 403: Forbidden
+  - provata: favicon.ico https://www.ethos.it/favicon.ico → HTTP Error 403: Forbidden
+- **Expert** (`expert`, `expert.it`)
+  - provata: favicon.ico https://www.expert.it/favicon.ico → HTTP Error 404: Not Found
+- **Furla** (`furla`, `furla.com`)
+  - https://furla.com/: HTTP Error 403: Forbidden
+  - https://www.furla.com/: HTTP Error 403: Forbidden
+  - provata: favicon.ico https://furla.com/favicon.ico → HTTP Error 403: Forbidden
+  - provata: favicon.ico https://www.furla.com/favicon.ico → HTTP Error 403: Forbidden
+- **Goldenpoint** (`goldenpoint`, `goldenpoint.com`)
+  - https://goldenpoint.com/: HTTP Error 403: Forbidden
+  - https://www.goldenpoint.com/: HTTP Error 403: Forbidden
+  - provata: favicon.ico https://goldenpoint.com/favicon.ico → HTTP Error 403: Forbidden
+  - provata: favicon.ico https://www.goldenpoint.com/favicon.ico → HTTP Error 403: Forbidden
+- **H&M** (`hm`, `hm.com`)
+  - https://hm.com/: HTTP Error 403: Forbidden
+  - https://www.hm.com/: HTTP Error 403: Forbidden
+  - provata: favicon.ico https://hm.com/favicon.ico → HTTP Error 403: Forbidden
+  - provata: favicon.ico https://www.hm.com/favicon.ico → HTTP Error 403: Forbidden
+- **Hugo Boss** (`hugoboss`, `hugoboss.com`)
+  - https://hugoboss.com/: HTTP Error 403: Forbidden
+  - https://www.hugoboss.com/: HTTP Error 403: Forbidden
+  - provata: favicon.ico https://hugoboss.com/favicon.ico → HTTP Error 403: Forbidden
+  - provata: favicon.ico https://www.hugoboss.com/favicon.ico → HTTP Error 403: Forbidden
+- **Jeckerson** (`jeckerson`, `jeckerson.com`)
+  - https://jeckerson.com/: HTTP Error 403: Forbidden
+  - https://www.jeckerson.com/: HTTP Error 403: Forbidden
+  - provata: favicon.ico https://jeckerson.com/favicon.ico → HTTP Error 403: Forbidden
+  - provata: favicon.ico https://www.jeckerson.com/favicon.ico → HTTP Error 403: Forbidden
+- **Kiabi** (`kiabi`, `kiabi.it`)
+  - https://kiabi.it/: HTTP Error 403: Forbidden
+  - https://www.kiabi.it/: HTTP Error 403: Forbidden
+  - provata: favicon.ico https://kiabi.it/favicon.ico → HTTP Error 406: Not Acceptable
+  - provata: favicon.ico https://www.kiabi.it/favicon.ico → HTTP Error 406: Not Acceptable
+- **la Feltrinelli** (`feltrinelli`, `lafeltrinelli.it`)
+  - icon del catalogo non usabile: HTTP Error 429: Too Many Requests
+  - https://lafeltrinelli.it/: HTTP Error 429: Too Many Requests
+  - https://www.lafeltrinelli.it/: HTTP Error 429: Too Many Requests
+  - provata: favicon.ico https://lafeltrinelli.it/favicon.ico → HTTP Error 429: Too Many Requests
+  - provata: favicon.ico https://www.lafeltrinelli.it/favicon.ico → HTTP Error 429: Too Many Requests
+- **Marionnaud** (`marionnaud`, `marionnaud.it`)
+  - https://marionnaud.it/: HTTP Error 403: Forbidden
+  - https://www.marionnaud.it/: HTTP Error 403: Forbidden
+  - provata: favicon.ico https://marionnaud.it/favicon.ico → HTTP Error 403: Forbidden
+  - provata: favicon.ico https://www.marionnaud.it/favicon.ico → HTTP Error 403: Forbidden
+- **MAX&Co.** (`maxco`, `maxandco.com`)
+  - https://maxandco.com/: HTTP Error 403: Forbidden
+  - https://www.maxandco.com/: HTTP Error 403: Forbidden
+  - provata: favicon.ico https://maxandco.com/favicon.ico → HTTP Error 403: Forbidden
+  - provata: favicon.ico https://www.maxandco.com/favicon.ico → HTTP Error 403: Forbidden
+- **McDonald's** (`mcdonalds`, `mcdonalds.it`)
+  - https://mcdonalds.it/: HTTP Error 403: Forbidden
+  - https://www.mcdonalds.it/: HTTP Error 403: Forbidden
+  - provata: favicon.ico https://mcdonalds.it/favicon.ico → HTTP Error 403: Forbidden
+  - provata: favicon.ico https://www.mcdonalds.it/favicon.ico → HTTP Error 403: Forbidden
+- **MediaWorld** (`mediaworld`, `mediaworld.it`)
+  - https://mediaworld.it/: HTTP Error 403: Forbidden
+  - https://www.mediaworld.it/: HTTP Error 403: Forbidden
+  - provata: favicon.ico https://mediaworld.it/favicon.ico → HTTP Error 404: Not Found
+  - provata: favicon.ico https://www.mediaworld.it/favicon.ico → HTTP Error 404: Not Found
+- **Metro** (`metro`, `metro.it`)
+  - https://metro.it/: HTTP Error 403: Forbidden
+  - https://www.metro.it/: HTTP Error 403: Forbidden
+  - provata: favicon.ico https://metro.it/favicon.ico → HTTP Error 403: Forbidden
+  - provata: favicon.ico https://www.metro.it/favicon.ico → HTTP Error 403: Forbidden
+- **NaturaSì** (`naturasi`, `naturasi.it`)
+  - https://naturasi.it/: HTTP Error 403: Forbidden
+  - https://www.naturasi.it/: HTTP Error 403: Forbidden
+  - provata: favicon.ico https://naturasi.it/favicon.ico → HTTP Error 403: Forbidden
+  - provata: favicon.ico https://www.naturasi.it/favicon.ico → HTTP Error 403: Forbidden
+- **Nuvolari** (`nuvolari`, `nuvolari.biz`)
+  - https://nuvolari.biz/: <urlopen error timed out>
+  - https://www.nuvolari.biz/: <urlopen error timed out>
+  - provata: favicon.ico https://nuvolari.biz/favicon.ico → <urlopen error timed out>
+  - provata: favicon.ico https://www.nuvolari.biz/favicon.ico → <urlopen error timed out>
+- **OBI** (`obi`, `obi-italia.it`)
+  - https://obi-italia.it/: HTTP Error 404: Not Found
+  - https://www.obi-italia.it/: HTTP Error 404: Not Found
+  - provata: favicon.ico https://obi-italia.it/favicon.ico → HTTP Error 404: Not Found
+  - provata: favicon.ico https://www.obi-italia.it/favicon.ico → HTTP Error 404: Not Found
+- **Okaidi** (`okaidi`, `okaidi.it`)
+  - https://okaidi.it/: HTTP Error 403: Forbidden
+  - https://www.okaidi.it/: HTTP Error 403: Forbidden
+  - provata: favicon.ico https://okaidi.it/favicon.ico → HTTP Error 403: Forbidden
+  - provata: favicon.ico https://www.okaidi.it/favicon.ico → HTTP Error 403: Forbidden
+- **Pennyblack** (`pennyblack`, `pennyblack.com`)
+  - https://pennyblack.com/: HTTP Error 403: Forbidden
+  - https://www.pennyblack.com/: HTTP Error 403: Forbidden
+  - provata: favicon.ico https://pennyblack.com/favicon.ico → HTTP Error 403: Forbidden
+  - provata: favicon.ico https://www.pennyblack.com/favicon.ico → HTTP Error 403: Forbidden
+- **Pinalli** (`pinalli`, `pinalli.it`)
+  - https://pinalli.it/: HTTP Error 403: Forbidden
+  - https://www.pinalli.it/: HTTP Error 403: Forbidden
+  - provata: favicon.ico https://pinalli.it/favicon.ico → HTTP Error 403: Forbidden
+  - provata: favicon.ico https://www.pinalli.it/favicon.ico → HTTP Error 403: Forbidden
+- **PittaRosso** (`pittarosso`, `pittarosso.com`)
+  - https://pittarosso.com/: HTTP Error 429: Too Many Requests
+  - https://www.pittarosso.com/: HTTP Error 429: Too Many Requests
+  - provata: favicon.ico https://pittarosso.com/favicon.ico → HTTP Error 429: Too Many Requests
+  - provata: favicon.ico https://www.pittarosso.com/favicon.ico → HTTP Error 429: Too Many Requests
+- **Rinascente** (`rinascente`, `rinascente.it`)
+  - https://rinascente.it/: HTTP Error 403: Forbidden
+  - https://www.rinascente.it/: HTTP Error 403: Forbidden
+  - provata: favicon.ico https://rinascente.it/favicon.ico → HTTP Error 403: Forbidden
+  - provata: favicon.ico https://www.rinascente.it/favicon.ico → HTTP Error 403: Forbidden
+- **Rossopomodoro** (`rossopomodoro`, `rossopomodoro.it`)
+  - https://rossopomodoro.it/: HTTP Error 403: Forbidden
+  - https://www.rossopomodoro.it/: HTTP Error 403: Forbidden
+  - provata: favicon.ico https://rossopomodoro.it/favicon.ico → HTTP Error 403: Forbidden
+  - provata: favicon.ico https://www.rossopomodoro.it/favicon.ico → HTTP Error 403: Forbidden
+- **Salmoiraghi & Viganò** (`salmoiraghi`, `salmoiraghievigano.it`)
+  - icon del catalogo non usabile: HTTP Error 403: Forbidden
+  - https://salmoiraghievigano.it/: HTTP Error 403: Forbidden
+  - https://www.salmoiraghievigano.it/: HTTP Error 403: Forbidden
+  - provata: favicon.ico https://salmoiraghievigano.it/favicon.ico → HTTP Error 403: Forbidden
+  - provata: favicon.ico https://www.salmoiraghievigano.it/favicon.ico → HTTP Error 403: Forbidden
+- **Scarpe&Scarpe** (`scarpescarpe`, `scarpescarpe.it`)
+  - https://scarpescarpe.it/: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostn
+  - https://www.scarpescarpe.it/: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unabl
+  - provata: favicon.ico https://scarpescarpe.it/favicon.ico → <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostn
+  - provata: favicon.ico https://www.scarpescarpe.it/favicon.ico → <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unabl
+- **Sephora** (`sephora`, `sephora.it`)
+  - icon del catalogo non usabile: HTTP Error 403: Forbidden
+  - https://sephora.it/: HTTP Error 403: Forbidden
+  - https://www.sephora.it/: HTTP Error 403: Forbidden
+  - provata: favicon.ico https://sephora.it/favicon.ico → HTTP Error 403: Forbidden
+  - provata: favicon.ico https://www.sephora.it/favicon.ico → HTTP Error 403: Forbidden
+- **Sportler** (`sportler`, `sportler.com`)
+  - https://sportler.com/: HTTP Error 403: Forbidden
+  - https://www.sportler.com/: HTTP Error 403: Forbidden
+  - provata: favicon.ico https://sportler.com/favicon.ico → HTTP Error 403: Forbidden
+  - provata: favicon.ico https://www.sportler.com/favicon.ico → HTTP Error 403: Forbidden
+- **Swarovski** (`swarovski`, `swarovski.com`)
+  - https://swarovski.com/: HTTP Error 403: Forbidden
+  - https://www.swarovski.com/: HTTP Error 403: Forbidden
+  - provata: favicon.ico https://swarovski.com/favicon.ico → HTTP Error 403: Forbidden
+  - provata: favicon.ico https://www.swarovski.com/favicon.ico → HTTP Error 403: Forbidden
+- **Tally Weijl** (`tallyweijl`, `tally-weijl.com`)
+  - https://tally-weijl.com/: HTTP Error 403: Forbidden
+  - https://www.tally-weijl.com/: HTTP Error 403: Forbidden
+  - provata: favicon.ico https://tally-weijl.com/favicon.ico → HTTP Error 403: Forbidden
+  - provata: favicon.ico https://www.tally-weijl.com/favicon.ico → HTTP Error 403: Forbidden
+- **Tamoil** (`tamoil`, `tamoil.it`)
+  - https://tamoil.it/: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unabl
+  - https://www.tamoil.it/: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unabl
+  - provata: favicon.ico https://tamoil.it/favicon.ico → <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unabl
+  - provata: favicon.ico https://www.tamoil.it/favicon.ico → <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unabl
+- **Tecnomat** (`tecnomat`, `tecnomat.it`)
+  - https://tecnomat.it/: HTTP Error 403: Forbidden
+  - https://www.tecnomat.it/: HTTP Error 403: Forbidden
+  - provata: favicon.ico https://tecnomat.it/favicon.ico → HTTP Error 404: Not Found
+  - provata: favicon.ico https://www.tecnomat.it/favicon.ico → HTTP Error 404: Not Found
+- **Tigros** (`tigros`, `tigros.it`)
+  - https://tigros.it/: HTTP Error 403: Forbidden
+  - https://www.tigros.it/: HTTP Error 403: Forbidden
+  - provata: favicon.ico https://tigros.it/favicon.ico → HTTP Error 403: Forbidden
+  - provata: favicon.ico https://www.tigros.it/favicon.ico → HTTP Error 403: Forbidden
+- **Timberland** (`timberland`, `timberland.it`)
+  - https://timberland.it/: HTTP Error 403: Forbidden
+  - https://www.timberland.it/: HTTP Error 403: Forbidden
+  - provata: favicon.ico https://timberland.it/favicon.ico → HTTP Error 403: Forbidden
+  - provata: favicon.ico https://www.timberland.it/favicon.ico → HTTP Error 403: Forbidden
+- **Tommy Hilfiger** (`tommyhilfiger`, `tommy.com`)
+  - https://tommy.com/: HTTP Error 403: Forbidden
+  - https://www.tommy.com/: HTTP Error 403: Forbidden
+  - provata: favicon.ico https://tommy.com/favicon.ico → HTTP Error 403: Forbidden
+  - provata: favicon.ico https://www.tommy.com/favicon.ico → HTTP Error 403: Forbidden
+- **Trony** (`trony`, `trony.it`)
+  - https://trony.it/: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unabl
+  - https://www.trony.it/: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unabl
+  - provata: favicon.ico https://trony.it/favicon.ico → <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unabl
+  - provata: favicon.ico https://www.trony.it/favicon.ico → <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unabl
+- **UCI Cinemas** (`uci`, `ucicinemas.it`)
+  - https://ucicinemas.it/: HTTP Error 403: Forbidden
+  - https://www.ucicinemas.it/: HTTP Error 403: Forbidden
+  - provata: favicon.ico https://ucicinemas.it/favicon.ico → HTTP Error 403: Forbidden
+  - provata: favicon.ico https://www.ucicinemas.it/favicon.ico → HTTP Error 403: Forbidden
+- **Unes** (`unes`, `unes.it`)
+  - provata: favicon.ico https://www.unes.it/favicon.ico → cannot identify image file <_io.BytesIO object at 0x7f5228888ae0>
+  - possibile logo: og:image: https://www.unes.it/media_1aa584ffaf783bd199d1a10be0f64ecf91a0cccd8.png?width=1200&#x26;format=pjpg&#x26;optimize=medium — 1200×1200
+- **Zara** (`zara`, `zara.com`)
+  - https://zara.com/: HTTP Error 403: Forbidden
+  - https://www.zara.com/: HTTP Error 403: Forbidden
+  - provata: favicon.ico https://zara.com/favicon.ico → HTTP Error 403: Forbidden
+  - provata: favicon.ico https://www.zara.com/favicon.ico → HTTP Error 403: Forbidden
+
+## Icona tra 32 e 95 px: nella lista (~57 dp, 150–170 px sul telefono) si vede sfocata (25)
+
+- **Bricofer** (`bricofer`, `bricofer.it`): link icon 32×32 https://www.bricofer.it/media/favicon/websites/1/favicon-32x32.png
+  - provata: link icon https://www.bricofer.it/media/favicon/websites/1/favicon-32x32.png → 32×32
+- **Calliope** (`calliope`, `calliope.style`): icon del catalogo 512×63 https://www.calliope.style/cdn/shop/files/logo_afc7070f-1bb8-496c-9c14-17c963ec0bb7.svg?v=1743778607&width=512&format=png
+- **Carpisa** (`carpisa`, `carpisa.it`): icon del catalogo 248×43 https://www.carpisa.it/cdn/shop/files/logo.png?v=1753195172
+- **Crai** (`crai`, `crai.it`): icon del catalogo 184×58 https://crai.it/_next/static/media/logo-2025.56672a8b.png
+- **Decathlon** (`decathlon`, `decathlon.it`): favicon.ico 32×32 https://decathlon.it/favicon.ico
+  - https://decathlon.it/: HTTP Error 403: Forbidden
+  - provata: favicon.ico https://decathlon.it/favicon.ico → 32×32
+- **Decò** (`deco`, `supermercatideco.it`): link icon 32×32 https://supermercatideco.it/public/favicon.png
+  - provata: link icon https://supermercatideco.it/public/favicon.png → 32×32
+- **Deichmann** (`deichmann`, `deichmann.com`): link icon 48×48 https://www.deichmann.com/favicon.ico
+  - provata: link icon https://www.deichmann.com/favicon.ico → 48×48
+- **Elena Mirò** (`elenamiro`, `elenamiro.com`): link icon 32×32 https://www.elenamiro.com/on/demandware.static/Sites-elenamiro_global-Site/-/default/dw21f2af13/images/favicon-32.png
+  - provata: link icon https://www.elenamiro.com/on/demandware.static/Sites-elenamiro_global-Site/-/default/dw21f2af13/images/favicon-32.png → 32×32
+- **Fiorella Rubino** (`fiorellarubino`, `fiorellarubino.com`): link icon 32×32 https://www.fiorellarubino.com/on/demandware.static/Sites-fiorellarubino_global-Site/-/default/dw3ec2633a/images/favicon-32.png
+  - provata: link icon https://www.fiorellarubino.com/on/demandware.static/Sites-fiorellarubino_global-Site/-/default/dw3ec2633a/images/favicon-32.png → 32×32
+- **Idea Bellezza** (`ideabellezza`, `ideabellezza.it`): link icon 89×89 https://www.ideabellezza.it/favicon.ico
+  - provata: link icon https://www.ideabellezza.it/favicon.ico → 89×89
+- **LEGO Store** (`lego`, `lego.com`): favicon.ico 48×48 https://lego.com/favicon.ico
+  - https://lego.com/: HTTP Error 403: Forbidden
+  - provata: favicon.ico https://lego.com/favicon.ico → 48×48
+- **Leroy Merlin** (`leroymerlin`, `leroymerlin.it`): favicon.ico 48×48 https://leroymerlin.it/favicon.ico
+  - https://leroymerlin.it/: HTTP Error 403: Forbidden
+  - provata: favicon.ico https://leroymerlin.it/favicon.ico → 48×48
+- **Motivi** (`motivi`, `motivi.com`): icon del catalogo 441×86 https://www.motivi.com/on/demandware.static/Sites-motivi_global-Site/-/default/dwf630996b/images/logo-pinned.png
+- **Pam** (`pam`, `pampanorama.it`): link icon 48×48 https://www.pampanorama.it/favicon.ico
+  - provata: apple-touch-icon https://www.pampanorama.it/icon-180x180.png → HTTP Error 404: Not Found
+  - provata: apple-touch-icon https://www.pampanorama.it/icon-167x167.png → HTTP Error 404: Not Found
+  - provata: apple-touch-icon https://www.pampanorama.it/icon-152x152.png → HTTP Error 404: Not Found
+  - provata: apple-touch-icon https://www.pampanorama.it/icon-120x120.png → HTTP Error 404: Not Found
+  - provata: link icon https://www.pampanorama.it/favicon.ico → 48×48
+- **Pan** (`pan`, `supermercatipan.it`): link icon 32×32 https://www.supermercatipan.it/icon/favicon.png
+  - provata: link icon https://www.supermercatipan.it/icon/favicon.png → 32×32
+- **Pandora** (`pandora`, `pandora.net`): favicon.ico 48×48 https://pandora.net/favicon.ico
+  - https://pandora.net/: HTTP Error 403: Forbidden
+  - provata: favicon.ico https://pandora.net/favicon.ico → 48×48
+- **Pompea** (`pompea`, `pompea.com`): icon del catalogo 186×48 https://www.pompea.com/cdn/shop/files/logo.png
+- **Primigi** (`primigi`, `primigi.it`): apple-touch-icon 55×55 https://www.primigi.it/wp-content/uploads/2024/10/favico.jpg
+  - provata: apple-touch-icon https://www.primigi.it/wp-content/uploads/2024/10/favico.jpg → 55×55
+- **Sandro Ferrone** (`sandroferrone`, `sandroferrone.it`): favicon.ico 32×32 https://sandroferrone.it/favicon.ico
+  - https://sandroferrone.it/: HTTP Error 403: Forbidden
+  - provata: favicon.ico https://sandroferrone.it/favicon.ico → 32×32
+- **Sigma** (`sigma`, `supersigma.com`): favicon.ico 32×32 https://supersigma.com/favicon.ico
+  - https://supersigma.com/: HTTP Error 403: Forbidden
+  - provata: favicon.ico https://supersigma.com/favicon.ico → 32×32
+- **Signorvino** (`signorvino`, `signorvino.com`): link icon 64×64 https://www.signorvino.com/on/demandware.static/Sites-signorvino-eu-Site/-/default/dw91ec619d/images/favicon.ico
+  - https://signorvino.com/: <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ss
+  - provata: favicon.ico https://signorvino.com/favicon.ico → <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ss
+  - provata: link icon https://www.signorvino.com/on/demandware.static/Sites-signorvino-eu-Site/-/default/dw91ec619d/images/favicon.ico → 64×64
+- **Sisley** (`sisley`, `sisley.com`): apple-touch-icon 48×48 https://it.sisley.com/cdn/shop/files/sisley-favicon.png?v=1773130280&width=180
+  - **https://sisley.com/ reindirizza a https://it.sisley.com/**
+  - **icona presa da un altro dominio: https://it.sisley.com/cdn/shop/files/sisley-favicon.png?v=1773130280&width=180**
+  - provata: apple-touch-icon https://it.sisley.com/cdn/shop/files/sisley-favicon.png?v=1773130280&width=180 → 48×48
+- **Sorelle Ramonda** (`sorelleramonda`, `sorelleramonda.com`): link icon 84×84 https://www.sorelleramonda.com/media/favicon/default/sr-apple-touch-icon.png
+  - provata: link icon https://www.sorelleramonda.com/media/favicon/default/sr-apple-touch-icon.png → 84×84
+- **Thun** (`thun`, `thun.com`): link icon 64×64 https://www.thun.com/media/favicon/default/favicon-thun.png
+  - provata: link icon https://www.thun.com/media/favicon/default/favicon-thun.png → 64×64
+- **Yamamay** (`yamamay`, `yamamay.com`): icon del catalogo 512×76 https://www.yamamay.com/cdn/shop/files/yamamay.svg?v=1767878185&width=512&format=png
+
+## Icona di almeno 96 px (138)
+
+- **A&O** (`aeo`, `aeo.it`): link icon 255×255 https://www.aeo.it/icon/favicon.png
+- **Action** (`action`, `action.com`): manifest 195×195 https://www.action.com/favicons/opera-speed-dial-195x195.png
+- **Aldi** (`aldi`, `aldi.it`): icon del catalogo 180×180 https://www.aldi.it/apple-touch-icon.png
+- **Alphega Farmacia** (`alphega`, `alphega-farmacia.it`): icon del catalogo 256×256 https://www.alphega-farmacia.it/wp-content/uploads/2022/09/Logo-Alphega.svg
+- **Arcaplanet** (`arcaplanet`, `arcaplanet.it`): manifest 512×512 https://www.arcaplanet.it/icons/icon-512x512.png?v=0c9de34329630d4d23a8bb3524dc702f
+- **ARD Discount** (`arddiscount`, `arddiscount.it`): link icon 500×500 https://www.arddiscount.it/assets/images/favicon.png
+- **Autogrill** (`autogrill`, `autogrill.it`): apple-touch-icon 180×180 https://www.autogrill.it/wp-content/themes/autogrill/dist/images/favicons/apple-touch-icon.png
+- **Benetton** (`benetton`, `benetton.com`): icon del catalogo 512×173 https://world.benetton.com/cdn/shop/files/benetton_logo_primary.svg?v=1772541710&width=512&format=png
+- **Bimbostore** (`bimbostore`, `bimbostore.com`): apple-touch-icon 300×300 https://media.bimbo.prenatal-services.com/2019/06/dc01f340-cropped-682ae048-bimbo-favicon-removebg-300x300.png
+  - **icona presa da un altro dominio: https://media.bimbo.prenatal-services.com/2019/06/dc01f340-cropped-682ae048-bimbo-favicon-removebg-300x300.png**
+- **Bofrost** (`bofrost`, `bofrost.it`): apple-touch-icon 196×196 https://www.bofrost.it/on/demandware.static/Sites-bofrost-it-Site/-/default/dw5cc057e9/images/favicons/apple-touch-icon.png
+- **Boggi Milano** (`boggi`, `boggi.com`): favicon.ico 193×194 https://boggi.com/favicon.ico
+  - https://boggi.com/: HTTP Error 403: Forbidden
+- **bonprix** (`bonprix`, `bonprix.it`): apple-touch-icon 180×180 https://www.bonprix.it/resources/images/layouts/default/apple-touch-icon.png
+- **Boots** (`boots`, `boots.it`): icon del catalogo 300×300 https://www.boots.it/wp-content/uploads/2025/09/Logo-Boots-300x300.png
+- **Bottega Verde** (`bottegaverde`, `bottegaverde.it`): apple-touch-icon 180×180 https://www.bottegaverde.com/on/demandware.static/Sites-bv_row-Site/-/default/dw40f845ea/favicons/apple-touch-icon.png
+  - **https://bottegaverde.it/ reindirizza a https://www.bottegaverde.com/en/**
+  - **icona presa da un altro dominio: https://www.bottegaverde.com/on/demandware.static/Sites-bv_row-Site/-/default/dw40f845ea/favicons/apple-touch-icon.png**
+- **Brico OK** (`bricook`, `bricook.it`): favicon.ico 256×256 https://bricook.it/favicon.ico
+- **Burger King** (`burgerking`, `burgerking.it`): link icon 150×150 https://www.burgerking.it/assets/images/bk_favicon.ico?v=1709305347
+- **Caddy's** (`caddys`, `caddys.it`): link icon 196×196 https://www.caddys.it/on/demandware.static/Sites-Caddys-Site/-/default/dw79d04297/images/favicons/favicon-196x196.png
+- **Cadoro** (`cadoro`, `cadoro.it`): manifest 192×192 https://www.cadoro.it/android-icon-192x192.png
+- **CafèNoir** (`cafenoir`, `cafenoir.it`): link icon 96×96 https://www.cafenoir.it/media/favicon/default/favicon.png
+- **Calzedonia** (`calzedonia`, `calzedonia.com`): icon del catalogo 256×256 https://www.calzedonia.com/on/demandware.static/-/Library-Sites-CalzedoniaContentLibrary/en_US/Calzedonia_logo.svg
+- **Camomilla Italia** (`camomilla`, `camomillaitalia.com`): apple-touch-icon 180×180 https://www.camomillaitalia.com/on/demandware.static/Sites-IT-Site/-/default/dw6d45576d/images/favicons/apple-touch-icon.png
+- **Casabalò** (`casabalo`, `casabalo.com`): apple-touch-icon 180×180 https://casabalo.com/wp-content/uploads/2021/10/cropped-Logo_casa_512x512-180x180.png
+- **Chef Express** (`chefexpress`, `chefexpress.it`): apple-touch-icon 180×180 https://www.chefexpress.it/wp-content/themes/chefexpress/apple-touch-icon.png?v=GvmYO2navN
+- **Cisalfa Sport** (`cisalfa`, `cisalfasport.it`): manifest 512×512 https://www.cisalfasport.it/on/demandware.static/Sites-Cisalfa-Site/-/default/dwe36300f0/images/pwa/pwa-512.png
+- **Città del sole** (`cittadelsole`, `cittadelsole.it`): apple-touch-icon 180×180 https://www.cittadelsole.it/img/favicon/apple-icon-180x180.png
+- **CMP** (`cmp`, `cmpsport.com`): icon del catalogo 256×256 https://www.cmpsport.com/static/frontend/Cmp/infoCommerce/en_US/images/logo-cmp.svg
+- **Coin** (`coin`, `coin.it`): apple-touch-icon 181×180 https://www.coin.it/on/demandware.static/Sites-coin_eu-Site/-/default/dwe1601f53/favicons/apple-touch-icon.png
+- **Computer Discount** (`computerdiscount`, `computerdiscount.it`): apple-touch-icon 300×300 https://www.computerdiscount.it/wp-content/uploads/favicon-300x300.jpg
+- **Conad** (`conad`, `conad.it`): manifest 512×512 https://www.conad.it/etc.clientlibs/conad-corporate/clientlibs/clientlib-site/resources/corporate/favicons/android-chrome-512x512.png
+- **Conbipel** (`conbipel`, `conbipel.com`): apple-touch-icon 180×180 https://www.conbipel.com/cdn/shop/files/favicon-196x196_1.png?crop=center&height=180&v=1704603806&width=180
+- **Contè Supermercati** (`conte`, `contesupermercati.it`): link icon 1254×1254 https://www.contesupermercati.it/sito/img/favicon.png
+  - https://contesupermercati.it/: <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ss
+- **Croff** (`croff`, `croff.it`): apple-touch-icon 256×256 https://www.croff.it/on/demandware.static/Sites-croff-Site/-/default/dw710c6920/favicons/apple-touch-icon.png
+- **CTS Supermercati** (`cts`, `ctssupermercati.it`): icon del catalogo 350×100 https://www.ctssupermercati.it/wp-content/uploads/2022/01/cts_logo_350x100.png
+- **Dan John** (`danjohn`, `danjohn.com`): icon del catalogo 512×115 https://danjohn.com/cdn/shop/files/LogoNero-ezgif.com-gif-maker.svg?v=1778656591&width=512&format=png
+- **Deborah Milano** (`deborahmilano`, `deborahmilano.com`): apple-touch-icon 180×180 https://deborahmilano.com/wp-content/uploads/2026/09/cropped-favicon_deborahmilano_com_48x48-180x180.png
+- **Determarket** (`determarket`, `determarket.it`): apple-touch-icon 180×180 https://www.determarket.it/wp-content/uploads/2021/11/cropped-favicon-180x180.png
+- **Dok** (`dok`, `supermercatidok.it`): icon del catalogo 174×145 https://www.supermercatidok.it/wp-content/uploads/2023/08/logo_supermercati_dok.png
+- **Dorabella** (`dorabella`, `dorabella.com`): icon del catalogo 256×256 https://dorabella.com/cdn/shop/files/Favicon.png?width=256
+- **Dpiù** (`dpiu`, `d-piu.com`): icon del catalogo 152×152 https://www.d-piu.com/wp-content/uploads/2019/06/apple-icon-152x152.png
+- **Eataly** (`eataly`, `eataly.it`): link icon 152×152 https://www.eataly.it/mobify/bundle/584/client/favicon.ico
+  - https://eataly.it/: HTTP Error 403: Forbidden
+- **EMI Supermercati** (`emi`, `emisupermercati.it`): link icon 255×255 https://www.emisupermercati.it/icon/favicon.png
+- **Emmezeta Moda** (`emmezetamoda`, `emmezetamoda.it`): apple-touch-icon 180×180 https://www.emmezetamoda.it/wp-content/uploads/2024/04/cropped-favicon-180x180.png
+- **Enilive** (`enilive`, `enilive.it`): apple-touch-icon 181×180 https://www.enilive.it/sfsites/c/cms/delivery/media/MCBFODVCXL2RCHLDESSJC6KC2FUA?width=180&height=180
+- **Esselunga** (`esselunga`, `esselunga.it`): icon del catalogo 256×256 https://www.esselunga.it/media/icons/LOGO%20ESSE.svg
+- **Euronics** (`euronics`, `euronics.it`): manifest 192×192 https://www.euronics.it/on/demandware.static/Sites-euronics-Site/-/default/dwbdc490ae/images/favicons/android-icon-192x192.png
+  - https://euronics.it/: <urlopen error timed out>
+- **Europam** (`europam`, `europam.it`): apple-touch-icon 300×300 https://europam.it/wp-content/uploads/2020/04/cropped-europam_icon-300x300.png
+- **Eurospesa** (`eurospesa`, `eurospesa.it`): apple-touch-icon 180×180 https://www.eurospesa.it/wp-content/themes/eurospesa/assets/images/favicon/apple-touch-icon.png
+- **Eurospin** (`eurospin`, `eurospin.it`): manifest 512×512 https://www.eurospin.com/etc.clientlibs/eurospin/clientlibs/clientlib-site/resources/images/favicon/web-app-manifest-512x512.png
+  - **https://eurospin.it/ reindirizza a https://www.eurospin.com/it-it/**
+  - **icona presa da un altro dominio: https://www.eurospin.com/etc.clientlibs/eurospin/clientlibs/clientlib-site/resources/images/favicon/web-app-manifest-512x512.png**
+- **Famila** (`famila`, `famila.it`): link icon 255×255 https://www.famila.it/icon/favicon.png
+- **Flying Tiger Copenhagen** (`flyingtiger`, `flyingtiger.com`): icon del catalogo 514×139 https://flyingtiger.com/cdn/shop/files/logo.svg?v=1676482359&width=512&format=png
+- **Foot Locker** (`footlocker`, `footlocker.it`): manifest 512×512 https://www.footlocker.it/images/FLEU/icon-512.png
+- **Geox** (`geox`, `geox.com`): apple-touch-icon 180×180 https://www.geox.com/on/demandware.static/Sites-xcom-nausa-Site/-/default/dwe89dd689/images/favicons/apple-icon-180x180.png
+- **Giocheria** (`giocheria`, `giocheria.it`): apple-touch-icon 180×180 https://giocheria.it/wp-content/uploads/2020/10/cropped-favicon_giocheria-180x180.png
+- **Giorgelle** (`giorgelle`, `giorgelle.it`): icon del catalogo 1012×272 https://giorgelle.it/__l5e/assets-v1/b6c3acf2-7be2-410c-9e2a-0960ed3d84e2/giorgelle-logo.png
+- **Grancasa** (`grancasa`, `grancasa.it`): apple-touch-icon 180×180 https://www.grancasa.it/wp-content/uploads/2024/11/cropped-Favicon_512x512_2-180x180.png
+- **GrandVision** (`grandvision`, `grandvision.it`): apple-touch-icon 180×180 https://www.grandvision.it/favicon/apple-touch-icon.png
+- **Happy Casa** (`happycasa`, `happycasastore.it`): icon del catalogo 600×156 https://shop.happycasastore.it/cdn/shop/files/Logo_HCS_e2df2425-5747-4fbc-bedc-6c6f4897f312.jpg?v=1622541066
+- **Idromarket** (`idromarket`, `idromarket.eu`): icon del catalogo 512×512 https://www.idromarket.eu/android-chrome-512x512.png
+- **IKEA** (`ikea`, `ikea.com`): icon del catalogo 256×256 https://www.ikea.com/global/assets/logos/brand/ikea.svg
+- **Il Castoro Supermercati** (`castoro`, `ilcastorosupermercati.it`): apple-touch-icon 180×180 https://ilcastorosupermercati.it/wp-content/uploads/2021/11/cropped-favicon_0512x0512-180x180.png
+- **Il Gigante** (`ilgigante`, `ilgigante.net`): apple-touch-icon 180×180 https://ilgigante.net/wp-content/uploads/2020/03/cropped-favicon-180x180.png
+- **Intersport** (`intersport`, `intersport.it`): icon del catalogo 256×256 https://www.intersport.it/cdn/shop/files/medium-icon.svg?format=png&width=256
+- **Io Bimbo** (`iobimbo`, `iobimbo.it`): apple-touch-icon 180×180 https://iobimbo.it/cdn/shop/files/io-bimbo-favicon.jpg?crop=center&height=180&v=1770655880&width=180
+- **IP** (`ip`, `italianapetroli.it`): apple-touch-icon 180×180 https://www.italianapetroli.it/wp-content/uploads/2026/05/cropped-IP_quadrato-180x180.png
+- **Iperal** (`iperal`, `iperal.it`): apple-touch-icon 1024×877 https://iperal-cdn.azureedge.net/wp-content/uploads/2023/04/favicon-iperall-1.png?x86511
+  - **icona presa da un altro dominio: https://iperal-cdn.azureedge.net/wp-content/uploads/2023/04/favicon-iperall-1.png?x86511**
+- **IperTriscount** (`ipertriscount`, `ipertriscount.it`): apple-touch-icon 180×180 https://ipertriscount.it/images/ikp-icons/apple-touch-icon-180x180.png
+- **Italmark** (`italmark`, `italmark.it`): manifest 192×192 https://www.italmark.it/android-icon-192x192.png
+- **Jean Louis David** (`jeanlouisdavid`, `jeanlouisdavid.it`): apple-touch-icon 180×180 https://www.jeanlouisdavid.it/app/themes/jld/dist/images/favicons/apple-icon-180x180.png
+- **JYSK** (`jysk`, `jysk.it`): apple-touch-icon 192×192 https://jysk.it/apple-touch-icon.png
+- **Kasanova** (`kasanova`, `kasanova.com`): icon del catalogo 256×256 https://www.kasanova.com/static/frontend/Alpenite/kasanova/default/images/svg/sprite/logo.svg
+- **KIKO Milano** (`kiko`, `kikocosmetics.com`): icon del catalogo 512×177 https://us.kikocosmetics.com/cdn/shop/files/KikoLogo.svg?v=1780326098&width=512&format=png
+- **L'Erbolario** (`erbolario`, `erbolario.com`): apple-touch-icon 180×180 https://www.erbolario.com/cdn/shop/files/favicon-erbolario.png?v=1739870002&width=180
+- **L'Isola dei Tesori** (`isoladeitesori`, `isoladeitesori.it`): apple-touch-icon 180×180 https://www.isoladeitesori.it/on/demandware.static/Sites-idt-it-Site/-/default/dw1f78754b/images/favicons/apple-touch-icon.png
+- **La Piadineria** (`lapiadineria`, `lapiadineria.com`): link icon 512×512 https://lapiadineria.com/assets/img/favicon/android-chrome-512x512.png?v=1697797332
+- **Librerie Coop** (`libreriecoop`, `librerie.coop`): apple-touch-icon 192×192 https://www.librerie.coop/static/themes/libreriecoop/images/favicon/apple-touch-icon.png
+- **Lidl** (`lidl`, `lidl.it`): manifest 512×512 https://www.lidl.it/cdn/assets/logos/1.0.1/android-chrome-512x512.png
+- **Lindt** (`lindt`, `lindt.it`): link icon 233×234 https://www.lindt.it/media/favicon/websites/56/eShop_Favicon_1.png
+- **Liu Jo** (`liujo`, `liujo.com`): apple-touch-icon 180×180 https://www.liujo.com/on/demandware.static/-/Library-Sites-LiuJoSharedLibrary/default/dwfa52bee2/favicons/LJ-apple-touch-icon.png
+- **Luisa Spagnoli** (`luisaspagnoli`, `luisaspagnoli.com`): link icon 96×96 https://www.luisaspagnoli.com/on/demandware.static/Sites-luisaspagnoli-na-Site/-/default/dw1f0a31dc/images/favicon-96x96.png
+- **MA Supermercati** (`masupermercati`, `masupermercati.it`): apple-touch-icon 180×180 https://www.masupermercati.it/wp-content/uploads/2026/01/cropped-LOGO-MA-1x1-1-1-180x180.png
+- **Maury's** (`maurys`, `maurys.it`): apple-touch-icon 180×180 https://maurys.it/images/browser-icons/apple-touch-icon-180x180.png
+- **MD** (`md`, `mdspa.it`): apple-touch-icon 180×180 https://www.mdspa.it/wp-content/uploads/cropped-logo-favicon-180x180.png
+- **Mercatò** (`mercato`, `mymercato.it`): link icon 240×240 https://www.mymercato.it/icon/favicon.png
+- **Nashi Argan** (`nashiargan`, `nashiargan.com`): apple-touch-icon 180×180 https://nashiargan.com/wp-content/uploads/sites/2/2023/09/cropped-Logo-Nashi-Argan-180x180.webp
+- **NAU!** (`nau`, `nau.it`): link icon 166×209 https://www.nau.it/media/favicon/websites/1/new-favicon2.ico
+- **NKD** (`nkd`, `nkd.com`): apple-touch-icon 180×180 https://www.nkd.com/static/version1797364443/frontend/Creativestyle/theme-nkd/de_DE/Magento_Theme/apple-touch-icon.png
+- **Nuna Lie** (`nunalie`, `nunalie.it`): icon del catalogo 180×180 https://nunalie.it/cdn/shop/files/Favicon-Nunalie.png?v=1647014345&width=256
+- **O bag** (`obag`, `obag.it`): apple-touch-icon 180×180 https://www.obag.it/cdn/shop/files/favicon.png?v=1782398920&width=180
+- **Oasi Tigre** (`oasitigre`, `oasitigre.it`): apple-touch-icon 512×512 https://oasitigre.it/etc.clientlibs/oasitigre/clientlibs-ot/clientlib-site/resources/images/icons/apple-touch-icon.png
+- **Old Wild West** (`oldwildwest`, `oldwildwest.it`): manifest 512×512 https://www.oldwildwest.it/hyve/image/5b94f9b2-7f01-48c1-ade4-b5c5896b75b8/web/512/512?resizeMode=Contain&format=Png&code=ULvLAHuCbXhaVvXlCDmlyU57DzvTomccPGmwGxCCwKs=
+- **Oltre** (`oltre`, `oltre.com`): icon del catalogo 521×191 https://www.oltre.com/on/demandware.static/Sites-oltre_global-Site/-/default/dw3338b8a1/images/logo-pinned.png
+- **Opportunity** (`opportunity`, `opportunityitalia.it`): icon del catalogo 500×154 https://opportunityitalia.it/wp-content/uploads/2025/03/opportunity-logo-sitoweb.png
+- **OVS** (`ovs`, `ovs.it`): apple-touch-icon 180×180 https://www.ovs.it/on/demandware.static/Sites-ovs-Site/-/default/dwd9b7db44/favicons/apple-touch-icon.png
+- **Paul & Shark** (`paulshark`, `paulandshark.com`): apple-touch-icon 180×180 https://www.paulandshark.com/on/demandware.static/Sites-PS_US-Site/-/default/dwe214a484/images/favicons/apple-icon-180x180.png
+- **PAYBACK** (`payback`, `payback.it`): link icon 168×172 https://images.payback.it/static/img/payback/favicons/favicon.ico
+  - **icona presa da un altro dominio: https://images.payback.it/static/img/payback/favicons/favicon.ico**
+- **Penny** (`penny`, `penny.it`): icon del catalogo 256×256 https://www.penny.it/tenant/logo.svg
+- **Pepco** (`pepco`, `pepco.it`): link icon 256×256 https://pepco.it/favicon.ico
+- **Petit Bateau** (`petitbateau`, `petit-bateau.it`): manifest 256×256 https://www.petit-bateau.it/on/demandware.static/Sites-PB_IT-Site/-/default/dwe6aa1ebc/images/favicon/android-chrome-256x256.png
+  - https://petit-bateau.it/: <urlopen error [SSL: SSLV3_ALERT_HANDSHAKE_FAILURE] ssl/tls alert handshake fail
+- **Pewex** (`pewex`, `pewex-supermercati.it`): apple-touch-icon 180×180 https://pewex-supermercati.it/images/ui/browser/favicon-pewex-180.png
+- **Piazza Italia** (`piazzaitalia`, `piazzaitalia.it`): icon del catalogo 256×256 https://www.piazzaitalia.it/favicon.svg
+- **Pittarello** (`pittarello`, `pittarello.com`): icon del catalogo 256×256 https://www.pittarello.com/cdn/shop/files/logo-favicon.svg?v=1721131999&width=256&format=png
+- **Pizzium** (`pizzium`, `pizzium.com`): apple-touch-icon 300×300 https://pizzium.com/wp-content/uploads/2021/12/favicon-pizzium-300x300.png
+- **Poke House** (`pokehouse`, `poke-house.com`): apple-touch-icon 180×180 https://poke-house.com/wp-content/uploads/2026/10/cropped-Typemonogram-colorpink-sizexs-180x180.png
+- **Primadonna** (`primadonna`, `primadonnacollection.com`): apple-touch-icon 180×180 https://www.primadonnacollection.com/on/demandware.static/Sites-primadonna-Site/-/default/dw66875419/images/favicons/pd-favicon-180x180.png
+- **Prix** (`prix`, `prixquality.com`): manifest 512×512 https://www.prixquality.com/assets/icons/android-chrome-512x512.png
+- **Promod** (`promod`, `promod.it`): apple-touch-icon 180×180 https://asset.promod.com/ecom/favicons/apple-touch-icon-180x180.png?v=2
+  - **icona presa da un altro dominio: https://asset.promod.com/ecom/favicons/apple-touch-icon-180x180.png?v=2**
+- **Prénatal** (`prenatal`, `prenatal.com`): apple-touch-icon 180×180 https://media.prenatal-it.prenatal-services.com/2023/02/a6c34b4c-cropped-fdc5cba7-pnt-logo-favicon-180x180.jpg
+  - **icona presa da un altro dominio: https://media.prenatal-it.prenatal-services.com/2023/02/a6c34b4c-cropped-fdc5cba7-pnt-logo-favicon-180x180.jpg**
+- **Q8** (`q8`, `q8.it`): apple-touch-icon 180×180 https://www.q8.it/etc.clientlibs/q8italy/clientlibs/clientlib-common/resources/apple-touch-icon-180x180.png
+  - https://q8.it/: HTTP Error 500: Domain Not Found
+- **Replay** (`replay`, `replayjeans.com`): manifest 512×512 https://www.replayjeans.com/media/wysiwyg/manifest/android-chrome-512x512.png
+- **Risparmio Casa** (`risparmiocasa`, `risparmiocasa.com`): manifest 192×192 https://www.risparmiocasa.com/favicons/android-icon-192x192.png
+- **Sacoph** (`sacoph`, `supermercatisacoph.it`): icon del catalogo 293×100 https://www.supermercatisacoph.it/images/ui/menu/brands/left_brand-sacoph.png
+- **Scarpamondo** (`scarpamondo`, `scarpamondo.it`): link icon 196×196 https://scarpamondo.it/on/demandware.static/Sites-Scarpamondo-Site/-/default/dwb21351ce/images/favicons/favicon-196x196.png
+- **Sensation Profumerie** (`sensation`, `sensationprofumerie.it`): link icon 150×150 https://www.sensationprofumerie.it:443/favicon.ico
+  - **https://sensationprofumerie.it/ reindirizza a https://www.sensationprofumerie.it:443/**
+  - **icona presa da un altro dominio: https://www.sensationprofumerie.it:443/favicon.ico**
+- **Shell** (`shell`, `shell.it`): manifest 512×512 https://www.shell.it/etc.clientlibs/amidala/clientlibs/theme-base/resources/favicon/google-touch-icon.png
+- **Sisa** (`sisa`, `www.supersisa.com`): apple-touch-icon 180×180 https://www.supersisa.com/wp-content/uploads/sites/5/2025/12/cropped-sisa-appicon-180x180.png
+- **Sogegross** (`sogegross`, `sogegross.it`): apple-touch-icon 201×182 https://www.sogegross.it/wp-content/uploads/2019/11/Icona_logo_gr_sogegross.png
+  - https://sogegross.it/: <urlopen error [Errno -5] No address associated with hostname>
+- **Sole 365** (`sole365`, `sole365.it`): apple-touch-icon 180×180 https://www.sole365.it/wp-content/uploads/2018/04/cropped-sole-365-chi-siamo-2-180x180.png
+- **Sport85** (`sport85`, `sport85.com`): icon del catalogo 256×256 https://www.sport85.com/on/demandware.static/Sites-sport85-Site/-/default/images/logo.svg
+- **Stefanel** (`stefanel`, `stefanel.com`): apple-touch-icon 192×192 https://www.stefanel.com/on/demandware.static/Sites-stefanel-Site/-/default/dwa81647d6/favicons/favicon_new_192x192.png
+- **Stroili** (`stroili`, `stroilioro.com`): icon del catalogo 196×196 https://www.stroilioro.com/on/demandware.static/Sites-ST-COM-Site/-/default/dw08dc2b3d/images/favicons/favicon-196x196.png
+- **Supermercati DEM** (`dem`, `supermercatidem.com`): apple-touch-icon 300×300 https://www.supermercatidem.com/wp-content/uploads/2025/11/cropped-Favicon-DEM-01-300x300.webp
+- **Supermercati PIM** (`pim`, `supermercatipim.com`): apple-touch-icon 500×500 https://supermercatipim.com/images/browser/favicon.png
+- **TEDi** (`tedi`, `tedi.com`): apple-touch-icon 180×180 https://www.tedi.com/_assets/4003ee9703c9c55a3bcf40d0dfc6e7da/Icons/favicon180x180.png
+- **Terranova** (`terranova`, `terranovastyle.com`): icon del catalogo 256×256 https://www.terranovastyle.com/cdn/shop/files/favicon-n.png?v=1758025452&width=256
+- **Tezenis** (`tezenis`, `tezenis.com`): icon del catalogo 963×241 https://www.tezenis.com/on/demandware.static/-/Library-Sites-TezenisContentLibrary/default/dw112fcaa7/logo-default.png
+- **Tigotà** (`tigota`, `tigota.it`): manifest 194×194 https://www.tigota.it/manifest/favicon-194x194.webp
+- **Todis** (`todis`, `todis.it`): apple-touch-icon 300×300 https://www.todis.it/wp-content/uploads/2026/02/favicon-todis-300x300.png?x78542
+- **Top Supermercati** (`topsupermercati`, `topsupermercati.it`): apple-touch-icon 180×180 https://www.topsupermercati.it/wp-content/uploads/2026/01/cropped-Tavola-da-disegno-%E2%80%93-1-180x180.png
+- **Toys Center** (`toyscenter`, `toyscenter.it`): icon del catalogo 152×152 https://cdn.toyscenter.it/2026/02/5b80ffce-apple-touch-icon-ipad-retina-152x152-1.png
+- **Ubik** (`ubik`, `ubiklibri.it`): apple-touch-icon 205×205 https://media.ubiklibri.it/ux/resources/icon.png
+  - **icona presa da un altro dominio: https://media.ubiklibri.it/ux/resources/icon.png**
+- **Unieuro** (`unieuro`, `unieuro.it`): manifest 512×512 https://www.unieuro.it/icons/icon-512x512.png
+- **Unigross** (`unigross`, `unigross.it`): apple-touch-icon 180×180 https://shop.unigross.it/wp-content/uploads/2022/02/cropped-144x144-apple-touch-icon-180x180.jpeg
+  - **https://unigross.it/ reindirizza a https://shop.unigross.it/**
+  - **icona presa da un altro dominio: https://shop.unigross.it/wp-content/uploads/2022/02/cropped-144x144-apple-touch-icon-180x180.jpeg**
+- **Upim** (`upim`, `upim.com`): apple-touch-icon 256×256 https://www.upim.com/on/demandware.static/Sites-upim-Site/-/default/dwb091286e/favicons/apple-touch-icon-upim.png
+- **Viridea** (`viridea`, `viridea.it`): link icon 150×150 https://www.viridea.it/wp-content/uploads/2019/08/favicon-150x150.ico
+- **Wycon** (`wycon`, `wyconcosmetics.com`): icon del catalogo 200×200 https://www.wyconcosmetics.com/cdn/shop/files/W_NEW_LOGO.png?v=1781685098&width=256
+- **Yves Rocher** (`yvesrocher`, `yves-rocher.it`): icon del catalogo 256×256 https://www.yves-rocher.it/themes/custom/yves_rocher_theme/img/Logo_dark.svg?v=1
+- **Zoomiguana** (`zoomiguana`, `zoomiguana.com`): apple-touch-icon 180×180 https://www.zoomiguana.com/wp-content/uploads/2022/01/cropped-Favicon2-1-180x180.png
+- **Zucchi** (`zucchi`, `zucchi.it`): icon del catalogo 1595×396 https://www.zucchi.it/img/logo-1.png
+
+## Colore del catalogo diverso dal logo
+
+- **Conad** (`conad`): catalogo `#E2001A`, icona `#FED104`
+- **CTS Supermercati** (`cts`): catalogo `#F06C00`, icona `#E31E24`
+- **MD** (`md`): catalogo `#EA0029`, icona `#FDE802`
+
