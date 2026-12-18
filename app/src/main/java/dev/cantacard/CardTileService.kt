@@ -97,7 +97,7 @@ class CardTileService : TileService() {
             statusBar.requestAddTileService(
                 ComponentName(context, CardTileService::class.java),
                 context.getString(R.string.tile_label),
-                Icon.createWithResource(context, R.drawable.ic_card_back),
+                Icon.createWithResource(context, R.drawable.ic_tile),
                 context.mainExecutor,
             ) { }
         }
