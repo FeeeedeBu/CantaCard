@@ -1,22 +1,22 @@
 # Punti vendita OSM per le catene del catalogo
 
-Catalogo versione 25 (240 voci). Oggetti OSM letti (negozi, distributori, cinema con nome o marchio, farmacie e biblioteche): 262632.
+Catalogo versione 26 (268 voci). Oggetti OSM letti (negozi, distributori, cinema con nome o marchio, farmacie e biblioteche): 262632.
 
-**Totale punti vendita abbinati: 42910** (prima di togliere i doppioni entro 50 m: 43458).
+**Totale punti vendita abbinati: 44665** (prima di togliere i doppioni entro 50 m: 45219).
 
 Categoria `library` (Biblioteca): 5384 luoghi (prima di togliere i doppioni entro 50 m: 5706).
 
 Categoria `pharmacy` (Tessera sanitaria, Ricetta elettronica): 16654 luoghi (prima di togliere i doppioni entro 50 m: 16909).
 
-File di prova `places.txt` (una riga per negozio): 1600 KB, compresso gzip 484 KB.
+File di prova `places.txt` (una riga per negozio): 1646 KB, compresso gzip 500 KB.
 
-Catene con almeno un punto: 220 su 232.
+Catene con almeno un punto: 248 su 260.
 
 | Catena | Punti | da brand | da nome | brand:wikidata più frequente | Nomi più frequenti |
 |---|---:|---:|---:|---|---|
-| Enilive | 4082 | 4140 | 60 | Q565594 (2400) | Eni (2383), Agip Eni (1179), Enilive (397) |
+| Enilive | 4081 | 4140 | 59 | Q565594 (2400) | Eni (2383), Agip Eni (1179), Enilive (397) |
 | IP | 3818 | 3774 | 75 | Q3788748 (1516) | IP (2612), Api-Ip (1182), Total Erg (13) |
-| Q8 | 2829 | 2821 | 37 | Q4119207 (1019) | Q8 (2546), Q8 Easy (297), Grazi Petroli (2) |
+| Q8 | 2828 | 2821 | 36 | Q4119207 (1019) | Q8 (2546), Q8 Easy (297), Grazi Petroli (2) |
 | Conad | 2277 | 1954 | 356 | Q639075 (1288) | Conad (1481), Conad City (470), Conad Superstore (133) |
 | Esso | 2258 | 2271 | 43 | Q867662 (1711) | Esso (2287), Esso Shop (9), Esso Express (7) |
 | Tamoil | 1504 | 1509 | 16 | Q706793 (1081) | Tamoil (1515), Repsol (2), Energyca (1) |
@@ -61,6 +61,7 @@ Catene con almeno un punto: 220 su 232.
 | Piazza Italia | 177 | 164 | 16 | Q3902241 (161) | Piazza Italia (174), Piazza Italia Kids (5), piazza italia (1) |
 | Upim | 169 | 154 | 18 | Q1414836 (154) | Upim (167), UPIM (5) |
 | Giunti al Punto | 166 | 162 | 5 | Q76505309 (161) | Giunti al Punto (164), Giunti Al Punto (2), Giunti al punto (1) |
+| GameLife | 165 | 155 | 10 | Q202210 (109) | GameStop (111), Gamelife (46), GameLife (3) |
 | Expert | 163 | 158 | 8 | Q680990 (152) | Expert (166) |
 | Stroili | 162 | 149 | 17 | Q106611306 (144) | Stroili Oro (150), Stroili (16) |
 | Bottega Verde | 158 | 133 | 26 | Q894870 (135) | Bottega Verde (157), Bottega verde (1), Bottega Verde Natura Italiana (1) |
@@ -71,6 +72,7 @@ Catene con almeno un punto: 220 su 232.
 | Action | 148 | 139 | 10 | Q2634111 (136) | Action (149) |
 | Decathlon | 141 | 137 | 6 | Q509349 (137) | Decathlon (141), Decathlon Lecco (1), Decathlon Castenedolo (1) |
 | Caddy's | 138 | 123 | 15 | Q108604630 (121) | Caddy's (136), Caddy's Torino (1), Caddy’s (1) |
+| Giap | 137 | 136 | 1 | Q107609037 (129) | Giap (137) |
 | Bata | 135 | 129 | 6 | Q688082 (128) | Bata (135) |
 | Risparmio Casa | 134 | 124 | 10 | Q125936928 (123) | Risparmio Casa (126), Risparmio Casa Megastore (3), Risparmio Casa Iper (2) |
 | Trony | 133 | 126 | 7 | Q3999692 (123) | Trony (130), Trony Termini Imerese (1), Trony Nembro (1) |
@@ -97,6 +99,8 @@ Catene con almeno un punto: 220 su 232.
 | AW LAB | 108 | 98 | 10 | Q116774749 (98) | AW LAB (99), AW Lab (7), Aw Lab (1) |
 | L'Erbolario | 106 | 103 | 3 | Q116304294 (103) | L'Erbolario (105), L'Erbolario - Erboristeria da Mary (1) |
 | Ekom | 104 | 93 | 12 | Q62073442 (93) | Ekom (104), Ekom Discount (1) |
+| Costantin | 104 | 103 | 1 | Q48800790 (61) | Costantin (103), Loro (1) |
+| Gulliver | 102 | 66 | 38 | Q110454395 (66) | Gulliver (100), Gulliver Moda (2), Gulliver Più (1) |
 | Prénatal | 101 | 101 | 3 | Q105961413 (98) | Prénatal (102), Prenatal (2) |
 | Toys Center | 99 | 91 | 8 | Q105340071 (90) | Toys Center (98), Toys center (1) |
 | Alì | 98 | 3 | 99 | Q20009038 (3) | Alì (53), Aliper (20), Ali (10) |
@@ -104,8 +108,8 @@ Catene con almeno un punto: 220 su 232.
 | TEDi | 98 | 94 | 4 | Q1364603 (94) | TEDi (94), Tedi (4) |
 | Sephora | 96 | 96 | 1 | Q2408041 (95) | Sephora (97) |
 | Zara | 95 | 93 | 10 | Q147662 (79) | Zara (85), Zara Home (14), Zara 61 (1) |
-| Timberland | 95 | 93 | 3 | Q1539185 (93) | Timberland (93), Timberland;The North Face;Napapijri (1), Napapijri;Timberland (1) |
 | Tally Weijl | 95 | 91 | 4 | Q689695 (91) | Tally Weijl (93), TALLY WEiJL (2) |
+| Timberland | 94 | 93 | 2 | Q1539185 (92) | Timberland (93), Timberland;The North Face;Napapijri (1), Timberland - Napapijri (1) |
 | Bluespirit | 92 | 88 | 5 | Q45117441 (88) | Bluespirit (89), Blue Spirit (3), Bluespirit Gioielli (1) |
 | Calliope | 91 | 86 | 5 | Q125703464 (86) | Calliope (89), NonSoloSport (1), calliope (1) |
 | Scarpe&Scarpe | 89 | 82 | 7 | Q114723045 (81) | Scarpe&Scarpe (80), Scarpe & Scarpe (8), Scarpe & scarpe (1) |
@@ -124,11 +128,15 @@ Catene con almeno un punto: 220 su 232.
 | Brico OK | 80 | 76 | 4 | Q124719999 (74) | Brico OK (75), BricoOk (2), BricoOK (1) |
 | Deichmann | 79 | 72 | 8 | Q664543 (72) | Deichmann (79), Deichmann Calzature (1) |
 | Liu Jo | 79 | 80 | 4 | Q3835099 (80) | Liu Jo (81), Liu Jo Uomo (1), Liu Jo Living (1) |
+| Würth | 78 | 70 | 9 | Q679750 (69) | Würth (70), Wurth (2), Wurth Store (2) |
 | Unes | 77 | 55 | 24 | Q131740233 (51) | Unes (66), UNES (5), Unes U2 (2) |
 | Conbipel | 75 | 70 | 6 | Q3685952 (70) | Conbipel (74), Conbipel Spa (1), Conbipel Uomo (1) |
 | Maury's | 74 | 44 | 30 | Q138307558 (38) | Maury's (67), Maury's Maxistore (2), Maury’s (1) |
+| Naïma | 74 | 65 | 10 | Q128205270 (64) | Naïma (66), Naima (5), Naima Griffe (1) |
+| Max Mara | 73 | 69 | 4 | Q1151774 (69) | Max Mara (71), Max Mara Udine (1), MaxMara (1) |
 | NAU! | 72 | 72 | 0 | Q122148631 (72) | NAU! (72) |
 | Fiorella Rubino | 71 | 69 | 2 | Q122674550 (68) | Fiorella Rubino (71) |
+| Prink | 70 | 47 | 23 | Q5484016 (45) | Prink (61), prink (3), Prìnk (1) |
 | Il Gigante | 69 | 24 | 45 | Q3792743 (19) | Il Gigante (51), il Gigante (4), il gigante (4) |
 | MAX&Co. | 69 | 64 | 5 | Q120570926 (64) | MAX&Co. (63), Max & Co. (2), Max & Co (2) |
 | JYSK | 69 | 69 | 0 | Q138913 (69) | JYSK (67), Jysk (2) |
@@ -137,39 +145,59 @@ Catene con almeno un punto: 220 su 232.
 | Iperal | 65 | 46 | 21 | Q3801481 (46) | Iperal (58), Iperal Rogolo (2), Iperal Barlassina (1) |
 | Città del sole | 65 | 55 | 10 | Q115215840 (53) | Città del sole (55), Città del Sole (7), Città del Sole Perugia (1) |
 | Ubik | 65 | 62 | 3 | Q103169450 (61) | Ubik (63), ubik (2) |
+| Sì con te | 65 | 57 | 8 | Q118442109 (57) | Sì con te (56), Si con Te Villa Teresa (2), Si con Te (2) |
 | Yves Rocher | 63 | 62 | 1 | Q1477321 (50) | Yves Rocher (63) |
 | Chicco | 63 | 52 | 11 | Q27897515 (50) | Chicco (63) |
+| Camicissima | 63 | 46 | 17 | Q140471177 (43) | Camicissima (63) |
 | Bricocenter | 62 | 58 | 4 | Q3644563 (56) | BricoCenter (54), Bricocenter (5), Brico Center (1) |
+| Doppelgänger | 61 | 60 | 1 | Q117451227 (59) | Doppelgänger (59), DOPPELGÄNGER (1), doppelgänger (1) |
+| Adidas | 61 | 57 | 4 | Q3895 (54) | Adidas (55), Adidas Originals (3), Adidas Outlet (1) |
 | Bricofer | 59 | 58 | 1 | Q126012596 (55) | Bricofer (58), Bricofer Capoterra (1) |
+| Mango | 59 | 50 | 9 | Q136503 (48) | Mango (53), Mango Viaggi (1), Mango oreficeria (1) |
 | Okaidi | 58 | 54 | 6 | Q3350027 (53) | Okaïdi (54), Obaïbi (2), Okaidi (2) |
 | Leroy Merlin | 57 | 53 | 4 | Q889624 (53) | Leroy Merlin (57) |
 | Rinascimento | 57 | 51 | 6 | Q114723272 (51) | Rinascimento (56), RINASCIMENTO (1) |
+| Bijou Brigitte | 57 | 51 | 6 | Q599545 (51) | Bijou Brigitte (56), bijou brigitte (1) |
+| Falconeri | 57 | 53 | 4 | Q28056375 (53) | Falconeri (57) |
 | OBI | 55 | 52 | 3 | Q300518 (52) | OBI (55) |
 | Nuna Lie | 54 | 51 | 3 | Q113291269 (51) | Nuna Lie (54) |
 | Pittarello | 53 | 15 | 38 | Q140305792 (13) | Pittarello (50), Pittarello Calzature (2), PittaRello (1) |
 | Basko | 53 | 51 | 3 | Q136464609 (51) | Basko Supermercati (51), Basko Santena (1), Basko Supermercato (1) |
 | Coin | 52 | 51 | 5 | Q1107215 (49) | Coin (54), Coin Excelsior (1), COIN (1) |
 | Marionnaud | 51 | 49 | 2 | Q1129073 (49) | Marionnaud (51) |
+| Lovable | 51 | 46 | 5 | Q122223926 (46) | Lovable (49), Lovable & Co. (1), Lovable Planet (1) |
+| Levi's | 50 | 48 | 2 | Q127962 (46) | Levi's (47), Levi's;Dockers;Le Coq Sportif;U.S. Polo (1), Levi's;Gas;Dockers (1) |
 | Pinalli | 49 | 47 | 3 | Q113291240 (47) | Pinalli (48), Pinalli Profumerie (1), PINALLI (1) |
+| Stradivarius | 49 | 47 | 2 | Q3322945 (47) | Stradivarius (47), STRADIVARIUS (1), stradivarius (1) |
 | Bennet | 48 | 4 | 45 | Q3638281 (3) | Bennet (43), bennet (2), Bennet "Lomellina" (1) |
 | Stefanel | 47 | 44 | 3 | Q2338087 (43) | Stefanel (47) |
+| Nike | 47 | 45 | 2 | Q483915 (45) | Nike (32), Nike Factory Store (11), Nike Clearance Store (3) |
 | Comet | 45 | 44 | 1 | Q3777340 (44) | Comet (45) |
 | Unigross | 45 | 1 | 44 |  | Unigross (30), UniGross (7), UNIGROSS (2) |
 | Metro | 44 | 36 | 10 | Q13610282 (36) | METRO (33), Metro (8), Metrò (4) |
 | Migross | 44 | 13 | 32 | Q137711332 (9) | Migross (39), Migross Via Montano (1), Migross Cash&Carry (1) |
 | Tommy Hilfiger | 43 | 37 | 6 | Q634881 (35) | Tommy Hilfiger (38), Tommy (3), tommy hilfiger (1) |
+| Twinset | 43 | 37 | 7 | Q105661034 (37) | Twinset (37), Twin Set (4), Twinset Milano (2) |
+| Bershka | 42 | 41 | 1 | Q827258 (41) | Bershka (42) |
 | O bag | 41 | 6 | 35 | Q5508324 (5) | O Bag Store (9), O bag (9), O Bag (7) |
 | Boggi Milano | 40 | 30 | 10 | Q93451035 (30) | BOGGI Milano (30), Boggi (9), Boggi Factory Store (1) |
+| Marella | 40 | 35 | 5 | Q118111682 (35) | Marella (39), Marella Paolo Carrozzeria Villetta (1) |
 | Tecnomat | 38 | 36 | 2 | Q111716870 (33) | Tecnomat (35), Bricoman (2), Tecnomat - Centro Edilizia (1) |
 | Lindt | 37 | 35 | 2 | Q152822 (34) | Lindt (36), Aldo (1) |
+| Pull & Bear | 37 | 35 | 2 | Q691029 (35) | Pull & Bear (37) |
 | Dorabella | 36 | 4 | 32 |  | Dorabella (36) |
 | Elena Mirò | 36 | 34 | 2 | Q18353156 (34) | Elena Mirò (34), Elena miro (1), Elena mirò (1) |
+| Napapijri | 36 | 33 | 3 | Q2782017 (32) | Napapijri (35), Napapijri;Timberland (1) |
 | UCI Cinemas | 35 | 29 | 6 | Q521922 (29) | UCI (29), UCI Cinemas (5), UCI Cinemas Certosa (1) |
 | IKEA | 35 | 34 | 2 | Q54078 (35) | IKEA (35), Ikea Deposito (1) |
+| Nespresso | 35 | 34 | 1 | Q301301 (33) | Nespresso (35) |
+| The Space Cinema | 35 | 34 | 1 | Q3989406 (34) | The Space Cinema (34), The Space Cinema Guidonia (1) |
+| Calvin Klein | 35 | 35 | 1 | Q1068628 (35) | Calvin Klein (36) |
 | Sorelle Ramonda | 34 | 0 | 34 |  | Sorelle Ramonda (29), Sorelle Ramonda Outlet (3), Ramonda Autoriparazioni (1) |
 | Brums | 33 | 1 | 32 |  | Brums (32), Brums Milano (1) |
 | Iper | 32 | 26 | 6 | Q3801479 (23) | Iper (31), Iper Station (1) |
 | Maxi Zoo | 32 | 27 | 5 | Q108403242 (23) | Maxi Zoo (29), MaxiZoo (2), Maxizoo (1) |
+| Splendidi e Splendenti | 32 | 32 | 0 | Q121745022 (32) | Splendidi e Splendenti (32) |
 | Nuvolari | 30 | 16 | 15 | Q130702590 (16) | Nuvolari (23), Nuvolari c.c. Il Centro Arese (1), Nuvolari c.c. Mondojuve (1) |
 | Scarpamondo | 30 | 1 | 29 |  | Scarpamondo (28), SCARPAMONDO (1), ScarpaMondo (1) |
 | Kiabi | 29 | 28 | 1 | Q3196299 (28) | Kiabi (29) |
@@ -255,52 +283,25 @@ Marchi con almeno 10 oggetti, esclusi i distributori e i tipi senza tessere da m
 |---|---|---:|---|
 | In's Mercato | supermarket | 306 | Q105615834 |
 | Poltronesofà | furniture | 114 | Q80833069 |
-| GameStop | video_games | 109 | Q202210 |
 | Globo | clothes | 93 | Q115774790 |
 | Buffetti | stationery | 83 | Q124810055 |
 | dm | chemist | 72 | Q266572 |
-| Würth | hardware | 70 | Q679750 |
-| Max Mara | clothes | 69 | Q1151774 |
 | Alcott | clothes | 69 | Q97763617 |
-| Gulliver | supermarket | 66 | Q110454395 |
-| Naïma | perfumery | 65 | Q128205270 |
 | Equivalenza | perfumery | 64 | Q104649798 |
 | La Casa de las Carcasas | mobile_phone_accessories | 63 | Q127275290 |
 | KiK | clothes | 61 | Q883965 |
-| Doppelgänger | clothes | 59 | Q117451227 |
-| Sì con te | supermarket | 56 | Q118442109 |
 | Desigual | clothes | 55 | Q83750 |
-| Adidas | sports | 54 | Q3895 |
-| Falconeri | clothes | 53 | Q28056375 |
 | U2 | supermarket | 51 | Q105542216 |
-| Bijou Brigitte | jewelry | 51 | Q599545 |
-| Mango | clothes | 50 | Q136503 |
-| Stradivarius | clothes | 47 | Q3322945 |
 | Gutteridge | clothes | 47 | Q114399516 |
-| Prink | printer_ink | 46 | Q5484016 |
-| Lovable | clothes | 46 | Q122223926 |
-| Camicissima | clothes | 46 | Q140471177 |
-| Levi's | clothes | 46 | Q127962 |
-| Gamelife | video_games | 43 | Q105713299 |
 | Harmont & Blaine | clothes | 43 | Q3783405 |
 | Just in Case | mobile_phone_accessories | 42 | Q139700407 |
-| Bershka | clothes | 41 | Q827258 |
 | Mondo Convenienza | furniture | 39 | Q55830962 |
 | ODStore | confectionery | 38 | Q130492509 |
-| Twinset | clothes | 37 | Q105661034 |
 | Scavolini | kitchen | 36 | Q2229088 |
 | Pinko | clothes | 36 | Q3905226 |
 | Jack & Jones | clothes | 36 | Q6077665 |
-| Pull & Bear | clothes | 35 | Q691029 |
 | Takko Fashion | clothes | 35 | Q1371302 |
-| Calvin Klein | clothes | 35 | Q1068628 |
-| Marella | clothes | 35 | Q118111682 |
-| The Space Cinema | cinema | 34 | Q3989406 |
-| Nespresso | coffee | 34 | Q301301 |
-| Nike | clothes | 32 | Q483915 |
 | Triumph | clothes | 32 | Q671216 |
-| Splendidi e Splendenti | chemist | 32 | Q121745022 |
-| Napapijri | clothes | 32 | Q2782017 |
 | Champion | clothes | 31 | Q2948688 |
 | Chateau d'Ax | furniture | 31 | Q100249791 |
 | The North Face | clothes | 31 | Q152784 |
@@ -391,7 +392,6 @@ Marchi con almeno 10 oggetti, esclusi i distributori e i tipi senza tessere da m
 | Versace | clothes | 10 | Q696376 |
 | Ray-Ban | optician | 10 | Q653941 |
 | Zegna | clothes | 10 | Q1355904 |
-| Nike Factory Store | clothes | 10 | Q483915 |
 | Sonepar | electrical | 10 | Q2301315 |
 | ONLY | clothes | 10 | Q61799370 |
 
@@ -403,9 +403,7 @@ Marchi con almeno 10 oggetti, esclusi i distributori e i tipi senza tessere da m
 | Pompe Bianche | 451 |
 | Retitalia | 163 |
 | Metano | 146 |
-| Giap | 136 |
 | Repsol | 110 |
-| Costantin | 103 |
 | Keropetrol | 100 |
 | Beyfin | 95 |
 | San Marco Petroli | 85 |
