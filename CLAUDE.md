@@ -22,7 +22,7 @@ Klarna e che spesso chiede aggiornamenti proprio alla cassa).
 - Fase 3 (aggiunta/scansione + modifica) completata: `EditCardActivity` (aggiungi e modifica),
   `scan.ScanActivity` (CameraX + ZXing, torcia, permesso chiesto solo lì), lettura da foto via
   Photo Picker. APK release 2,0 MB (CameraX è la parte più pesante del dex).
-- Fase 4 (catalogo) completata: `catalog/stores.json` (53 catene; ampliato a 81 con catene regionali, versione 3; a 95 nella versione 4; 96 nella versione 6; 100 nella versione 7; 101 nella versione 8; 102 nella versione 9; 146 nella versione 10; 154 voci nella versione 11, con 8 "Altre tessere"; versione 12 con il dominio di Sisa corretto; versione 13 con 11 loghi più grandi; versione 14 con 5 loghi da siti Shopify; 156 voci nella versione 15, con Giorgelle e Sorelle Ramonda; 157 nella versione 16, con Nuna Lie; versione 17 con 19 loghi più nitidi, 8 in SVG; 158 nella versione 18, con Dpiù; versione 19 con il sito di Dpiù; versione 20 con Dpiù blu; 240 nella versione 21, con 82 catene dalla lista di Klarna; versione 22 con 7 loghi più grandi; 239 nella versione 23, con Limoni alias di Douglas), `StorePickerActivity` con ricerca
+- Fase 4 (catalogo) completata: `catalog/stores.json` (53 catene; ampliato a 81 con catene regionali, versione 3; a 95 nella versione 4; 96 nella versione 6; 100 nella versione 7; 101 nella versione 8; 102 nella versione 9; 146 nella versione 10; 154 voci nella versione 11, con 8 "Altre tessere"; versione 12 con il dominio di Sisa corretto; versione 13 con 11 loghi più grandi; versione 14 con 5 loghi da siti Shopify; 156 voci nella versione 15, con Giorgelle e Sorelle Ramonda; 157 nella versione 16, con Nuna Lie; versione 17 con 19 loghi più nitidi, 8 in SVG; 158 nella versione 18, con Dpiù; versione 19 con il sito di Dpiù; versione 20 con Dpiù blu; 240 nella versione 21, con 82 catene dalla lista di Klarna; versione 22 con 7 loghi più grandi; 239 nella versione 23, con Limoni alias di Douglas; versione 24 con 20 colori dal logo), `StorePickerActivity` con ricerca
   e "Altro negozio", negozio nel modulo (cambiabile), aggiornamento da GitHub. APK release 2,06 MB.
 - Fase 5 (immagini) completata: icona dal sito scaricata da sola alla scelta del negozio (+ "Aggiorna
   icona"), foto della tessera (`scan.PhotoActivity`) e galleria con ritaglio (`ui.edit.CropDialog`),
@@ -755,6 +755,17 @@ CantaCard/
   Con lo User-Agent dell'app rispondono anche dalla sessione Furla, Hugo Boss, Limoni, Rinascente,
   Zara, Douglas, Unes, Iperal e Sole 365: nessun `icon` nuovo (Furla: scritta 5:1; Unes e
   Rinascente: solo banner; Zara: nessun file del logo; gli altri hanno già un'icona grande).
+- Versione 24 (18/12/2026, richiesta dell'utente): controllo di tutte le 229 voci con un sito usando
+  il codice dell'app sull'emulatore (`SiteIconFetcher` + `IconColors`, Activity provvisoria di debug,
+  non nel repo). Colori portati a quello calcolato dall'icona (vecchi in `formerColors`): Aldi
+  `#57C4F0`, Unes `#E84E0F`, Iperal `#3372B2`, Sacoph `#173E8B`, Decathlon `#3643BA` (logo del 2024),
+  Kiabi `#050138`, Tally Weijl `#EC83B2`, AW LAB `#0062AE`, Basko `#F7CE02`, Diesel `#E4032E`, Tommy
+  Hilfiger `#00174F`, Dr. Max `#71BB21`, Comet `#F7E10E`, Chicco `#193586`, Metro `#13397C`,
+  McDonald's `#264F36` (il verde dell'icona italiana), LEGO `#ED0103`, Pennyblack `#522E32`, MAX&Co.
+  `#FB3A13`, Okaidi `#16216A`. Lasciati i loghi a due colori (Conad, MD, UCI). Senza icona
+  nell'app: Expert (al controllo precedente c'era), Trony, Scarpe&Scarpe, Bluespirit, Bricocenter,
+  Tamoil, Tecnomat, Brums, Conforama. Icone di 16 px ingrandite: Despar, Tigros, Ekom, Original
+  Marines, AW LAB, Giunti al Punto, Brico io, Basko, Furla, Coccinelle, Migross; altre 24 tra 26 e 64 px.
 - Logo del catalogo cambiato (13/12/2026, richiesta dell'utente; versione portata a **0.4.12**
   (versionCode 23) con la voce in `News.entries` (loghi più nitidi e logo di Sisa), note in
   `.github/release-notes/v0.4.12.md` e `play/release-notes/0.4.12.txt`; **uscita il 13/12/2026**
