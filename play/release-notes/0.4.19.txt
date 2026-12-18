@@ -1,0 +1,6 @@
+<it-IT>
+• Il riquadro «Tessere» delle impostazioni rapide ora ha il logo di CantaCard.
+</it-IT>
+<en-US>
+• The «Cards» Quick Settings tile now shows the CantaCard logo.
+</en-US>

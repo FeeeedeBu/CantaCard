@@ -316,7 +316,9 @@ Klarna e che spesso chiede aggiornamenti proprio alla cassa).
   GitHub (pre-release, `CantaCard-0.4.17.apk`, 2.558.978 byte, test sull'emulatore e certificato
   verificati dal workflow) e come AAB nell'artifact `CantaCard-0.4.17-play`. Il riquadro apre le tessere nell'ordine della lista (prima la
   prima preferita, poi si scorre): voluto.
-  **Icona del riquadro** (18/12/2026, richiesta dell'utente, non ancora uscita): al posto della tessera
+  **Icona del riquadro** (18/12/2026, richiesta dell'utente; versione portata a **0.4.19**
+  (versionCode 30) con la voce in `News.entries`, note in `.github/release-notes/v0.4.19.md` e
+  `play/release-notes/0.4.19.txt`; non ancora uscita, mai provata sul telefono): al posto della tessera
   generica (`ic_card_back`) il logo CantaCard in una tinta sola (`ic_tile`, come
   `ic_launcher_monochrome` ma con tratti più spessi per i 24 dp della tendina), anche nella proposta
   di aggiunta alla tendina (`CardTileService.requestAdd`).

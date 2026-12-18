@@ -363,6 +363,9 @@
     <string name="news_version">Versione %1$s</string>
     <string name="news_latest">Nuova</string>
     <string name="badge_new">Nuovo</string>
+    <string-array name="news_0_4_19">
+        <item>Riquadro «Tessere» col logo: nella tendina delle impostazioni rapide il riquadro «Tessere» ora ha il logo di CantaCard invece di una tessera generica, così si riconosce subito.</item>
+    </string-array>
     <string-array name="news_0_4_18">
         <item>Lista rinnovata: logo e titolo più grandi, con un carattere nuovo, e meno spazio vuoto, così si vedono più tessere.</item>
         <item>Scelta del negozio più colorata: ogni negozio ha il colore che avrà la sua tessera.</item>
