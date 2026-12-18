@@ -25,7 +25,8 @@ SKIP = {'fidaty', 'idla', 'carta insieme', 'socio coop', 'lidl plus', 'blucard',
         'rp card', 'my autogrill', 'club house card', 'bofrost club', 'promod club'}
 # Nomi usati in OSM che non sono alias del catalogo (insegne, vecchi nomi) → id della catena.
 # Total Erg resta fuori: non è certo che la tessera IP valga nelle stazioni con quell'insegna.
-OSM_ALIASES = {'q8 easy': 'q8', 'tigre': 'oasitigre', 'tigre amico': 'oasitigre', 'coop fi': 'coop', 'incoop': 'coop', 'api ip': 'ip'}
+OSM_ALIASES = {'q8 easy': 'q8', 'tigre': 'oasitigre', 'tigre amico': 'oasitigre', 'coop fi': 'coop', 'incoop': 'coop', 'api ip': 'ip',
+               'margherita conad': 'conad', 'eni shop': 'enilive', 'ovs kids': 'ovs'}
 # Termini che valgono solo se uguali, mai come inizio ("Iper Tosano" non è Iper La grande i).
 EXACT_ONLY = {'iper', 'opportunity', 'mercato', 'thun', 'motivi', 'oltre', 'primadonna', 'calliope',
               'shell', 'tedi', 'pepco', 'geox', 'ekom', 'pandora', 'bata', 'coop', 'action', 'expert', 'ma', 'md', 'ip', 'pan', 'dok', 'eni', 'q8', 'dem', 'pim', 'cts', 'tigre',
