@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Riquadro "Tessere" (impostazioni rapide): il logo dell'app in una tinta sola, come
+     ic_launcher_monochrome ma più grande e con tratti più spessi per i 24 dp della tendina
+     (il sistema lo colora da solo). Stesse coordinate px del logo (tessera 315–937 × 255–708). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <group
+        android:scaleX="0.03"
+        android:scaleY="0.03"
+        android:translateX="-6.78"
+        android:translateY="-2.445">
+        <group
+            android:pivotX="626"
+            android:pivotY="481.5"
+            android:rotation="-8">
+            <path android:pathData="M375,255 H877 A60,60 0 0,1 937,315 V648 A60,60 0 0,1 877,708 H375 A60,60 0 0,1 315,648 V315 A60,60 0 0,1 375,255 Z" android:strokeColor="#FF000000" android:strokeWidth="48" android:strokeLineJoin="round" />
+            <path android:pathData="M315,338 H937 V410 H315 Z" android:fillColor="#FF000000" />
+            <path android:pathData="M639,485 A99,99 0 1,0 646,610 A65,65 0 0,1 639,485 Z M533,501 a24,24 0 1,0 48,0 a24,24 0 1,0 -48,0 Z" android:fillColor="#FF000000" android:fillType="evenOdd" />
+            <path android:pathData="M680,494 L744,461 M690,543 L760,539 M682,592 L745,620" android:strokeColor="#FF000000" android:strokeWidth="36" android:strokeLineCap="round" />
+        </group>
+    </group>
+</vector>
