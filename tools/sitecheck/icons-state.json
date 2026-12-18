@@ -1,0 +1,1381 @@
+{
+ "acquaesapone": {
+  "unreachable": true
+ },
+ "action": {
+  "color": "#011589",
+  "h": 195,
+  "sha": "b62950629422",
+  "source": "manifest",
+  "w": 195
+ },
+ "aeo": {
+  "color": "#D80041",
+  "h": 255,
+  "sha": "05429e04bd51",
+  "source": "link icon",
+  "w": 255
+ },
+ "aldi": {
+  "color": "#57C4F0",
+  "h": 180,
+  "sha": "40124a7ee83a",
+  "source": "icon del catalogo",
+  "w": 180
+ },
+ "ali": {
+  "unreachable": true
+ },
+ "alphega": {
+  "color": "svg",
+  "h": 256,
+  "sha": "5fb9d1484c2b",
+  "source": "icon del catalogo",
+  "w": 256
+ },
+ "arcaplanet": {
+  "color": null,
+  "h": 512,
+  "sha": "3e271b58723c",
+  "source": "manifest",
+  "w": 512
+ },
+ "arddiscount": {
+  "color": "#1D3A90",
+  "h": 500,
+  "sha": "b92d5a402352",
+  "source": "link icon",
+  "w": 500
+ },
+ "autogrill": {
+  "color": "#B92419",
+  "h": 180,
+  "sha": "5062b2965df5",
+  "source": "apple-touch-icon",
+  "w": 180
+ },
+ "awlab": {
+  "color": "#0062AE",
+  "h": 16,
+  "sha": "38aa2dcee2b2",
+  "source": "favicon.ico",
+  "w": 16
+ },
+ "basko": {
+  "unreachable": true
+ },
+ "bata": {
+  "unreachable": true
+ },
+ "benetton": {
+  "color": "#00A651",
+  "h": 173,
+  "sha": "e06bf774d631",
+  "source": "icon del catalogo",
+  "w": 512
+ },
+ "bennet": {
+  "unreachable": true
+ },
+ "bimbostore": {
+  "color": "#BB3241",
+  "h": 300,
+  "sha": "b2c9c518f8b1",
+  "source": "apple-touch-icon",
+  "w": 300
+ },
+ "bluespirit": {
+  "unreachable": true
+ },
+ "bofrost": {
+  "color": "#0D194D",
+  "h": 196,
+  "sha": "d21735216b9a",
+  "source": "apple-touch-icon",
+  "w": 196
+ },
+ "boggi": {
+  "color": null,
+  "h": 194,
+  "sha": "c629e1a63359",
+  "source": "favicon.ico",
+  "w": 193
+ },
+ "bonprix": {
+  "color": null,
+  "h": 180,
+  "sha": "58f560b85c11",
+  "source": "apple-touch-icon",
+  "w": 180
+ },
+ "boots": {
+  "color": "#00144F",
+  "h": 300,
+  "sha": "2b143d3e87f8",
+  "source": "icon del catalogo",
+  "w": 300
+ },
+ "bottegaverde": {
+  "color": "#8D3F2B",
+  "h": 180,
+  "sha": "dd4ea0603742",
+  "source": "apple-touch-icon",
+  "w": 180
+ },
+ "bricocenter": {
+  "unreachable": true
+ },
+ "bricofer": {
+  "color": "#FBD12A",
+  "h": 32,
+  "sha": "eaee4ec6a832",
+  "source": "link icon",
+  "w": 32
+ },
+ "bricoio": {
+  "unreachable": true
+ },
+ "bricook": {
+  "color": null,
+  "h": 256,
+  "sha": "2a3b817014f5",
+  "source": "favicon.ico",
+  "w": 256
+ },
+ "brums": {
+  "unreachable": true
+ },
+ "burgerking": {
+  "color": "#E8521F",
+  "h": 150,
+  "sha": "898ea23f1c2c",
+  "source": "link icon",
+  "w": 150
+ },
+ "caddys": {
+  "color": "#013CA6",
+  "h": 196,
+  "sha": "057b76387688",
+  "source": "link icon",
+  "w": 196
+ },
+ "cadoro": {
+  "color": "#E10F22",
+  "h": 192,
+  "sha": "68b398dbd291",
+  "source": "manifest",
+  "w": 192
+ },
+ "cafenoir": {
+  "color": null,
+  "h": 96,
+  "sha": "5027f564ff1c",
+  "source": "link icon",
+  "w": 96
+ },
+ "calliope": {
+  "color": null,
+  "h": 63,
+  "sha": "099207cfdd56",
+  "source": "icon del catalogo",
+  "w": 512
+ },
+ "calzedonia": {
+  "color": "svg",
+  "h": 256,
+  "sha": "502f8a60e210",
+  "source": "icon del catalogo",
+  "w": 256
+ },
+ "camomilla": {
+  "color": null,
+  "h": 180,
+  "sha": "65a7bcc8f7cc",
+  "source": "apple-touch-icon",
+  "w": 180
+ },
+ "carpisa": {
+  "color": null,
+  "h": 43,
+  "sha": "81e87f234377",
+  "source": "icon del catalogo",
+  "w": 248
+ },
+ "carrefour": {
+  "unreachable": true
+ },
+ "casabalo": {
+  "color": "#E92D02",
+  "h": 180,
+  "sha": "3e0e2a213ba2",
+  "source": "apple-touch-icon",
+  "w": 180
+ },
+ "castoro": {
+  "color": "#035E4E",
+  "h": 180,
+  "sha": "399390a73277",
+  "source": "apple-touch-icon",
+  "w": 180
+ },
+ "chefexpress": {
+  "color": null,
+  "h": 180,
+  "sha": "aaa162aa418a",
+  "source": "apple-touch-icon",
+  "w": 180
+ },
+ "chicco": {
+  "unreachable": true
+ },
+ "cisalfa": {
+  "color": null,
+  "h": 512,
+  "sha": "1284acb50d04",
+  "source": "manifest",
+  "w": 512
+ },
+ "cittadelsole": {
+  "color": "#E61832",
+  "h": 180,
+  "sha": "9fdd8dafdb73",
+  "source": "apple-touch-icon",
+  "w": 180
+ },
+ "cmp": {
+  "color": "svg",
+  "h": 256,
+  "sha": "3286673f4fcb",
+  "source": "icon del catalogo",
+  "w": 256
+ },
+ "coccinelle": {
+  "color": null,
+  "h": 16,
+  "sha": "27d83073a3ce",
+  "source": "link icon",
+  "w": 16
+ },
+ "coin": {
+  "color": null,
+  "h": 180,
+  "sha": "c04e514cc5c2",
+  "source": "apple-touch-icon",
+  "w": 181
+ },
+ "comet": {
+  "unreachable": true
+ },
+ "computerdiscount": {
+  "color": "#11203A",
+  "h": 300,
+  "sha": "990a06eb5f6a",
+  "source": "apple-touch-icon",
+  "w": 300
+ },
+ "conad": {
+  "color": "#FED104",
+  "h": 512,
+  "sha": "e92c07d5c5e9",
+  "source": "manifest",
+  "w": 512
+ },
+ "conbipel": {
+  "color": null,
+  "h": 180,
+  "sha": "854e86bdd1ce",
+  "source": "apple-touch-icon",
+  "w": 180
+ },
+ "conforama": {
+  "unreachable": true
+ },
+ "conte": {
+  "color": "#EB0F1D",
+  "h": 1254,
+  "sha": "6ce3d5eda308",
+  "source": "link icon",
+  "w": 1254
+ },
+ "coop": {
+  "unreachable": true
+ },
+ "crai": {
+  "color": "#D71920",
+  "h": 58,
+  "sha": "7fea4b0e763f",
+  "source": "icon del catalogo",
+  "w": 184
+ },
+ "croff": {
+  "color": null,
+  "h": 256,
+  "sha": "1332b7757682",
+  "source": "apple-touch-icon",
+  "w": 256
+ },
+ "cts": {
+  "color": "#E31E24",
+  "h": 100,
+  "sha": "7117cd03852b",
+  "source": "icon del catalogo",
+  "w": 350
+ },
+ "danjohn": {
+  "color": null,
+  "h": 115,
+  "sha": "896c7ec28a69",
+  "source": "icon del catalogo",
+  "w": 512
+ },
+ "deborahmilano": {
+  "color": "#AE1E2F",
+  "h": 180,
+  "sha": "d876932491a5",
+  "source": "apple-touch-icon",
+  "w": 180
+ },
+ "decathlon": {
+  "color": "#3643BA",
+  "h": 32,
+  "sha": "6bcbe981e000",
+  "source": "favicon.ico",
+  "w": 32
+ },
+ "deco": {
+  "color": "#003399",
+  "h": 32,
+  "sha": "434f99ccc50a",
+  "source": "link icon",
+  "w": 32
+ },
+ "deichmann": {
+  "color": "#018E54",
+  "h": 48,
+  "sha": "c89346506aec",
+  "source": "link icon",
+  "w": 48
+ },
+ "dem": {
+  "color": "#1863AE",
+  "h": 300,
+  "sha": "eeea97f3284b",
+  "source": "apple-touch-icon",
+  "w": 300
+ },
+ "despar": {
+  "color": "#0E6C31",
+  "h": 15,
+  "sha": "1bdf723a215f",
+  "source": "favicon.ico",
+  "w": 16
+ },
+ "determarket": {
+  "color": "#5DA1D4",
+  "h": 180,
+  "sha": "a859e77798bb",
+  "source": "apple-touch-icon",
+  "w": 180
+ },
+ "diesel": {
+  "unreachable": true
+ },
+ "dok": {
+  "color": "#DF7C23",
+  "h": 145,
+  "sha": "8e4c8efeaec4",
+  "source": "icon del catalogo",
+  "w": 174
+ },
+ "dorabella": {
+  "color": "#A67D35",
+  "h": 256,
+  "sha": "14c5379445f7",
+  "source": "icon del catalogo",
+  "w": 256
+ },
+ "douglas": {
+  "unreachable": true
+ },
+ "dpiu": {
+  "color": "#025CA8",
+  "h": 152,
+  "sha": "e0eafd2c62a5",
+  "source": "icon del catalogo",
+  "w": 152
+ },
+ "drmax": {
+  "unreachable": true
+ },
+ "eataly": {
+  "color": "#6C3C36",
+  "h": 152,
+  "sha": "762792846a34",
+  "source": "link icon",
+  "w": 152
+ },
+ "ekom": {
+  "unreachable": true
+ },
+ "elenamiro": {
+  "color": "#B09864",
+  "h": 32,
+  "sha": "99ee4daf359d",
+  "source": "link icon",
+  "w": 32
+ },
+ "emi": {
+  "color": "#1E428A",
+  "h": 255,
+  "sha": "04a11402d0ac",
+  "source": "link icon",
+  "w": 255
+ },
+ "emmezetamoda": {
+  "color": "#F52943",
+  "h": 180,
+  "sha": "c844893e1c72",
+  "source": "apple-touch-icon",
+  "w": 180
+ },
+ "enilive": {
+  "color": "#0284AA",
+  "h": 180,
+  "sha": "8ab31b0242f6",
+  "source": "apple-touch-icon",
+  "w": 181
+ },
+ "erbolario": {
+  "color": "#335439",
+  "h": 180,
+  "sha": "821e24f9737b",
+  "source": "apple-touch-icon",
+  "w": 180
+ },
+ "esselunga": {
+  "color": "svg",
+  "h": 256,
+  "sha": "257f05bbe41a",
+  "source": "icon del catalogo",
+  "w": 256
+ },
+ "ethos": {
+  "unreachable": true
+ },
+ "euronics": {
+  "color": "#1D428A",
+  "h": 192,
+  "sha": "259f2605948f",
+  "source": "manifest",
+  "w": 192
+ },
+ "europam": {
+  "color": "#02457B",
+  "h": 300,
+  "sha": "5e8cf8f9f054",
+  "source": "apple-touch-icon",
+  "w": 300
+ },
+ "eurospesa": {
+  "color": "#B94C16",
+  "h": 180,
+  "sha": "02fa91886d0d",
+  "source": "apple-touch-icon",
+  "w": 180
+ },
+ "eurospin": {
+  "color": "#003961",
+  "h": 512,
+  "sha": "ad20eac30909",
+  "source": "manifest",
+  "w": 512
+ },
+ "expert": {
+  "none": true
+ },
+ "famila": {
+  "color": "#FF602E",
+  "h": 255,
+  "sha": "e2e5206fcf96",
+  "source": "link icon",
+  "w": 255
+ },
+ "feltrinelli": {
+  "unreachable": true
+ },
+ "fiorellarubino": {
+  "color": null,
+  "h": 32,
+  "sha": "bf6eeac8da99",
+  "source": "link icon",
+  "w": 32
+ },
+ "flyingtiger": {
+  "color": null,
+  "h": 139,
+  "sha": "85d9a1dcf907",
+  "source": "icon del catalogo",
+  "w": 514
+ },
+ "footlocker": {
+  "color": null,
+  "h": 512,
+  "sha": "4decb72fb110",
+  "source": "manifest",
+  "w": 512
+ },
+ "furla": {
+  "unreachable": true
+ },
+ "geox": {
+  "color": null,
+  "h": 180,
+  "sha": "9432a644b0d3",
+  "source": "apple-touch-icon",
+  "w": 180
+ },
+ "giocheria": {
+  "color": "#EEDE01",
+  "h": 180,
+  "sha": "aa5c0994c6ed",
+  "source": "apple-touch-icon",
+  "w": 180
+ },
+ "giorgelle": {
+  "color": "#F92F37",
+  "h": 272,
+  "sha": "1587ef86b204",
+  "source": "icon del catalogo",
+  "w": 1012
+ },
+ "giuntialpunto": {
+  "color": "#E44218",
+  "h": 16,
+  "sha": "366b458bb029",
+  "source": "link icon",
+  "w": 16
+ },
+ "goldenpoint": {
+  "unreachable": true
+ },
+ "grancasa": {
+  "color": "#AD0E1A",
+  "h": 180,
+  "sha": "c94ab09609ef",
+  "source": "apple-touch-icon",
+  "w": 180
+ },
+ "grandvision": {
+  "color": "#045CBC",
+  "h": 180,
+  "sha": "8f76be152851",
+  "source": "apple-touch-icon",
+  "w": 180
+ },
+ "guess": {
+  "color": null,
+  "h": 16,
+  "sha": "84a3256c5281",
+  "source": "favicon.ico",
+  "w": 16
+ },
+ "happycasa": {
+  "color": "#044078",
+  "h": 156,
+  "sha": "6a1eadd7af4b",
+  "source": "icon del catalogo",
+  "w": 600
+ },
+ "hm": {
+  "unreachable": true
+ },
+ "hugoboss": {
+  "unreachable": true
+ },
+ "ideabellezza": {
+  "color": null,
+  "h": 89,
+  "sha": "e592440d091c",
+  "source": "link icon",
+  "w": 89
+ },
+ "idromarket": {
+  "color": "#E22124",
+  "h": 512,
+  "sha": "1c5900ef3c3e",
+  "source": "icon del catalogo",
+  "w": 512
+ },
+ "ikea": {
+  "color": "svg",
+  "h": 256,
+  "sha": "7ea35848bbf7",
+  "source": "icon del catalogo",
+  "w": 256
+ },
+ "ilgigante": {
+  "color": "#001F5B",
+  "h": 180,
+  "sha": "3e232e158f18",
+  "source": "apple-touch-icon",
+  "w": 180
+ },
+ "intersport": {
+  "color": "#164196",
+  "h": 256,
+  "sha": "78ce07cbfdaf",
+  "source": "icon del catalogo",
+  "w": 256
+ },
+ "intimissimi": {
+  "color": null,
+  "h": 14,
+  "sha": "a52a5fabccb6",
+  "source": "link icon",
+  "w": 14
+ },
+ "iobimbo": {
+  "color": "#E72E43",
+  "h": 180,
+  "sha": "9f63ed61edbc",
+  "source": "apple-touch-icon",
+  "w": 180
+ },
+ "ip": {
+  "color": "#1388E6",
+  "h": 180,
+  "sha": "998cb66eb45f",
+  "source": "apple-touch-icon",
+  "w": 180
+ },
+ "iper": {
+  "color": "#EE3524",
+  "h": 32,
+  "sha": "642f415e10d5",
+  "source": "link icon",
+  "w": 26
+ },
+ "iperal": {
+  "color": "#3372B2",
+  "h": 877,
+  "sha": "d5325f618f3b",
+  "source": "apple-touch-icon",
+  "w": 1024
+ },
+ "ipertriscount": {
+  "color": "#FF5329",
+  "h": 180,
+  "sha": "b30e6061f551",
+  "source": "apple-touch-icon",
+  "w": 180
+ },
+ "isoladeitesori": {
+  "color": "#4EA40C",
+  "h": 180,
+  "sha": "038979eaa36a",
+  "source": "apple-touch-icon",
+  "w": 180
+ },
+ "italmark": {
+  "color": "#E20714",
+  "h": 192,
+  "sha": "9b45f4564b85",
+  "source": "manifest",
+  "w": 192
+ },
+ "jeanlouisdavid": {
+  "color": null,
+  "h": 180,
+  "sha": "3e44688bcad3",
+  "source": "apple-touch-icon",
+  "w": 180
+ },
+ "jeckerson": {
+  "unreachable": true
+ },
+ "jysk": {
+  "color": "#163E8B",
+  "h": 192,
+  "sha": "30e564e04e4f",
+  "source": "apple-touch-icon",
+  "w": 192
+ },
+ "kasanova": {
+  "color": "svg",
+  "h": 256,
+  "sha": "ac937ced97d0",
+  "source": "icon del catalogo",
+  "w": 256
+ },
+ "kiabi": {
+  "unreachable": true
+ },
+ "kiko": {
+  "color": null,
+  "h": 177,
+  "sha": "53d546c3c414",
+  "source": "icon del catalogo",
+  "w": 512
+ },
+ "lapiadineria": {
+  "color": "#8C2A33",
+  "h": 512,
+  "sha": "b610649c03d7",
+  "source": "link icon",
+  "w": 512
+ },
+ "lego": {
+  "color": "#ED0103",
+  "h": 48,
+  "sha": "f7b00d694b73",
+  "source": "favicon.ico",
+  "w": 48
+ },
+ "leroymerlin": {
+  "color": "#78BE20",
+  "h": 48,
+  "sha": "3abcd86b46ae",
+  "source": "favicon.ico",
+  "w": 48
+ },
+ "libreriecoop": {
+  "color": "#DE312B",
+  "h": 192,
+  "sha": "24a1ce669a80",
+  "source": "apple-touch-icon",
+  "w": 192
+ },
+ "lidl": {
+  "color": "#0050AA",
+  "h": 512,
+  "sha": "2f867003883f",
+  "source": "manifest",
+  "w": 512
+ },
+ "lindt": {
+  "color": "#DFBE78",
+  "h": 234,
+  "sha": "71b376b3f213",
+  "source": "link icon",
+  "w": 233
+ },
+ "liujo": {
+  "color": null,
+  "h": 180,
+  "sha": "a128020374d2",
+  "source": "apple-touch-icon",
+  "w": 180
+ },
+ "luisaspagnoli": {
+  "color": null,
+  "h": 96,
+  "sha": "e15b7ef8f47f",
+  "source": "link icon",
+  "w": 96
+ },
+ "marionnaud": {
+  "unreachable": true
+ },
+ "masupermercati": {
+  "color": "#BE1522",
+  "h": 180,
+  "sha": "d4dfef90b90a",
+  "source": "apple-touch-icon",
+  "w": 180
+ },
+ "maurys": {
+  "color": "#093167",
+  "h": 180,
+  "sha": "a80b4e18031f",
+  "source": "apple-touch-icon",
+  "w": 180
+ },
+ "maxco": {
+  "unreachable": true
+ },
+ "mcdonalds": {
+  "unreachable": true
+ },
+ "md": {
+  "color": "#FDE802",
+  "h": 180,
+  "sha": "175dc70dd225",
+  "source": "apple-touch-icon",
+  "w": 180
+ },
+ "mediaworld": {
+  "unreachable": true
+ },
+ "mercato": {
+  "color": "#EB3500",
+  "h": 240,
+  "sha": "495d2b7417bc",
+  "source": "link icon",
+  "w": 240
+ },
+ "metro": {
+  "unreachable": true
+ },
+ "migross": {
+  "color": "#DA2128",
+  "h": 16,
+  "sha": "107c2bdbdccf",
+  "source": "favicon.ico",
+  "w": 16
+ },
+ "mondadori": {
+  "color": "#A8001D",
+  "h": 24,
+  "sha": "8eb79d5e7b30",
+  "source": "link icon",
+  "w": 24
+ },
+ "motivi": {
+  "color": null,
+  "h": 86,
+  "sha": "f71c2aa955f4",
+  "source": "icon del catalogo",
+  "w": 441
+ },
+ "nashiargan": {
+  "color": "#75644F",
+  "h": 180,
+  "sha": "183b47d95d2a",
+  "source": "apple-touch-icon",
+  "w": 180
+ },
+ "naturasi": {
+  "unreachable": true
+ },
+ "nau": {
+  "color": "#2A4A2B",
+  "h": 209,
+  "sha": "a633ffb618e5",
+  "source": "link icon",
+  "w": 166
+ },
+ "nkd": {
+  "color": "#DF282C",
+  "h": 180,
+  "sha": "453cfcb81662",
+  "source": "apple-touch-icon",
+  "w": 180
+ },
+ "nunalie": {
+  "color": null,
+  "h": 180,
+  "sha": "210afa4a6336",
+  "source": "icon del catalogo",
+  "w": 180
+ },
+ "nuvolari": {
+  "unreachable": true
+ },
+ "oasitigre": {
+  "color": "#E95A0C",
+  "h": 512,
+  "sha": "865c7fbbaacc",
+  "source": "apple-touch-icon",
+  "w": 512
+ },
+ "obag": {
+  "color": null,
+  "h": 180,
+  "sha": "9e383b7e0a0f",
+  "source": "apple-touch-icon",
+  "w": 180
+ },
+ "obi": {
+  "unreachable": true
+ },
+ "okaidi": {
+  "unreachable": true
+ },
+ "oldwildwest": {
+  "color": "#B81B20",
+  "h": 512,
+  "sha": "9e1f1da7ce53",
+  "source": "manifest",
+  "w": 512
+ },
+ "oltre": {
+  "color": null,
+  "h": 191,
+  "sha": "5c5c5555e4bb",
+  "source": "icon del catalogo",
+  "w": 521
+ },
+ "opportunity": {
+  "color": "#1B477E",
+  "h": 154,
+  "sha": "609e639946ed",
+  "source": "icon del catalogo",
+  "w": 500
+ },
+ "originalmarines": {
+  "color": "#F2392F",
+  "h": 16,
+  "sha": "2a82f31f60c4",
+  "source": "link icon",
+  "w": 16
+ },
+ "ovs": {
+  "color": null,
+  "h": 180,
+  "sha": "e034e1f0f639",
+  "source": "apple-touch-icon",
+  "w": 180
+ },
+ "pam": {
+  "color": "#048744",
+  "h": 48,
+  "sha": "4f4e614bd5a2",
+  "source": "link icon",
+  "w": 48
+ },
+ "pan": {
+  "color": "#F6B316",
+  "h": 32,
+  "sha": "9874ed7b87dc",
+  "source": "link icon",
+  "w": 32
+ },
+ "pandora": {
+  "color": null,
+  "h": 48,
+  "sha": "4552af3ad294",
+  "source": "favicon.ico",
+  "w": 48
+ },
+ "paulshark": {
+  "color": null,
+  "h": 180,
+  "sha": "2139509a95b0",
+  "source": "apple-touch-icon",
+  "w": 180
+ },
+ "payback": {
+  "color": "#254AA0",
+  "h": 172,
+  "sha": "92f2d9628ea7",
+  "source": "link icon",
+  "w": 168
+ },
+ "penny": {
+  "color": "svg",
+  "h": 256,
+  "sha": "43b9ccde2f05",
+  "source": "icon del catalogo",
+  "w": 256
+ },
+ "pennyblack": {
+  "unreachable": true
+ },
+ "pepco": {
+  "color": "#0B71D7",
+  "h": 256,
+  "sha": "5d3f968068c4",
+  "source": "link icon",
+  "w": 256
+ },
+ "petitbateau": {
+  "color": "#042E60",
+  "h": 256,
+  "sha": "57be0afdf70d",
+  "source": "manifest",
+  "w": 256
+ },
+ "pewex": {
+  "color": "#163167",
+  "h": 180,
+  "sha": "0bde0a37a308",
+  "source": "apple-touch-icon",
+  "w": 180
+ },
+ "piazzaitalia": {
+  "color": "svg",
+  "h": 256,
+  "sha": "042d435eacc9",
+  "source": "icon del catalogo",
+  "w": 256
+ },
+ "pim": {
+  "color": "#2BA955",
+  "h": 500,
+  "sha": "4c7612ab81c3",
+  "source": "apple-touch-icon",
+  "w": 500
+ },
+ "pinalli": {
+  "unreachable": true
+ },
+ "pittarello": {
+  "color": "#D60812",
+  "h": 256,
+  "sha": "d31ad23b2833",
+  "source": "icon del catalogo",
+  "w": 256
+ },
+ "pittarosso": {
+  "unreachable": true
+ },
+ "pizzium": {
+  "color": "#CF2A17",
+  "h": 300,
+  "sha": "8d1ec4382940",
+  "source": "apple-touch-icon",
+  "w": 300
+ },
+ "pokehouse": {
+  "color": "#FF83AF",
+  "h": 180,
+  "sha": "107c1c7218b1",
+  "source": "apple-touch-icon",
+  "w": 180
+ },
+ "pompea": {
+  "color": null,
+  "h": 48,
+  "sha": "4d464615de26",
+  "source": "icon del catalogo",
+  "w": 186
+ },
+ "prenatal": {
+  "color": "#E71E6E",
+  "h": 180,
+  "sha": "e60dea5509b9",
+  "source": "apple-touch-icon",
+  "w": 180
+ },
+ "primadonna": {
+  "color": null,
+  "h": 180,
+  "sha": "3bc599158fb9",
+  "source": "apple-touch-icon",
+  "w": 180
+ },
+ "primigi": {
+  "color": null,
+  "h": 55,
+  "sha": "92f0b41d91e6",
+  "source": "apple-touch-icon",
+  "w": 55
+ },
+ "prix": {
+  "color": "#79BD1F",
+  "h": 512,
+  "sha": "9eaa30b65c32",
+  "source": "manifest",
+  "w": 512
+ },
+ "promod": {
+  "color": null,
+  "h": 180,
+  "sha": "3c3103cbeb9f",
+  "source": "apple-touch-icon",
+  "w": 180
+ },
+ "q8": {
+  "color": "#1E3C8C",
+  "h": 180,
+  "sha": "402fd265d34a",
+  "source": "apple-touch-icon",
+  "w": 180
+ },
+ "replay": {
+  "color": "#D81921",
+  "h": 512,
+  "sha": "a3de0a2eb26e",
+  "source": "manifest",
+  "w": 512
+ },
+ "rinascente": {
+  "unreachable": true
+ },
+ "risparmiocasa": {
+  "color": "#0E489A",
+  "h": 192,
+  "sha": "06e1819fd294",
+  "source": "manifest",
+  "w": 192
+ },
+ "rossopomodoro": {
+  "unreachable": true
+ },
+ "sacoph": {
+  "color": "#173E8B",
+  "h": 100,
+  "sha": "ce5db591809e",
+  "source": "icon del catalogo",
+  "w": 293
+ },
+ "salmoiraghi": {
+  "unreachable": true
+ },
+ "sandroferrone": {
+  "color": null,
+  "h": 32,
+  "sha": "46960b3913bc",
+  "source": "favicon.ico",
+  "w": 32
+ },
+ "scarpamondo": {
+  "color": "#003866",
+  "h": 196,
+  "sha": "595b2216b6d1",
+  "source": "link icon",
+  "w": 196
+ },
+ "scarpescarpe": {
+  "unreachable": true
+ },
+ "sensation": {
+  "color": "#CD007B",
+  "h": 150,
+  "sha": "1f56a749f9fa",
+  "source": "link icon",
+  "w": 150
+ },
+ "sephora": {
+  "unreachable": true
+ },
+ "shell": {
+  "color": "#FAC808",
+  "h": 512,
+  "sha": "0b5a363be793",
+  "source": "manifest",
+  "w": 512
+ },
+ "sigma": {
+  "color": "#E30613",
+  "h": 32,
+  "sha": "c03474d58841",
+  "source": "favicon.ico",
+  "w": 32
+ },
+ "signorvino": {
+  "color": "#853645",
+  "h": 64,
+  "sha": "e8bf36a1c5ab",
+  "source": "link icon",
+  "w": 64
+ },
+ "sisa": {
+  "color": "#5B8C32",
+  "h": 180,
+  "sha": "8ad70732278a",
+  "source": "apple-touch-icon",
+  "w": 180
+ },
+ "sisley": {
+  "color": null,
+  "h": 48,
+  "sha": "2fcb4dcd004e",
+  "source": "apple-touch-icon",
+  "w": 48
+ },
+ "sogegross": {
+  "color": "#F6A141",
+  "h": 182,
+  "sha": "1ef70c29097a",
+  "source": "apple-touch-icon",
+  "w": 201
+ },
+ "sole365": {
+  "color": "#F47920",
+  "h": 180,
+  "sha": "c13d4b458986",
+  "source": "apple-touch-icon",
+  "w": 180
+ },
+ "sorelleramonda": {
+  "color": "#E30713",
+  "h": 84,
+  "sha": "fccc6af123ed",
+  "source": "link icon",
+  "w": 84
+ },
+ "sport85": {
+  "color": "svg",
+  "h": 256,
+  "sha": "5aca4b6a5cac",
+  "source": "icon del catalogo",
+  "w": 256
+ },
+ "sportler": {
+  "unreachable": true
+ },
+ "stefanel": {
+  "color": null,
+  "h": 192,
+  "sha": "d36e412f0552",
+  "source": "apple-touch-icon",
+  "w": 192
+ },
+ "stroili": {
+  "color": null,
+  "h": 196,
+  "sha": "ec452f5d6328",
+  "source": "icon del catalogo",
+  "w": 196
+ },
+ "swarovski": {
+  "unreachable": true
+ },
+ "tallyweijl": {
+  "unreachable": true
+ },
+ "tamoil": {
+  "unreachable": true
+ },
+ "tecnomat": {
+  "unreachable": true
+ },
+ "tedi": {
+  "color": "#0477BA",
+  "h": 180,
+  "sha": "9bea023b742a",
+  "source": "apple-touch-icon",
+  "w": 180
+ },
+ "terranova": {
+  "color": null,
+  "h": 256,
+  "sha": "7bf32fa35711",
+  "source": "icon del catalogo",
+  "w": 256
+ },
+ "tezenis": {
+  "color": null,
+  "h": 241,
+  "sha": "0f9fa6bdae31",
+  "source": "icon del catalogo",
+  "w": 963
+ },
+ "thun": {
+  "color": "#008F9D",
+  "h": 64,
+  "sha": "0627686a0c1e",
+  "source": "link icon",
+  "w": 64
+ },
+ "tigota": {
+  "color": "#009CAD",
+  "h": 194,
+  "sha": "1c539ccaa367",
+  "source": "manifest",
+  "w": 194
+ },
+ "tigros": {
+  "unreachable": true
+ },
+ "timberland": {
+  "unreachable": true
+ },
+ "todis": {
+  "color": "#EA6319",
+  "h": 300,
+  "sha": "3813123a742a",
+  "source": "apple-touch-icon",
+  "w": 300
+ },
+ "tommyhilfiger": {
+  "unreachable": true
+ },
+ "topsupermercati": {
+  "color": "#E40F1B",
+  "h": 180,
+  "sha": "51ea72186d85",
+  "source": "apple-touch-icon",
+  "w": 180
+ },
+ "toyscenter": {
+  "color": "#1C4A94",
+  "h": 152,
+  "sha": "ba5d910902bc",
+  "source": "icon del catalogo",
+  "w": 152
+ },
+ "trony": {
+  "unreachable": true
+ },
+ "ubik": {
+  "color": "#981224",
+  "h": 205,
+  "sha": "88ee954bd0bc",
+  "source": "apple-touch-icon",
+  "w": 205
+ },
+ "uci": {
+  "unreachable": true
+ },
+ "unes": {
+  "none": true
+ },
+ "unieuro": {
+  "color": "#FF9933",
+  "h": 512,
+  "sha": "de13096d3681",
+  "source": "manifest",
+  "w": 512
+ },
+ "unigross": {
+  "color": "#022755",
+  "h": 180,
+  "sha": "27b69d5480b2",
+  "source": "apple-touch-icon",
+  "w": 180
+ },
+ "upim": {
+  "color": "#DD2E39",
+  "h": 256,
+  "sha": "db3f76c07ef1",
+  "source": "apple-touch-icon",
+  "w": 256
+ },
+ "viridea": {
+  "color": "#56AA03",
+  "h": 150,
+  "sha": "41759e75f5c0",
+  "source": "link icon",
+  "w": 150
+ },
+ "wycon": {
+  "color": null,
+  "h": 200,
+  "sha": "9efad3744235",
+  "source": "icon del catalogo",
+  "w": 200
+ },
+ "yamamay": {
+  "color": "#E1083E",
+  "h": 76,
+  "sha": "b7fd1bcdbcfb",
+  "source": "icon del catalogo",
+  "w": 512
+ },
+ "yvesrocher": {
+  "color": "svg",
+  "h": 256,
+  "sha": "8b2e5dc9c32d",
+  "source": "icon del catalogo",
+  "w": 256
+ },
+ "zara": {
+  "unreachable": true
+ },
+ "zoomiguana": {
+  "color": "#5A822E",
+  "h": 180,
+  "sha": "f1b3ddd23d59",
+  "source": "apple-touch-icon",
+  "w": 180
+ },
+ "zucchi": {
+  "color": "#DD052C",
+  "h": 396,
+  "sha": "bed00edf939a",
+  "source": "icon del catalogo",
+  "w": 1595
+ }
+}
