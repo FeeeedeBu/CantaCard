@@ -1,0 +1,83 @@
+# Due volte al mese controlla l'icona che l'app scaricherebbe per ogni negozio del catalogo (stessa
+# logica di image.SiteIconFetcher e image.IconColors, in tools/sitecheck/icons.py) e la confronta con
+# il controllo precedente (tools/sitecheck/icons-state.json): se un'icona è sparita, è diventata più
+# piccola o ha cambiato colore apre una pull request con il riepilogo, lo stato nuovo e il report
+# completo. I loghi non si scaricano nel repo: si correggono a mano il campo "icon" o il colore nel
+# catalogo, sempre con indirizzi sul sito del negozio. Alcuni siti rifiutano i server di GitHub:
+# per quelli si tiene lo stato precedente (vanno controllati dall'emulatore).
+# Serve "Allow GitHub Actions to create and approve pull requests" nelle impostazioni del repo.
+name: Icone dei negozi
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '41 4 9,23 * *' # il 9 e il 23 di ogni mese alle 04:41 UTC
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  icons:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+
+      - run: pip install pillow
+
+      # Catalogo e stato precedente dal branch principale (quello che l'app legge), anche se il
+      # workflow gira altrove.
+      - name: Controlla le icone
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          base="$(gh api "repos/$GITHUB_REPOSITORY" --jq .default_branch)"
+          echo "BASE=$base" >> "$GITHUB_ENV"
+          git fetch --depth=1 origin "$base"
+          git show "origin/$base:catalog/stores.json" > "$RUNNER_TEMP/stores.json"
+          git show "origin/$base:tools/sitecheck/icons-state.json" > "$RUNNER_TEMP/old.json" 2>/dev/null || echo '{}' > "$RUNNER_TEMP/old.json"
+          python tools/sitecheck/icons.py "$RUNNER_TEMP/stores.json" "$RUNNER_TEMP/report.md" "$RUNNER_TEMP/state.json" "$RUNNER_TEMP/old.json"
+          count="$(python tools/sitecheck/icons_diff.py "$RUNNER_TEMP/old.json" "$RUNNER_TEMP/state.json" "$RUNNER_TEMP/stores.json" "$RUNNER_TEMP/summary.md")"
+          echo "COUNT=$count" >> "$GITHUB_ENV"
+          cat "$RUNNER_TEMP/summary.md" >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: icons-report
+          path: |
+            ${{ runner.temp }}/report.md
+            ${{ runner.temp }}/summary.md
+            ${{ runner.temp }}/state.json
+
+      - name: Apri la pull request
+        if: env.COUNT != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          branch="icons/update"  # sempre lo stesso: una PR ancora aperta si aggiorna invece di aggiungerne un'altra
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git checkout -f -B "$branch" "origin/$BASE"
+          cp "$RUNNER_TEMP/state.json" tools/sitecheck/icons-state.json
+          cp "$RUNNER_TEMP/report.md" tools/sitecheck/icons-report.md
+          git add tools/sitecheck/icons-state.json tools/sitecheck/icons-report.md
+          git commit -m "Icone dei negozi $(date -u +%Y-%m-%d)"
+          git push --force -u origin "$branch"
+          body="$(cat "$RUNNER_TEMP/summary.md")
+
+          Controllo automatico con tools/sitecheck/icons.py (stessa logica dell'app). Il merge aggiorna solo lo stato di riferimento e il report: le correzioni (campo \"icon\" o colore nel catalogo) vanno fatte a mano. Report completo in tools/sitecheck/icons-report.md."
+          if ! out="$(gh api "repos/$GITHUB_REPOSITORY/pulls" -f title="Icone dei negozi $(date -u +%Y-%m-%d)" \
+              -f head="$branch" -f base="$BASE" -f body="$body" 2>&1)"; then
+            echo "$out"
+            if echo "$out" | grep -qi "already exists"; then
+              echo "PR già aperta per $branch: aggiornata col push"
+            else
+              echo "::error::PR non aperta (serve \"Allow GitHub Actions to create and approve pull requests\" nelle impostazioni del repo). Il branch $branch è pubblicato: la PR si può aprire a mano."
+              exit 1
+            fi
+          fi
