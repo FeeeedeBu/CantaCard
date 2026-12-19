@@ -38,9 +38,15 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.ExtendedFloatingActionButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Snackbar
+import androidx.compose.material3.SnackbarDuration
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.SnackbarResult
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -69,6 +75,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import dev.cantacard.BuildConfig
 import dev.cantacard.R
+import dev.cantacard.Undo
 import dev.cantacard.ui.news.NewsDot
 import dev.cantacard.app
 import dev.cantacard.image.rememberCardImage
@@ -97,6 +104,8 @@ import dev.cantacard.ui.SectionLabelStyle
 import dev.cantacard.ui.components.CARD_RATIO
 import dev.cantacard.ui.components.CardArt
 import dev.cantacard.ui.components.SearchField
+import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.filterNotNull
 import dev.cantacard.ui.headerColor
 import dev.cantacard.ui.TitleFont
 import dev.cantacard.ui.FestiveHats
@@ -133,8 +142,35 @@ fun CardListScreen(
     onNearbyDismiss: () -> Unit = {},
     /** Novità non ancora lette: pallino sul ⋮ e accanto a "Impostazioni". */
     newsUnseen: Boolean = false,
+    /** Ultima eliminazione o archiviazione dalla schermata della tessera: barra con "Annulla". */
+    undo: Undo? = null,
+    /** Pagina del cestino (voce del menu ⋮, solo se il cestino non è vuoto). */
+    onTrash: () -> Unit = {},
 ) {
     val cards by repository.cards.collectAsState()
+    val trash by repository.trash.collectAsState()
+    val snackbar = remember { SnackbarHostState() }
+    if (undo != null) {
+        val context = LocalContext.current
+        LaunchedEffect(undo) {
+            // Il null che lascia take() non deve chiudere la barra: si guardano solo le azioni
+            // nuove, e una nuova sostituisce quella mostrata.
+            undo.pending.filterNotNull().collectLatest { pending ->
+                if (!undo.take(pending)) return@collectLatest
+                val message = context.getString(
+                    if (pending.kind == Undo.Kind.TRASHED) R.string.undo_trashed else R.string.undo_archived,
+                    pending.card.name,
+                )
+                val result = snackbar.showSnackbar(message, context.getString(R.string.undo_action), duration = SnackbarDuration.Long)
+                if (result == SnackbarResult.ActionPerformed) {
+                    when (pending.kind) {
+                        Undo.Kind.TRASHED -> repository.untrash(pending.card.id, archived = pending.card.archived)
+                        Undo.Kind.ARCHIVED -> repository.setArchived(pending.card.id, false)
+                    }
+                }
+            }
+        }
+    }
     var query by rememberSaveable { mutableStateOf("") }
     // Filtro sotto l'intestazione: un'etichetta, oppure le archiviate.
     var label by rememberSaveable { mutableStateOf<String?>(null) }
@@ -194,6 +230,8 @@ fun CardListScreen(
                 onSync = onSync,
                 onSettings = onSettings,
                 newsUnseen = newsUnseen,
+                trashCount = trash.size,
+                onTrash = onTrash,
             )
             // Fissa sotto l'intestazione, fuori dalla griglia: arriva dopo che la lista è già
             // mostrata, e come primo elemento della griglia finiva sopra la parte visibile.
@@ -282,6 +320,34 @@ fun CardListScreen(
         // scorrimento passano alle tessere. Non durante il riordino, dove si trascina.
         if (festive && !reordering) Snowfall(Modifier.fillMaxSize())
 
+        // "Annulla" dopo Elimina o Archivia, sopra il pulsante "Aggiungi".
+        SnackbarHost(
+            snackbar,
+            Modifier
+                .align(Alignment.BottomCenter)
+                .navigationBarsPadding()
+                .padding(bottom = if (!all.isNullOrEmpty() && !reordering) 84.dp else 8.dp),
+        ) { data ->
+            // Nei colori dell'app (richiesta dell'utente): verde scuro delle intestazioni, angoli
+            // arrotondati come le tessere, "Annulla" in corallo.
+            Snackbar(
+                modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
+                shape = RoundedCornerShape(18.dp),
+                containerColor = Brand.Teal900,
+                contentColor = Color.White,
+                action = {
+                    TextButton(
+                        onClick = { data.performAction() },
+                        colors = ButtonDefaults.textButtonColors(contentColor = Brand.Coral),
+                    ) {
+                        Text(data.visuals.actionLabel.orEmpty(), fontWeight = FontWeight.Bold)
+                    }
+                },
+            ) {
+                Text(data.visuals.message, maxLines = 2, overflow = TextOverflow.Ellipsis)
+            }
+        }
+
         if (!all.isNullOrEmpty() && !reordering) {
             ExtendedFloatingActionButton(
                 onClick = onAdd,
@@ -315,6 +381,8 @@ private fun Header(
     onSync: () -> Unit,
     onSettings: () -> Unit,
     newsUnseen: Boolean,
+    trashCount: Int,
+    onTrash: () -> Unit,
 ) {
     val festive = rememberFestive()
     Box(
@@ -381,6 +449,17 @@ private fun Header(
                                 onClick = {
                                     menu = false
                                     onReorder()
+                                },
+                            )
+                        }
+                        if (trashCount > 0) {
+                            DropdownMenuItem(
+                                text = { Text(stringResource(R.string.trash_menu)) },
+                                leadingIcon = { MenuIcon(R.drawable.ic_delete) },
+                                trailingIcon = { Text(trashCount.toString(), style = MaterialTheme.typography.labelLarge) },
+                                onClick = {
+                                    menu = false
+                                    onTrash()
                                 },
                             )
                         }

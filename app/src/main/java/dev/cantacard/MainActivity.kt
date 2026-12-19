@@ -72,7 +72,7 @@ class MainActivity : ComponentActivity() {
                     onSortChange = { app.changeOrder(favorites = false, it) },
                     onFavoritesOrderChange = { app.changeOrder(favorites = true, it) },
                     onImport = backup::importFromApp,
-                    onOpen = { card -> startActivity(ShowCardActivity.intent(this, card.id)) },
+                    onOpen = { card -> startActivity(ShowCardActivity.intent(this, card.id, fromList = true)) },
                     onAdd = { startActivity(StorePickerActivity.add(this)) },
                     onRestore = backup::restore,
                     onSync = { showSync = true },
@@ -91,6 +91,8 @@ class MainActivity : ComponentActivity() {
                     },
                     onNearbyDismiss = { app.nearby.setEnabled(NearbySource.STORES, false) },
                     newsUnseen = newsUnseen,
+                    undo = app.undo,
+                    onTrash = { startActivity(Intent(this, TrashActivity::class.java)) },
                 )
 
                 if (showSync) SyncSettingsDialog(backup) { showSync = false }

@@ -98,8 +98,33 @@
     <string name="archived_done">Tessera archiviata: la trovi in «Archiviate»</string>
     <string name="unarchived_done">Tessera tolta dall\'archivio</string>
     <string name="delete_title">Eliminare la tessera?</string>
-    <string name="delete_message">«%1$s» verrà eliminata da questo telefono.</string>
-    <string name="delete_message_synced">«%1$s» verrà eliminata da questo telefono e dagli altri sincronizzati.</string>
+    <string name="delete_message">«%1$s» andrà nel cestino: potrai ripristinarla per 30 giorni.</string>
+    <string name="delete_message_synced">«%1$s» andrà nel cestino, anche sugli altri telefoni sincronizzati: potrai ripristinarla per 30 giorni.</string>
+    <string name="trashed_done">Tessera spostata nel cestino</string>
+    <string name="undo_trashed">«%1$s» spostata nel cestino</string>
+    <string name="undo_archived">«%1$s» archiviata</string>
+    <string name="undo_action">Annulla</string>
+    <string name="trash_menu">Cestino</string>
+    <string name="trash_title">Cestino</string>
+    <string name="trash_info">Le tessere eliminate restano qui per 30 giorni, poi si eliminano da sole.</string>
+    <string name="trash_info_synced">Le tessere eliminate restano qui per 30 giorni, poi si eliminano da sole. Il cestino è lo stesso su tutti i telefoni sincronizzati.</string>
+    <string name="trash_deleted_on">Eliminata il %1$s · %2$s</string>
+    <plurals name="trash_days_left">
+        <item quantity="one">ancora %d giorno</item>
+        <item quantity="other">ancora %d giorni</item>
+    </plurals>
+    <string name="trash_restore">Ripristina</string>
+    <string name="trash_restored">«%1$s» ripristinata</string>
+    <string name="trash_delete_forever">Elimina per sempre</string>
+    <string name="trash_delete_title">Eliminare per sempre?</string>
+    <string name="trash_delete_message">«%1$s» verrà eliminata e non si potrà più ripristinare.</string>
+    <string name="trash_empty_action">Svuota il cestino</string>
+    <string name="trash_empty_title">Svuotare il cestino?</string>
+    <plurals name="trash_empty_message">
+        <item quantity="one">La tessera nel cestino verrà eliminata per sempre.</item>
+        <item quantity="other">Le %d tessere nel cestino verranno eliminate per sempre.</item>
+    </plurals>
+    <string name="trash_empty_state">Il cestino è vuoto.</string>
 
     <!-- Aggiunta e modifica -->
     <string name="add_card_title">Nuova tessera</string>

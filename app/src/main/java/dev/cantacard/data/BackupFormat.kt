@@ -153,5 +153,30 @@ object BackupMerge {
         return Result(byId.values.toList(), added, updated, duplicates)
     }
 
+    /**
+     * Nuovo stato del telefono dopo il ripristino di [incoming] su [current] (tessere più
+     * cancellate), con le regole di [merge]. Le tessere nel cestino contano come cancellate: una
+     * che è anche nel backup torna fuori. Con [RestoreMode.ADD] le altre restano nel cestino, con
+     * [RestoreMode.REPLACE] se ne vanno come le tessere sostituite.
+     *
+     * Una tessera ripristinata che era stata cancellata (o era nel cestino) torna "modificata
+     * adesso" ([now]), così la sincronizzazione non la ricancella; quelle sostituite contano come
+     * cancellate.
+     */
+    fun apply(current: CardSnapshot, incoming: List<Card>, mode: RestoreMode, now: Long): Pair<CardSnapshot, Result> {
+        val (trashed, kept) = current.cards.partition { it.trashed }
+        val trashedIds = trashed.mapTo(HashSet()) { it.id }
+        val merged = merge(kept, incoming, mode)
+        val ids = merged.cards.mapTo(HashSet()) { it.id }
+        val cards = merged.cards.map {
+            if (it.id in current.deleted || it.id in trashedIds) it.copy(updatedAt = maxOf(it.updatedAt, now)) else it
+        }
+        val stillTrashed = if (mode == RestoreMode.ADD) trashed.filter { it.id !in ids } else emptyList()
+        val keep = ids + stillTrashed.map { it.id }
+        val removed = current.cards.filter { it.id !in keep }.associate { it.id to now }
+        val snapshot = CardSnapshot(cards + stillTrashed, current.deleted - ids + removed)
+        return snapshot to Result(snapshot.cards, merged.added, merged.updated, merged.duplicates)
+    }
+
     private fun codeKey(card: Card): String = card.formatName + "|" + card.number.trim()
 }

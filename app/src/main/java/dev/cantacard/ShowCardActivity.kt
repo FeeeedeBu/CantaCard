@@ -89,6 +89,7 @@ open class ShowCardActivity : ComponentActivity() {
         }
 
         val requestedId = intent.getStringExtra(EXTRA_CARD_ID)
+        val fromList = intent.getBooleanExtra(EXTRA_FROM_LIST, false)
         if (requestedId == null && !locked && !intent.getBooleanExtra(EXTRA_FIRST, false)) {
             finish()
             return
@@ -163,20 +164,22 @@ open class ShowCardActivity : ComponentActivity() {
                         onBack = ::finish,
                         onToggleFavorite = { repository.toggleFavorite(card.id) },
                         onEdit = { startActivity(EditCardActivity.edit(this@ShowCardActivity, card.id)) },
+                        // Nel cestino per 30 giorni (le immagini restano fino all'eliminazione definitiva).
                         onDelete = {
-                            repository.delete(card.id)
-                            app.images.delete(card.image)
-                            app.images.delete(card.backImage)
+                            repository.trash(card.id)
+                            app.undo.offer(Undo.Kind.TRASHED, card)
+                            if (!fromList) Toast.makeText(this@ShowCardActivity, R.string.trashed_done, Toast.LENGTH_SHORT).show()
                             finish()
                         },
                         onArchive = { archived ->
                             repository.setArchived(card.id, archived)
-                            Toast.makeText(
-                                this@ShowCardActivity,
-                                if (archived) R.string.archived_done else R.string.unarchived_done,
-                                Toast.LENGTH_SHORT,
-                            ).show()
-                            if (archived) finish()
+                            if (archived) {
+                                app.undo.offer(Undo.Kind.ARCHIVED, card)
+                                if (!fromList) Toast.makeText(this@ShowCardActivity, R.string.archived_done, Toast.LENGTH_SHORT).show()
+                                finish()
+                            } else {
+                                Toast.makeText(this@ShowCardActivity, R.string.unarchived_done, Toast.LENGTH_SHORT).show()
+                            }
                         },
                         isSynced = { app.sync.state.value.enabled },
                         onPin = if (canPin) {
@@ -247,8 +250,14 @@ open class ShowCardActivity : ComponentActivity() {
         internal const val EXTRA_FIRST_CARD = "dev.cantacard.extra.FIRST_CARD"
         private const val EXTRA_FIRST = EXTRA_FIRST_CARD
 
-        fun intent(context: Context, cardId: String): Intent =
-            Intent(context, ShowCardActivity::class.java).putExtra(EXTRA_CARD_ID, cardId)
+        /** Aperta dalla lista: dopo Elimina o Archivia l'"Annulla" lo mostra la lista, senza avvisi qui. */
+        private const val EXTRA_FROM_LIST = "dev.cantacard.extra.FROM_LIST"
+
+        fun intent(context: Context, cardId: String, fromList: Boolean = false): Intent =
+            Intent(context, ShowCardActivity::class.java)
+                .putExtra(EXTRA_CARD_ID, cardId)
+                // Solo se serve: scorciatoie e widget restano con gli intent di prima.
+                .apply { if (fromList) putExtra(EXTRA_FROM_LIST, true) }
 
         /** La prima tessera della lista (preferite, poi le altre), per il riquadro rapido. */
         fun first(context: Context): Intent =

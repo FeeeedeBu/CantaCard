@@ -113,14 +113,8 @@ class Backup(
         val committed = commitImages(backup.content.cards, backup.imageFiles, images)
         val incoming = backup.content.cards.map { it.withImages(committed[it.id]) }
         val (merged, previous) = repository.replace { current ->
-            val merged = BackupMerge.merge(current.cards, incoming, mode)
-            val now = clock()
-            val ids = merged.cards.mapTo(HashSet()) { it.id }
-            // Una tessera ripristinata che era stata cancellata qui torna "modificata adesso",
-            // così la sincronizzazione non la ricancella; quelle sostituite contano come cancellate.
-            val cards = merged.cards.map { if (it.id in current.deleted) it.copy(updatedAt = maxOf(it.updatedAt, now)) else it }
-            val removed = current.cards.filter { it.id !in ids }.associate { it.id to now }
-            CardSnapshot(cards, current.deleted - ids + removed) to (merged to current.cards)
+            val (next, merged) = BackupMerge.apply(current, incoming, mode, clock())
+            next to (merged to current.cards)
         }
         val candidates = previous.flatMap { it.imageFiles() } + committed.values.flatMap { it.files() }
         deleteUnusedImages(candidates, merged.cards, images)

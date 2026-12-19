@@ -27,13 +27,24 @@ class CardRepository(
     private val clock: () -> Long = System::currentTimeMillis,
 ) {
     private val mutex = Mutex()
+    private val _all = MutableStateFlow<List<Card>?>(null)
     private val _cards = MutableStateFlow<List<Card>?>(null)
+    private val _trash = MutableStateFlow<List<Card>>(emptyList())
 
     /** Tessere cancellate, protette da [mutex]. */
     private var deleted: Map<String, Long> = emptyMap()
 
-    /** `null` finché il file non è stato letto. */
+    /**
+     * Le tessere, senza quelle nel cestino: lista, widget, scorciatoie, tessere vicine, backup.
+     * `null` finché il file non è stato letto.
+     */
     val cards: StateFlow<List<Card>?> = _cards.asStateFlow()
+
+    /** Tutte, cestino compreso: per la sincronizzazione, che deve portare anche il cestino. */
+    val all: StateFlow<List<Card>?> = _all.asStateFlow()
+
+    /** Tessere nel cestino, dall'ultima eliminata. */
+    val trash: StateFlow<List<Card>> = _trash.asStateFlow()
 
     init {
         scope.launch(Dispatchers.IO) {
@@ -41,6 +52,7 @@ class CardRepository(
         }
     }
 
+    /** Tessera fuori dal cestino con questo id. */
     fun find(id: String): Card? = _cards.value?.firstOrNull { it.id == id }
 
     /** Aggiunge la tessera o sostituisce quella con lo stesso id (segna l'ora della modifica). */
@@ -58,9 +70,47 @@ class CardRepository(
         CardSnapshot(snapshot.cards + added, snapshot.deleted - added.map { it.id }.toSet())
     }
 
-    /** Elimina la tessera e ricorda la cancellazione, così non ricompare da un altro telefono. */
+    /**
+     * Elimina subito la tessera, senza passare dal cestino, e ricorda la cancellazione, così non
+     * ricompare da un altro telefono.
+     */
     fun delete(id: String): Job = update { snapshot ->
         CardSnapshot(snapshot.cards.filterNot { it.id == id }, snapshot.deleted + (id to clock()))
+    }
+
+    /**
+     * Sposta la tessera nel cestino, per [Card.TRASH_DAYS] giorni. È una modifica come le altre: con
+     * la sincronizzazione va nel cestino anche sugli altri telefoni.
+     */
+    fun trash(id: String): Job = modify(id) {
+        if (it.trashed) it else it.copy(trashedAt = clock(), archived = true, updatedAt = clock())
+    }
+
+    /**
+     * Toglie la tessera dal cestino: torna tra le attive, o tra le archiviate con [archived]
+     * ("Annulla" subito dopo l'eliminazione di una tessera archiviata).
+     */
+    fun untrash(id: String, archived: Boolean = false): Job = modify(id) {
+        if (!it.trashed) it else it.copy(trashedAt = 0L, archived = archived, updatedAt = clock())
+    }
+
+    /**
+     * Elimina per sempre le tessere del cestino scelte da [select] (le altre restano), ricordando la
+     * cancellazione come [delete].
+     * @return le tessere eliminate, per cancellarne le immagini.
+     */
+    suspend fun purge(select: (Card) -> Boolean): List<Card> = replace { snapshot ->
+        val gone = snapshot.cards.filter { it.trashed && select(it) }
+        if (gone.isEmpty()) return@replace snapshot to gone
+        val ids = gone.mapTo(HashSet()) { it.id }
+        val now = clock()
+        CardSnapshot(snapshot.cards.filterNot { it.id in ids }, snapshot.deleted + ids.associateWith { now }) to gone
+    }
+
+    /** Elimina per sempre le tessere nel cestino da più di [Card.TRASH_DAYS] giorni. */
+    suspend fun purgeExpired(): List<Card> {
+        val limit = clock() - Card.TRASH_MS
+        return purge { it.trashedAt < limit }
     }
 
     fun toggleFavorite(id: String): Job = modify(id) { it.copy(favorite = !it.favorite, updatedAt = clock()) }
@@ -133,8 +183,9 @@ class CardRepository(
      */
     suspend fun <T> replace(transform: (CardSnapshot) -> Pair<CardSnapshot, T>): T = withContext(Dispatchers.IO) {
         mutex.withLock {
-            val (next, result) = transform(current())
-            commit(next)
+            val current = current()
+            val (next, result) = transform(current)
+            if (next != current) commit(next)
             result
         }
     }
@@ -150,21 +201,29 @@ class CardRepository(
         }
 
     private fun current(): CardSnapshot {
-        if (_cards.value == null) load()
-        return CardSnapshot(_cards.value.orEmpty(), deleted)
+        if (_all.value == null) load()
+        return CardSnapshot(_all.value.orEmpty(), deleted)
     }
 
     private fun load() {
         val snapshot = store.read()
         deleted = snapshot.deleted
-        _cards.value = snapshot.cards
+        publish(snapshot.cards)
+    }
+
+    /** Aggiorna insieme le tre liste osservate. */
+    private fun publish(cards: List<Card>) {
+        val (trashed, kept) = cards.partition { it.trashed }
+        _trash.value = trashed.sortedByDescending { it.trashedAt }
+        _cards.value = kept
+        _all.value = cards
     }
 
     private fun commit(next: CardSnapshot) {
         // Le cancellate più vecchie di un anno non servono più: ogni telefono ha avuto il tempo di saperlo.
         val horizon = clock() - DELETED_KEEP_MS
         deleted = next.deleted.filterValues { it >= horizon }
-        _cards.value = next.cards
+        publish(next.cards)
         try {
             store.write(CardSnapshot(next.cards, deleted))
         } catch (e: IOException) {

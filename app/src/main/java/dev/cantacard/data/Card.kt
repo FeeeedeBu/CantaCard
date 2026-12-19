@@ -58,8 +58,18 @@ data class Card(
      * all'apertura della tessera si può riscaricare da sola (dalla 0.4.3, vedi `SiteIconRefresher`).
      */
     val siteIcon: Boolean = false,
+    /**
+     * Nel cestino da questo momento (epoch millis), 0 se no (dal 19/12/2026). Nel cestino la tessera
+     * è anche [archived]: le versioni precedenti dell'app, che non conoscono il cestino, la
+     * mostrano tra le archiviate invece che in mezzo alle altre. Dopo [TRASH_DAYS] giorni si
+     * elimina da sola (vedi `CardRepository.purge`).
+     */
+    val trashedAt: Long = 0L,
 ) {
     val format: CodeFormat? get() = CodeFormat.fromName(formatName)
+
+    /** Nel cestino: non compare da nessuna parte tranne che nella pagina del cestino. */
+    val trashed: Boolean get() = trashedAt > 0
 
     /** [expiry] come data, `null` se manca o non è valida. */
     val expiryDate: LocalDate? get() = parseDate(expiry)
@@ -87,6 +97,10 @@ data class Card(
         }
 
         const val MAX_LABEL_LENGTH = 30
+
+        /** Giorni nel cestino prima dell'eliminazione definitiva. */
+        const val TRASH_DAYS = 30L
+        val TRASH_MS: Long = TRASH_DAYS * 24 * 60 * 60 * 1000
         private val spaces = Regex("\\s+")
     }
 }

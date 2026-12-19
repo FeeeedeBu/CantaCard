@@ -40,6 +40,9 @@ class CantaCardApp : Application() {
     /** Sincronizzazione tra telefoni (creata alla prima apertura della lista, fuori dal thread principale). */
     val sync: Sync by lazy { Sync(this, cards, images, appScope) }
 
+    /** "Annulla" dopo Elimina o Archivia, mostrato dalla lista. */
+    val undo = Undo()
+
     /** Scorciatoie e widget allineati alle tessere. */
     private val quickAccess by lazy { QuickAccess(this, cards, images, listPrefs, appScope) }
 
@@ -86,6 +89,8 @@ class CantaCardApp : Application() {
         // Icona «Tessere» allineata all'impostazione (le preferenze possono tornare da un backup di
         // Android, lo stato dell'icona no). In background: non rallenta l'avvio.
         appScope.launch(Dispatchers.IO) { LockScreenIcon.setEnabled(this@CantaCardApp, listPrefs.showWhenLocked.value) }
+        // Tessere nel cestino da più di 30 giorni: eliminate per sempre (dopo la lettura del file).
+        appScope.launch(Dispatchers.IO) { purgeExpiredTrash() }
     }
 }
 

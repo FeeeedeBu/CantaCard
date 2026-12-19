@@ -96,8 +96,33 @@
     <string name="archived_done">Card archived: you’ll find it under “Archived”</string>
     <string name="unarchived_done">Card unarchived</string>
     <string name="delete_title">Delete the card?</string>
-    <string name="delete_message">“%1$s” will be deleted from this phone.</string>
-    <string name="delete_message_synced">“%1$s” will be deleted from this phone and the other synced phones.</string>
+    <string name="delete_message">“%1$s” will go to the bin: you can restore it for 30 days.</string>
+    <string name="delete_message_synced">“%1$s” will go to the bin, on the other synced phones too: you can restore it for 30 days.</string>
+    <string name="trashed_done">Card moved to the bin</string>
+    <string name="undo_trashed">“%1$s” moved to the bin</string>
+    <string name="undo_archived">“%1$s” archived</string>
+    <string name="undo_action">Undo</string>
+    <string name="trash_menu">Bin</string>
+    <string name="trash_title">Bin</string>
+    <string name="trash_info">Deleted cards stay here for 30 days, then they are deleted for good.</string>
+    <string name="trash_info_synced">Deleted cards stay here for 30 days, then they are deleted for good. The bin is the same on all synced phones.</string>
+    <string name="trash_deleted_on">Deleted on %1$s · %2$s</string>
+    <plurals name="trash_days_left">
+        <item quantity="one">%d day left</item>
+        <item quantity="other">%d days left</item>
+    </plurals>
+    <string name="trash_restore">Restore</string>
+    <string name="trash_restored">“%1$s” restored</string>
+    <string name="trash_delete_forever">Delete for good</string>
+    <string name="trash_delete_title">Delete for good?</string>
+    <string name="trash_delete_message">“%1$s” will be deleted and can no longer be restored.</string>
+    <string name="trash_empty_action">Empty the bin</string>
+    <string name="trash_empty_title">Empty the bin?</string>
+    <plurals name="trash_empty_message">
+        <item quantity="one">The card in the bin will be deleted for good.</item>
+        <item quantity="other">The %d cards in the bin will be deleted for good.</item>
+    </plurals>
+    <string name="trash_empty_state">The bin is empty.</string>
 
     <!-- Add and edit -->
     <string name="add_card_title">New card</string>

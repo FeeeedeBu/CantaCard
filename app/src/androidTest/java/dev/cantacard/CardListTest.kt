@@ -6,6 +6,7 @@ import androidx.compose.ui.test.performClick
 import androidx.test.core.app.ActivityScenario
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import org.junit.After
+import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -19,13 +20,18 @@ class CardListTest {
 
     private val cards = TestCards()
 
+    @Before
+    fun setUp() = cards.firstInList()
+
     @After
     fun tearDown() = cards.clear()
 
     @Test
     fun listShowsCardsAndOpensOne() {
-        cards.add("Alfa di prova", "1234567890128", "EAN_13")
-        cards.add("Beta di prova", "BETA-77", "CODE_128")
+        // In cima alla lista anche sopra tessere vere (preferite "usate tra qualche ora"), così il
+        // tocco non finisce sotto "Aggiungi" o fuori schermo.
+        cards.add("Alfa di prova", "1234567890128", "EAN_13", favorite = true, lastUsed = TestCards.usedIn(2))
+        cards.add("Beta di prova", "BETA-77", "CODE_128", favorite = true, lastUsed = TestCards.usedIn(1))
         ActivityScenario.launch(MainActivity::class.java).use {
             compose.waitUntil(TIMEOUT) { compose.onAllNodesWithTextExists("Alfa di prova") }
             compose.onNodeWithText("Beta di prova").assertExists()

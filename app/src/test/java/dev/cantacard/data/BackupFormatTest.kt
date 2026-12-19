@@ -116,4 +116,46 @@ class BackupFormatTest {
         assertEquals(2, result.added)
         assertEquals(0, result.duplicates)
     }
+
+    private fun trashed(id: String) = card(id).copy(archived = true, trashedAt = 500L, updatedAt = 500L)
+
+    @Test
+    fun cardInTheBinComesBackFromTheBackup() {
+        // "a" è nel cestino (modificata dopo il backup), "b" nel cestino e non nel backup.
+        val current = CardSnapshot(listOf(card("x"), trashed("a"), trashed("b")))
+        val incoming = listOf(card("a").copy(updatedAt = 100L))
+        val (next, result) = BackupMerge.apply(current, incoming, RestoreMode.ADD, now = 1_000L)
+        val a = next.cards.single { it.id == "a" }
+        assertFalse(a.trashed)
+        assertFalse(a.archived)
+        // "Modificata adesso": la sincronizzazione non la rimette nel cestino.
+        assertEquals(1_000L, a.updatedAt)
+        assertEquals(1, result.added)
+        // Le altre del cestino restano lì, con le loro immagini (le tessere del risultato).
+        assertTrue(next.cards.single { it.id == "b" }.trashed)
+        assertEquals(setOf("x", "a", "b"), result.cards.map { it.id }.toSet())
+        assertEquals(emptyMap<String, Long>(), next.deleted)
+    }
+
+    @Test
+    fun replaceEmptiesTheBin() {
+        val current = CardSnapshot(listOf(card("x"), trashed("b")), deleted = mapOf("c" to 10L))
+        val incoming = listOf(card("c").copy(updatedAt = 5L), card("d"))
+        val (next, _) = BackupMerge.apply(current, incoming, RestoreMode.REPLACE, now = 1_000L)
+        assertEquals(listOf("c", "d"), next.cards.map { it.id })
+        // "c" era cancellata qui: torna "modificata adesso".
+        assertEquals(1_000L, next.cards[0].updatedAt)
+        // Sostituite: quella attiva e quella nel cestino contano come cancellate.
+        assertEquals(mapOf("x" to 1_000L, "b" to 1_000L), next.deleted)
+    }
+
+    @Test
+    fun duplicateOfACardInTheBinIsAdded() {
+        // Stesso numero di una tessera nel cestino ma id diverso: non è un doppione di quelle attive.
+        val current = CardSnapshot(listOf(trashed("a")))
+        val incoming = listOf(card("z", number = trashed("a").number))
+        val (next, result) = BackupMerge.apply(current, incoming, RestoreMode.ADD, now = 1_000L)
+        assertEquals(1, result.added)
+        assertEquals(setOf("a", "z"), next.cards.map { it.id }.toSet())
+    }
 }

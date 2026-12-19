@@ -104,6 +104,8 @@ object CardJson {
         if (card.placesReset > 0) put("placesReset", card.placesReset)
         // Dalla 0.4.3: icona scaricata dal sito, riscaricata all'apertura.
         if (card.siteIcon) put("siteIcon", true)
+        // Dal 19/12/2026: nel cestino (le versioni precedenti la vedono solo archiviata).
+        if (card.trashedAt > 0) put("trashedAt", card.trashedAt)
     }
 
     /** `null` se mancano i campi indispensabili (id, numero, formato) o il record è malformato. */
@@ -138,6 +140,7 @@ object CardJson {
                 places = readPlaces(o),
                 placesReset = o.optLong("placesReset", 0L).coerceAtLeast(0L),
                 siteIcon = o.optBoolean("siteIcon", false),
+                trashedAt = o.optLong("trashedAt", 0L).coerceAtLeast(0L),
             )
         }
     } catch (e: JSONException) {

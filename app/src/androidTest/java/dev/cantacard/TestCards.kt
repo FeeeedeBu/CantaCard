@@ -30,6 +30,8 @@ class TestCards {
         storeId: String? = null,
         places: List<CardPlace> = emptyList(),
         lastUsed: Long = 0L,
+        /** Nel cestino da questo momento (come dopo Elimina), 0 = no. */
+        trashedAt: Long = 0L,
     ): Card {
         val card = Card(
             id = UUID.randomUUID().toString(),
@@ -43,6 +45,8 @@ class TestCards {
             createdAt = System.currentTimeMillis(),
             updatedAt = System.currentTimeMillis(),
             places = places,
+            archived = trashedAt > 0,
+            trashedAt = trashedAt,
         )
         runBlocking {
             loaded()
@@ -64,6 +68,9 @@ class TestCards {
     }
 
     fun find(id: String): Card? = app.cards.find(id)
+
+    /** Tessera con questo id ovunque sia, cestino compreso; `null` se eliminata per sempre. */
+    fun anywhere(id: String): Card? = app.cards.all.value?.firstOrNull { it.id == id }
 
     fun clear() = runBlocking {
         loaded()

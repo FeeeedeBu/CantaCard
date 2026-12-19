@@ -3,6 +3,7 @@ package dev.cantacard.data
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /**
@@ -17,6 +18,8 @@ import org.junit.Test
  * - `v0.4.0-*`: dalla 0.4.0, con i luoghi imparati delle tessere vicine (`places`, `placesReset`);
  * - `v0.4.1-*`: dalla 0.4.1, con i luoghi nascosti da "Non mostrarla qui" (`"hidden": true`);
  * - `v0.4.3-*`: dalla 0.4.3, con l'icona scaricata dal sito segnata (`"siteIcon": true`);
+ * - `v0.4.20-*`: dalla versione dopo la 0.4.19, con il cestino (`"trashedAt"`, insieme ad
+ *   `"archived": true`) e una tessera eliminata per sempre in `"deleted"`;
  * - `prerelease-cards.json`: prima della 0.1.0, senza `updatedAt` né `deleted` (mai pubblicato,
  *   tenuto perché più povero di tutti).
  */
@@ -191,6 +194,26 @@ class DataCompatibilityTest {
     fun cardsBefore043HaveNoSiteIcon() {
         for (name in listOf("v0.2.0-cards.json", "v0.4.0-cards.json", "v0.4.1-cards.json")) {
             CardJson.decode(fixture(name)).cards.forEach { assertFalse(name, it.siteIcon) }
+        }
+    }
+
+    @Test
+    fun readsCardsFileOf0420() {
+        val decoded = CardJson.decode(fixture("v0.4.20-cards.json"))
+        assertEquals(0, decoded.skipped)
+        val trashed = palestra.copy(archived = true, trashedAt = 1797600000000, updatedAt = 1797600000000)
+        assertEquals(listOf(esselunga.copy(siteIcon = true), trashed), decoded.cards)
+        assertTrue(decoded.cards[1].trashed)
+        assertEquals(mapOf(biblioteca.id to 1797500000000L), decoded.deleted)
+        val again = CardJson.decode(CardJson.encode(decoded.cards, decoded.deleted))
+        assertEquals(decoded.cards, again.cards)
+        assertEquals(decoded.deleted, again.deleted)
+    }
+
+    @Test
+    fun cardsBefore0420AreNotTrashed() {
+        for (name in listOf("v0.1.0-cards.json", "v0.2.0-cards.json", "v0.4.0-cards.json", "v0.4.1-cards.json", "v0.4.3-cards.json")) {
+            CardJson.decode(fixture(name)).cards.forEach { assertFalse(name, it.trashed) }
         }
     }
 

@@ -68,7 +68,8 @@ class Sync(
 
     init {
         scope.launch {
-            repository.cards.filterNotNull().collect { cards ->
+            // Anche il cestino: eliminare, ripristinare o svuotare sono modifiche da sincronizzare.
+            repository.all.filterNotNull().collect { cards ->
                 if (_state.value.enabled && (syncedKey == null || triggerKey(cards) != syncedKey)) schedule(CHANGE_DELAY_MS)
             }
         }

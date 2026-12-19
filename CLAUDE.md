@@ -387,6 +387,12 @@ Klarna e che spesso chiede aggiornamenti proprio alla cassa).
   `BarcodeDecoder.asEan13` lo riporta a EAN-13 con lo `0` (fotocamera, foto, immagine condivisa).
   Le tessere già salvate come UPC-A **restano come sono** (scelta dell'utente: in cassa si leggono
   uguali). Test in `BarcodeDecoderTest`.
+- Cestino e "Annulla" (19/12/2026, richiesta dell'utente, **non ancora uscito**; provato sull'emulatore
+  locale, API 37): vedi la riga "Cestino e «Annulla»" nelle decisioni. Test `TrashTest` (4 sull'emulatore: Elimina e
+  "Annulla", Archivia e "Annulla", Ripristina ed "Elimina per sempre" nel cestino, scadenza dei 30 giorni),
+  file `compat/v0.4.20-cards.json` e test del ripristino col cestino in `BackupFormatTest`. Informativa
+  aggiornata (IT/EN, "Cancellazione dei dati"). `CardListTest` ora mette le sue tessere in cima (con
+  tessere vere finivano sotto "Aggiungi"). APK `github` release locale 2.591.010 byte.
 - Icona: la tessera con la faccia che urla, inclinata di 8°, su verde acqua (vettoriale): icona
   adattiva + monocromatica + logo dell'intestazione. Le mani del concept "Carta canta" sono state
   tolte su richiesta dell'utente. APK release 2,06 MB. Dal 13/11/2026 bocca a spicchio curvo (disegno
@@ -459,6 +465,7 @@ Klarna e che spesso chiede aggiornamenti proprio alla cassa).
 | Novità dell'app | Pagina nell'app con i testi nell'APK, pallino sul ⋮ e sulla riga "Novità", etichetta "Nuovo" sulle funzioni nuove; mai finestre all'avvio, mai nella schermata della tessera (scelte dell'utente del 10/12/2026) | Mostrare una tessera in cassa resta immediato; nessuna rete, nessuna notifica, nessun permesso. |
 | Test sull'emulatore | Su GitHub Actions (la sessione cloud non ha l'SDK), solo a mano e prima di ogni release, su API 26 e 36 (scelte dell'utente del 17/12/2026); controllano soprattutto che il codice mostrato in cassa si legga dallo schermo | Nessun peso sull'APK; prova le parti che i test JVM non vedono (Canvas, AtomicFile, Compose, finestra). **Ogni funzione nuova importante in cassa: aggiungere un test in `app/src/androidTest/`**, con dati inventati e senza rete. |
 | Tessere col telefono bloccato | Facoltative e spente di default, solo dal riquadro rapido, tutte le attive tranne le personali, sola lettura (scelte dell'utente del 17/12/2026); schermata separata (`LockedCardActivity`) invece di `showWhenLocked` su `ShowCardActivity` | Chi prende il telefono vede i codici ma non può modificare, cancellare o condividere; codice fiscale mai senza sblocco; una tessera o un modulo aperti prima non finiscono sopra il blocco. |
+| Cestino e «Annulla» | Elimina sposta la tessera nel **cestino per 30 giorni** (`Card.trashedAt`, `Card.TRASH_DAYS`), con la conferma di prima (testo nuovo); nella lista una barra "Annulla" per 10 s dopo Elimina o Archivia dalla tessera (`Undo` in `Trash.kt`, `SnackbarHost` della lista, verde scuro con "Annulla" corallo); pagina `TrashActivity` (`ui.trash.TrashScreen`) dal menu ⋮ della lista, **solo se il cestino non è vuoto**, con Ripristina, "Elimina per sempre" e "Svuota il cestino" (scelte dell'utente del 19/12/2026). Il cestino va anche nella sincronizzazione (stesse regole delle modifiche: vince `updatedAt`), **non nel backup**; ripristinando un backup una tessera del cestino presente nel backup torna attiva, con "Sostituisci tutte" il cestino si svuota. Scadute: cancellate all'avvio e all'apertura del cestino (`purgeExpiredTrash`), con le immagini | Una tessera eliminata per errore in cassa si recupera; niente dipendenze né dati nuovi fuori dal telefono. |
 | Moduli | Un solo modulo `:app` | Progetto piccolo, multi-modulo non porta benefici. |
 | Varianti | Dimensione `store`: `github` (APK delle GitHub Releases, con il controllo aggiornamenti) e `play` (AAB per Google Play, senza; e senza il link al repo GitHub nella riga "Versione" delle impostazioni, che lì mostra solo "Licenza GPL-3.0": `BuildConfig.SOURCE_LINK`, scelta dell'utente del 10/12/2026). Stesso `applicationId`, stesso `versionCode`, stessa firma | Si passa da un canale all'altro senza disinstallare e senza perdere le tessere. |
 
@@ -511,7 +518,9 @@ CantaCard/
   `images/<id>-back.webp`), `expiry?` (data ISO `yyyy-MM-dd`), `labels` (lista, senza doppioni),
   `archived`, `rank?` (ordine personalizzato). Dalla 0.4.0: `places` (luoghi imparati, oggetti
   `{"lat","lon","n","day"}`) e `placesReset` (epoch day dell'ultimo "Dimentica i luoghi"). Dalla 0.4.3:
-  `siteIcon` (l'immagine è l'icona scaricata dal sito, `"siteIcon": true`). Scritti nel JSON solo se diversi dal default: le
+  `siteIcon` (l'immagine è l'icona scaricata dal sito, `"siteIcon": true`). Dalla versione dopo la 0.4.19:
+  `trashedAt` (nel cestino da quel momento, epoch ms; nel cestino la tessera è anche `archived`, così le
+  versioni precedenti la mostrano tra le archiviate invece che tra le attive). Scritti nel JSON solo se diversi dal default: le
   versioni precedenti li ignorano. **Ogni cambio di formato: aggiungere i file della nuova versione
   in `src/test/resources/compat/` e i test in `DataCompatibilityTest`, senza togliere i vecchi.**
 - Salvataggio: `files/cards.json` = `{"version": 1, "cards": [...], "deleted": [{"id", "at"}]}` (cancellate, per la sincronizzazione); immagini in `files/images/<id>-<versione>.webp` (nome nuovo a ogni sostituzione, la vecchia si cancella; provvisorie in `cache/edit-images/`).
