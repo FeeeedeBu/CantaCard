@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<!-- Pagina dei link di "Condividi" dell'app: i dati della tessera sono dopo il # e non arrivano mai
+<!-- Pagina dei link di "Condividi" dell'app (una tessera o, da "Condividi tessere", più tessere): i dati sono dopo il # e non arrivano mai
      al server. Italiano e inglese nella stessa pagina (il link è uguale per tutti): lingua dal browser. -->
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
@@ -69,6 +69,11 @@ a { color: var(--teal); }
   font-weight: 800; font-size: 18px;
 }
 .note { color: var(--muted); font-size: 15px; margin-top: 16px; }
+.list { margin-top: -56px; }
+.item { display: flex; align-items: center; gap: 14px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; margin-bottom: 10px; }
+.mini { flex: none; width: 64px; height: 40px; border-radius: 8px; background: var(--teal); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 20px; }
+.item .name { font-weight: 700; overflow-wrap: anywhere; }
+.item .number { font-size: 15px; }
 .hidden { display: none; }
 footer { padding: 32px 0 48px; color: var(--muted); font-size: 14px; }
 </style>
@@ -91,6 +96,12 @@ footer { padding: 32px 0 48px; color: var(--muted); font-size: 14px; }
     <p class="note" id="how"></p>
     <p class="note" id="install"></p>
   </div>
+  <div id="many" class="hidden">
+    <div class="list" id="list"></div>
+    <a class="button hidden" id="openmany" href="#"></a>
+    <p class="note" id="howmany"></p>
+    <p class="note" id="installmany"></p>
+  </div>
   <div id="bad" class="box hidden"><p id="badtext" style="margin:0"></p></div>
   <p class="note" id="privacy"></p>
 </main>
@@ -103,6 +114,8 @@ footer { padding: 32px 0 48px; color: var(--muted); font-size: 14px; }
     open: "Apri in CantaCard",
     howAndroid: "Si apre il modulo di una nuova tessera già compilato: controlla e tocca «Salva».",
     howOther: "Apri questo link su un telefono Android con CantaCard installata.",
+    titleMany: "Ti hanno condiviso %d tessere",
+    howMany: "Si apre l'elenco delle tessere: scegli quali aggiungere e tocca «Aggiungi».",
     install: "Non hai ancora CantaCard? <a href=\"../#installa\">È in prova su Google Play: diventa un tester</a>.",
     bad: "Questo link non contiene una tessera valida. Chiedi di condividerla di nuovo.",
     privacy: "I dati della tessera sono nel link, dopo il simbolo #: restano nel tuo browser e non vengono inviati a nessun server.",
@@ -114,6 +127,8 @@ footer { padding: 32px 0 48px; color: var(--muted); font-size: 14px; }
     open: "Open in CantaCard",
     howAndroid: "A new card form opens already filled in: check it and tap “Save”.",
     howOther: "Open this link on an Android phone with CantaCard installed.",
+    titleMany: "Someone shared %d cards with you",
+    howMany: "The list of cards opens: choose which ones to add and tap “Add”.",
     install: "Don't have CantaCard yet? <a href=\"../en/#install\">It's in testing on Google Play: become a tester</a>.",
     bad: "This link doesn't contain a valid card. Ask for it to be shared again.",
     privacy: "The card details are in the link, after the # sign: they stay in your browser and are never sent to any server.",
@@ -136,47 +151,90 @@ footer { padding: 32px 0 48px; color: var(--muted); font-size: 14px; }
   $("privacy").textContent = T.privacy;
   $("footer").textContent = T.footer;
 
-  // Stesse regole di SharedCard.parse nell'app.
+  // Stesse regole di SharedCard.parse/parseAll nell'app: chiavi senza numero per una tessera,
+  // n1, f1, s1... per più tessere (al massimo 50, quelle non valide si saltano).
   var raw = location.hash.slice(1);
   var p;
   try { p = new URLSearchParams(raw); } catch (e) { p = new URLSearchParams(""); }
-  var number = p.get("n") || "";
-  var format = p.get("f") || "";
-  var store = (p.get("s") || "").trim();
-  var name = (p.get("t") || "").replace(/[\u0000-\u001f\u007f-\u009f]/g, " ").trim().slice(0, 100);
-  var valid = number.length > 0 && number.length <= 512 && FORMATS.hasOwnProperty(format) && (store || name);
-  if (!valid) {
+  function card(k) {
+    var number = p.get("n" + k) || "";
+    var format = p.get("f" + k) || "";
+    var store = (p.get("s" + k) || "").trim();
+    var name = (p.get("t" + k) || "").replace(/[\u0000-\u001f\u007f-\u009f]/g, " ").trim().slice(0, 100);
+    if (!(number.length > 0 && number.length <= 512 && FORMATS.hasOwnProperty(format) && (store || name))) return null;
+    var c = p.get("c" + k) || "";
+    return { number: number, format: format, shown: name || store, color: /^[0-9a-fA-F]{6}$/.test(c) ? c : null };
+  }
+  function initialOf(text) { return (text.match(/[\p{L}\p{N}]/u) || ["?"])[0].toUpperCase(); }
+  function paint(el, color) {
+    if (!color) return;
+    var r = parseInt(color.slice(0, 2), 16), g = parseInt(color.slice(2, 4), 16), b = parseInt(color.slice(4, 6), 16);
+    el.style.background = "#" + color;
+    if (0.299 * r + 0.587 * g + 0.114 * b > 170) el.style.color = "#13201F";
+  }
+  // Link `intent:` col pacchetto dell'app (i dati nella query: il # serve alla sintassi di intent:).
+  // Senza l'app installata il browser apre la sezione per diventare tester.
+  function openButton(button, how, install) {
+    $(install).innerHTML = T.install;
+    if (/android/i.test(navigator.userAgent)) {
+      var open = $(button);
+      open.textContent = T.open;
+      open.href = "intent://loller111.github.io/CantaCard/t/?" + p.toString() +
+        "#Intent;scheme=https;package=io.github.loller111.cantacard;S.browser_fallback_url=" +
+        encodeURIComponent(T.fallback) + ";end";
+      open.classList.remove("hidden");
+      return true;
+    }
+    $(how).textContent = T.howOther;
+    return false;
+  }
+
+  var single = card("");
+  if (!single) {
+    var cards = [];
+    for (var i = 1; i <= 50; i++) {
+      if (p.has("n" + i)) { var one = card(i); if (one) cards.push(one); }
+    }
+    if (cards.length === 1) single = cards[0];
+    if (cards.length > 1) {
+      $("title").textContent = T.titleMany.replace("%d", cards.length);
+      $("many").classList.remove("hidden");
+      cards.forEach(function (c) {
+        var item = document.createElement("div");
+        item.className = "item";
+        var mini = document.createElement("div");
+        mini.className = "mini";
+        mini.textContent = initialOf(c.shown);
+        paint(mini, c.color);
+        var text = document.createElement("div");
+        var name = document.createElement("div");
+        name.className = "name";
+        name.textContent = c.shown;
+        var number = document.createElement("div");
+        number.className = "number";
+        number.textContent = c.number + " · " + FORMATS[c.format];
+        text.appendChild(name);
+        text.appendChild(number);
+        item.appendChild(mini);
+        item.appendChild(text);
+        $("list").appendChild(item);
+      });
+      if (openButton("openmany", "howmany", "installmany")) $("howmany").textContent = T.howMany;
+      return;
+    }
+  }
+  if (!single) {
     $("bad").classList.remove("hidden");
     $("badtext").textContent = T.bad;
     return;
   }
   $("ok").classList.remove("hidden");
-  var shown = name || store;
-  $("name").textContent = shown;
-  var initial = (shown.match(/[\p{L}\p{N}]/u) || ["?"])[0].toUpperCase();
-  $("initial").textContent = initial;
-  $("number").textContent = number;
-  $("format").textContent = FORMATS[format];
-  var c = p.get("c") || "";
-  if (/^[0-9a-fA-F]{6}$/.test(c)) {
-    var r = parseInt(c.slice(0, 2), 16), g = parseInt(c.slice(2, 4), 16), b = parseInt(c.slice(4, 6), 16);
-    $("card").style.background = "#" + c;
-    if (0.299 * r + 0.587 * g + 0.114 * b > 170) $("card").style.color = "#13201F";
-  }
-  $("install").innerHTML = T.install;
-  if (/android/i.test(navigator.userAgent)) {
-    // Link intent: col pacchetto dell'app (i dati nella query: il # serve alla sintassi di intent:).
-    // Senza l'app installata il browser apre la sezione per diventare tester.
-    var open = $("open");
-    open.textContent = T.open;
-    open.href = "intent://loller111.github.io/CantaCard/t/?" + p.toString() +
-      "#Intent;scheme=https;package=io.github.loller111.cantacard;S.browser_fallback_url=" +
-      encodeURIComponent(T.fallback) + ";end";
-    open.classList.remove("hidden");
-    $("how").textContent = T.howAndroid;
-  } else {
-    $("how").textContent = T.howOther;
-  }
+  $("name").textContent = single.shown;
+  $("initial").textContent = initialOf(single.shown);
+  $("number").textContent = single.number;
+  $("format").textContent = FORMATS[single.format];
+  paint($("card"), single.color);
+  if (openButton("open", "how", "install")) $("how").textContent = T.howAndroid;
 })();
 </script>
 </body>

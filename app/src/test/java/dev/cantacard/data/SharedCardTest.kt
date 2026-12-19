@@ -101,4 +101,45 @@ class SharedCardTest {
         assertNull(SharedCard.parse("$b&c=12345678")?.color)
         assertEquals(0xFF00AA11.toInt(), SharedCard.parse("$b&c=00aa11")?.color)
     }
+
+    private val second = SharedCard(storeId = null, name = "Biblioteca & Ludoteca", number = "A-12 34", format = CodeFormat.CODE_128)
+    private val third = SharedCard(storeId = "lidl", name = null, number = "1234567", format = CodeFormat.EAN_8)
+
+    @Test
+    fun manyCardsRoundTrip() {
+        val cards = listOf(full, second, third)
+        val link = SharedCard.toLink(cards)
+        assertEquals(SharedCard.BASE, link.substringBefore('#'))
+        assertEquals(cards, SharedCard.parseAll(link))
+        assertEquals(cards, SharedCard.parseAll(link.replace("/t/#", "/t/?")))
+    }
+
+    @Test
+    fun manyCardsLinkIsInvalidForOlderVersions() {
+        // Le versioni precedenti leggono solo il link di una tessera: niente tessera presa a caso.
+        assertNull(SharedCard.parse(SharedCard.toLink(listOf(full, second))))
+    }
+
+    @Test
+    fun oneCardIsTheUsualLink() {
+        assertEquals(full.toLink(), SharedCard.toLink(listOf(full)))
+        assertEquals(listOf(full), SharedCard.parseAll(full.toLink()))
+    }
+
+    @Test
+    fun invalidCardsInAListAreSkipped() {
+        val b = SharedCard.BASE + "#v=1"
+        assertEquals(
+            listOf(SharedCard("lidl", null, "1", CodeFormat.EAN_8), SharedCard(null, "Palestra", "9", CodeFormat.QR_CODE)),
+            SharedCard.parseAll("$b&s1=lidl&n1=1&f1=EAN_8&s2=lidl&n2=2&f2=FOO&n3=3&f3=EAN_8&t4=Palestra&n4=9&f4=QR_CODE"),
+        )
+        assertNull(SharedCard.parseAll("$b&s1=lidl&f1=EAN_8"))
+        assertNull(SharedCard.parseAll("https://example.com/#s1=lidl&n1=1&f1=EAN_8"))
+    }
+
+    @Test
+    fun atMostFiftyCards() {
+        val many = (1..60).map { SharedCard("lidl", null, it.toString(), CodeFormat.CODE_128) }
+        assertEquals(many.take(SharedCard.MAX_CARDS), SharedCard.parseAll(SharedCard.toLink(many)))
+    }
 }

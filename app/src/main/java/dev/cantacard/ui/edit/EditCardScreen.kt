@@ -330,7 +330,17 @@ fun EditCardScreen(
      * persona se ne prendono tutti i dati; in modifica solo il codice (nome e negozio restano).
      */
     fun applyScanned(code: ScannedCode) {
-        val shared = if (code.format == CodeFormat.QR_CODE) SharedCard.parse(code.text) else null
+        val all = if (code.format == CodeFormat.QR_CODE) SharedCard.parseAll(code.text) else null
+        if (all != null && all.size > 1) {
+            // QR di più tessere: per una nuova si passa all'elenco da confermare; in modifica non
+            // c'è una tessera da prendere, quindi nulla cambia.
+            if (original == null) {
+                context.startActivity(dev.cantacard.ReceiveCardsActivity.intent(context, code.text))
+                onClose()
+            }
+            return
+        }
+        val shared = all?.single()
         if (shared == null) {
             apply(code)
             return

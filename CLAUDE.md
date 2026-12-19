@@ -403,6 +403,19 @@ Klarna e che spesso chiede aggiornamenti proprio alla cassa).
   pagina, ~4 s per un codice piccolo, 5–7 s senza codice (per questo il messaggio "Cerco il codice nel
   PDF…"). Il QR di "Condividi" dentro un PDF aggiunge quella tessera. Test `image.PdfCodesTest` (9, PDF
   creati nel test con `PdfDocument`). APK `github` release locale 2.591.874 byte (+864).
+- Condivisione di più tessere (19/12/2026, richiesta dell'utente, **non ancora uscita**; provata sull'emulatore locale,
+  API 37): "Condividi tessere" nel menu ⋮ della lista apre `ShareCardsActivity` (elenco con le spunte delle
+  tessere attive, nell'ordine della lista, "Dati personali" sulle personali; `ui.share.PickCardsScreen`), poi
+  il solito `ShareCardDialog` con un link solo e il QR solo se il link non supera 700 caratteri (circa dieci
+  tessere, `ShareLink.QR_MAX_LENGTH`), avviso rosso se almeno una è personale. Formato (`SharedCard.toLink(list)`,
+  `parseAll`): le stesse chiavi del link singolo col numero della tessera (`s1`, `t1`, `n1`, `f1`, `c1`, `s2`...),
+  al massimo 50, quelle non valide saltate; con una tessera sola resta il link di sempre. Le versioni
+  precedenti dell'app non trovano `n` e dicono "link non valido". Chi riceve (link, QR nel modulo, screenshot
+  o PDF col QR) arriva in `ReceiveCardsActivity`: elenco da confermare, le tessere già presenti segnate "Già
+  presente" e non spuntate, "Aggiungi N tessere" le salva tutte insieme (`addIncoming` in `SharedCards.kt`) e
+  poi in background dà a ognuna l'icona del negozio o il simbolo del catalogo. `docs/t/index.html` mostra
+  l'elenco per i link con più tessere. Test `SharedCardTest` (JVM) e `ShareCardsTest` (2 sull'emulatore).
+  Informativa aggiornata (IT/EN). APK `github` release locale 2.612.294 byte (+20 KB: due schermate nuove).
 - Icona: la tessera con la faccia che urla, inclinata di 8°, su verde acqua (vettoriale): icona
   adattiva + monocromatica + logo dell'intestazione. Le mani del concept "Carta canta" sono state
   tolte su richiesta dell'utente. APK release 2,06 MB. Dal 13/11/2026 bocca a spicchio curvo (disegno

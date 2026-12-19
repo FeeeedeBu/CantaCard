@@ -214,6 +214,43 @@
     <string name="share_card_hint">The other person scans the QR code with their camera, or with “Scan” while adding a card in CantaCard, or opens the link. Photos and notes stay on your phone only.</string>
     <string name="share_card_send">Send link</string>
     <string name="share_card_text">Here\'s my %1$s card: open the link with CantaCard to add it.\n%2$s</string>
+    <string name="share_cards_menu">Share cards</string>
+    <string name="share_cards_title_screen">Share cards</string>
+    <string name="share_cards_info">Tick the cards to send: they all go in a single link. Photos, notes, expiry dates and labels stay on your phone.</string>
+    <string name="share_cards_empty">There are no cards to share</string>
+    <plurals name="share_cards_button">
+        <item quantity="one">Share %d card</item>
+        <item quantity="other">Share %d cards</item>
+    </plurals>
+    <plurals name="share_cards_title">
+        <item quantity="one">Share %d card</item>
+        <item quantity="other">Share %d cards</item>
+    </plurals>
+    <string name="share_cards_personal">Careful: some of these cards contain personal data, such as your tax code. Anyone who gets the link or scans the QR code can see it: only send it to people you trust.</string>
+    <string name="share_cards_hint">The other person scans the QR code with their camera, or with “Scan” while adding a card in CantaCard, or opens the link, and chooses which cards to add.</string>
+    <string name="share_cards_hint_no_qr">Too many for a QR code that reads well from the screen: send the link. Whoever opens it with CantaCard chooses which cards to add.</string>
+    <plurals name="share_cards_text">
+        <item quantity="one">Here\'s %1$d card: open the link with CantaCard to add it.\n%2$s</item>
+        <item quantity="other">Here are %1$d cards: open the link with CantaCard to add them.\n%2$s</item>
+    </plurals>
+    <string name="pick_all">Select all</string>
+    <string name="pick_none">Deselect all</string>
+    <string name="pick_personal">Personal data</string>
+    <string name="pick_duplicate">Already added</string>
+    <plurals name="receive_cards_title">
+        <item quantity="one">%d card received</item>
+        <item quantity="other">%d cards received</item>
+    </plurals>
+    <string name="receive_cards_info">Tick the cards to add. The ones you already have are not ticked.</string>
+    <string name="receive_cards_none">No cards chosen</string>
+    <plurals name="receive_cards_button">
+        <item quantity="one">Add %d card</item>
+        <item quantity="other">Add %d cards</item>
+    </plurals>
+    <plurals name="receive_cards_added">
+        <item quantity="one">%d card added</item>
+        <item quantity="other">%d cards added</item>
+    </plurals>
     <string name="shared_link_invalid">Invalid or incomplete card link</string>
 
     <!-- Backup and restore -->

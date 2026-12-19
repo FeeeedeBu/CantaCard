@@ -53,11 +53,11 @@ class ShareImageActivity : ComponentActivity() {
                 Prepared.Locked -> toast(R.string.share_pdf_locked)
                 Prepared.Unreadable -> toast(if (pdf) R.string.share_pdf_unreadable else R.string.share_unreadable)
                 is Prepared.Ready -> {
-                    // Screenshot (o PDF) del QR di una tessera condivisa: si aggiunge quella tessera, senza immagine.
-                    val shared = result.code?.takeIf { it.format == CodeFormat.QR_CODE }?.let { SharedCard.parse(it.text) }
-                    if (shared != null) {
+                    // Screenshot (o PDF) del QR di tessere condivise: si aggiungono quelle, senza immagine.
+                    val link = result.code?.takeIf { it.format == CodeFormat.QR_CODE }?.text
+                    if (link != null && SharedCard.parseAll(link) != null) {
                         File(result.path).delete()
-                        startActivity(EditCardActivity.addShared(this@ShareImageActivity, shared))
+                        OpenLinkActivity.openShared(this@ShareImageActivity, link)
                     } else {
                         if (pdf && result.code == null) toast(R.string.share_pdf_no_code)
                         startActivity(EditCardActivity.addFromImage(this@ShareImageActivity, result.path, result.code))

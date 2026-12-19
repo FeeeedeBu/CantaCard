@@ -93,6 +93,14 @@
             android:exported="false" />
 
         <activity
+            android:name=".ShareCardsActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".ReceiveCardsActivity"
+            android:exported="false" />
+
+        <activity
             android:name=".EditCardActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />

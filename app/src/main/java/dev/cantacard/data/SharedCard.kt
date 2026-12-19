@@ -51,7 +51,47 @@ data class SharedCard(
          * Tessera dal link (o dal testo di un QR); `null` se non è un link di CantaCard o se manca
          * qualcosa di indispensabile. Campi sconosciuti (versioni future) ignorati.
          */
-        fun parse(text: String?): SharedCard? {
+        fun parse(text: String?): SharedCard? = params(text)?.let { card(it, "") }
+
+        /**
+         * Tessere dal link: una sola (link di [toLink]) o più ([toLink] della lista, chiavi con
+         * il numero della tessera: `n1`, `f1`, `n2`...). Le tessere non valide si saltano; `null`
+         * se non è un link di CantaCard o se non resta nessuna tessera. Al massimo [MAX_CARDS].
+         */
+        fun parseAll(text: String?): List<SharedCard>? {
+            val values = params(text) ?: return null
+            card(values, "")?.let { return listOf(it) }
+            val cards = (1..MAX_CARDS).mapNotNull { index ->
+                if ("n$index" in values) card(values, index.toString()) else null
+            }
+            return cards.ifEmpty { null }
+        }
+
+        /**
+         * Link con più tessere. Le versioni dell'app prima di questa non trovano `n` e dicono
+         * "link non valido": meglio di una tessera sola presa a caso. Con una tessera sola è il
+         * link di sempre.
+         */
+        fun toLink(cards: List<SharedCard>): String {
+            require(cards.isNotEmpty())
+            if (cards.size == 1) return cards[0].toLink()
+            return buildString {
+                append(BASE).append("#v=").append(VERSION)
+                cards.take(MAX_CARDS).forEachIndexed { i, card ->
+                    val k = i + 1
+                    card.storeId?.let { append("&s$k=").append(encode(it)) }
+                    card.name?.let { append("&t$k=").append(encode(it)) }
+                    append("&n$k=").append(encode(card.number))
+                    append("&f$k=").append(card.format.name)
+                    card.color?.let { append("&c$k=").append("%06X".format(it and 0xFFFFFF)) }
+                }
+            }
+        }
+
+        /** Massimo di tessere in un link (anche un elenco più lungo si legge solo fin qui). */
+        const val MAX_CARDS = 50
+
+        private fun params(text: String?): Map<String, String>? {
             val link = text?.trim() ?: return null
             if (!link.lowercase().startsWith(PREFIX)) return null
             val rest = link.substring(PREFIX.length)
@@ -71,14 +111,19 @@ data class SharedCard(
                 val value = decode(pair.substring(eq + 1)) ?: return null
                 values.putIfAbsent(key, value)
             }
-            val number = values["n"]?.takeIf { it.isNotEmpty() && it.length <= MAX_NUMBER } ?: return null
-            val format = CodeFormat.fromName(values["f"]) ?: return null
-            val storeId = values["s"]?.trim()?.takeIf { it.isNotEmpty() && it.length <= MAX_ID }
-            val name = values["t"]
+            return values
+        }
+
+        /** Tessera dalle chiavi con il suffisso [k] (`""` per il link di una tessera sola). */
+        private fun card(values: Map<String, String>, k: String): SharedCard? {
+            val number = values["n$k"]?.takeIf { it.isNotEmpty() && it.length <= MAX_NUMBER } ?: return null
+            val format = CodeFormat.fromName(values["f$k"]) ?: return null
+            val storeId = values["s$k"]?.trim()?.takeIf { it.isNotEmpty() && it.length <= MAX_ID }
+            val name = values["t$k"]
                 ?.map { if (it.isISOControl()) ' ' else it }?.joinToString("")
                 ?.trim()?.take(MAX_NAME)?.takeIf { it.isNotEmpty() }
             if (storeId == null && name == null) return null
-            val color = values["c"]
+            val color = values["c$k"]
                 ?.takeIf { c -> c.length == 6 && c.all { it in '0'..'9' || it.uppercaseChar() in 'A'..'F' } }
                 ?.let(CardColors::parse)
             return SharedCard(storeId, name, number, format, color)

@@ -216,6 +216,43 @@
     <string name="share_card_hint">Chi la riceve inquadra il QR con la fotocamera, o con «Scansiona» mentre aggiunge una tessera in CantaCard, oppure apre il link. Foto e note restano solo sul tuo telefono.</string>
     <string name="share_card_send">Invia il link</string>
     <string name="share_card_text">Ti mando la tessera %1$s: apri il link con CantaCard per aggiungerla.\n%2$s</string>
+    <string name="share_cards_menu">Condividi tessere</string>
+    <string name="share_cards_title_screen">Condividi tessere</string>
+    <string name="share_cards_info">Spunta le tessere da mandare: partono tutte in un link solo. Foto, note, scadenze ed etichette restano sul tuo telefono.</string>
+    <string name="share_cards_empty">Non ci sono tessere da condividere</string>
+    <plurals name="share_cards_button">
+        <item quantity="one">Condividi %d tessera</item>
+        <item quantity="other">Condividi %d tessere</item>
+    </plurals>
+    <plurals name="share_cards_title">
+        <item quantity="one">Condividi %d tessera</item>
+        <item quantity="other">Condividi %d tessere</item>
+    </plurals>
+    <string name="share_cards_personal">Attenzione: tra queste tessere ce ne sono con dati personali, come il codice fiscale. Chi riceve il link o inquadra il QR li vede: mandalo solo a persone di cui ti fidi.</string>
+    <string name="share_cards_hint">Chi le riceve inquadra il QR con la fotocamera, o con «Scansiona» mentre aggiunge una tessera in CantaCard, oppure apre il link, e sceglie quali aggiungere.</string>
+    <string name="share_cards_hint_no_qr">Sono troppe per un QR che si legga bene dallo schermo: manda il link. Chi lo apre con CantaCard sceglie quali tessere aggiungere.</string>
+    <plurals name="share_cards_text">
+        <item quantity="one">Ti mando %1$d tessera: apri il link con CantaCard per aggiungerla.\n%2$s</item>
+        <item quantity="other">Ti mando %1$d tessere: apri il link con CantaCard per aggiungerle.\n%2$s</item>
+    </plurals>
+    <string name="pick_all">Seleziona tutte</string>
+    <string name="pick_none">Deseleziona tutte</string>
+    <string name="pick_personal">Dati personali</string>
+    <string name="pick_duplicate">Già presente</string>
+    <plurals name="receive_cards_title">
+        <item quantity="one">%d tessera ricevuta</item>
+        <item quantity="other">%d tessere ricevute</item>
+    </plurals>
+    <string name="receive_cards_info">Spunta le tessere da aggiungere. Quelle che hai già non sono spuntate.</string>
+    <string name="receive_cards_none">Nessuna tessera scelta</string>
+    <plurals name="receive_cards_button">
+        <item quantity="one">Aggiungi %d tessera</item>
+        <item quantity="other">Aggiungi %d tessere</item>
+    </plurals>
+    <plurals name="receive_cards_added">
+        <item quantity="one">%d tessera aggiunta</item>
+        <item quantity="other">%d tessere aggiunte</item>
+    </plurals>
     <string name="shared_link_invalid">Link della tessera non valido o incompleto</string>
 
     <!-- Backup e ripristino -->

@@ -146,6 +146,7 @@ fun CardListScreen(
     undo: Undo? = null,
     /** Pagina del cestino (voce del menu ⋮, solo se il cestino non è vuoto). */
     onTrash: () -> Unit = {},
+    onShareCards: () -> Unit = {},
 ) {
     val cards by repository.cards.collectAsState()
     val trash by repository.trash.collectAsState()
@@ -232,6 +233,7 @@ fun CardListScreen(
                 newsUnseen = newsUnseen,
                 trashCount = trash.size,
                 onTrash = onTrash,
+                onShareCards = onShareCards,
             )
             // Fissa sotto l'intestazione, fuori dalla griglia: arriva dopo che la lista è già
             // mostrata, e come primo elemento della griglia finiva sopra la parte visibile.
@@ -383,6 +385,7 @@ private fun Header(
     newsUnseen: Boolean,
     trashCount: Int,
     onTrash: () -> Unit,
+    onShareCards: () -> Unit,
 ) {
     val festive = rememberFestive()
     Box(
@@ -452,6 +455,15 @@ private fun Header(
                                 },
                             )
                         }
+                        DropdownMenuItem(
+                            text = { Text(stringResource(R.string.share_cards_menu)) },
+                            leadingIcon = { MenuIcon(R.drawable.ic_share) },
+                            enabled = hasCards,
+                            onClick = {
+                                menu = false
+                                onShareCards()
+                            },
+                        )
                         if (trashCount > 0) {
                             DropdownMenuItem(
                                 text = { Text(stringResource(R.string.trash_menu)) },

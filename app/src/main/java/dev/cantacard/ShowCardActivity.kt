@@ -22,23 +22,17 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.lifecycleScope
 import dev.cantacard.data.Card
-import dev.cantacard.data.CardColors
 import dev.cantacard.data.CardQuery
 import dev.cantacard.data.CodeFormat
 import dev.cantacard.data.PersonalData
 import dev.cantacard.data.SharedCard
-import dev.cantacard.image.IconColors
-import dev.cantacard.image.ImageLoader
 import dev.cantacard.data.SortOrder
 import dev.cantacard.shortcuts.CardShortcuts
 import dev.cantacard.ui.CantaCardTheme
 import dev.cantacard.ui.card.ShareLink
 import dev.cantacard.ui.card.ShowCardScreen
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.flow.filterNotNull
-import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
 
 /**
  * Mostra una tessera da far leggere in cassa. Activity separata e leggera, apribile anche da
@@ -227,22 +221,10 @@ open class ShowCardActivity : ComponentActivity() {
         })
     }
 
-    /**
-     * Link di "Condividi". Il colore va nel link solo se scelto a mano: quello automatico chi riceve
-     * lo calcola da sé (dall'icona del negozio, dal catalogo o dal nome), come per le sue tessere.
-     */
-    private suspend fun buildShareLink(card: Card, format: CodeFormat): ShareLink = withContext(Dispatchers.Default) {
-        // Si aspetta il catalogo (letto in un attimo): serve per il colore e per l'avviso sui dati personali.
-        val store = app.catalog.catalog.filterNotNull().first().find(card.storeId)
-        val automatic = card.color in CardColors.automaticWithoutIcon(card.name, store) ||
-            card.image?.let { IconColors.of(ImageLoader.load(app.images.file(it)), store?.color) } == card.color
-        SharedCard(
-            storeId = card.storeId,
-            name = card.name,
-            number = card.number,
-            format = format,
-            color = card.color.takeUnless { automatic },
-        ).toLink().let { ShareLink(it, PersonalData.isPersonal(card.number, store)) }
+    /** Link di "Condividi" (vedi [outgoing]). */
+    private suspend fun buildShareLink(card: Card, format: CodeFormat): ShareLink {
+        val out = app.outgoing(card) ?: return ShareLink(SharedCard(card.storeId, card.name, card.number, format).toLink(), false)
+        return ShareLink(out.shared.toLink(), out.personal)
     }
 
     companion object {

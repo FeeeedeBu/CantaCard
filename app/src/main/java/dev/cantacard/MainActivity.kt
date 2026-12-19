@@ -93,6 +93,7 @@ class MainActivity : ComponentActivity() {
                     newsUnseen = newsUnseen,
                     undo = app.undo,
                     onTrash = { startActivity(Intent(this, TrashActivity::class.java)) },
+                    onShareCards = { startActivity(Intent(this, ShareCardsActivity::class.java)) },
                 )
 
                 if (showSync) SyncSettingsDialog(backup) { showSync = false }
