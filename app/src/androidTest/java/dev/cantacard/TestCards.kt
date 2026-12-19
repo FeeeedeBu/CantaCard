@@ -3,6 +3,7 @@ package dev.cantacard
 import androidx.test.core.app.ApplicationProvider
 import dev.cantacard.data.Card
 import dev.cantacard.data.CardPlace
+import dev.cantacard.data.SortOrder
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout
@@ -17,6 +18,9 @@ class TestCards {
     val app: CantaCardApp = ApplicationProvider.getApplicationContext()
     private val added = mutableListOf<String>()
 
+    /** Ordini della lista (altre, preferite) prima di [firstInList], rimessi da [clear]. */
+    private var savedOrder: Pair<SortOrder, SortOrder>? = null
+
     fun add(
         name: String,
         number: String,
@@ -25,6 +29,7 @@ class TestCards {
         favorite: Boolean = false,
         storeId: String? = null,
         places: List<CardPlace> = emptyList(),
+        lastUsed: Long = 0L,
     ): Card {
         val card = Card(
             id = UUID.randomUUID().toString(),
@@ -34,6 +39,7 @@ class TestCards {
             color = color,
             storeId = storeId,
             favorite = favorite,
+            lastUsed = lastUsed,
             createdAt = System.currentTimeMillis(),
             updatedAt = System.currentTimeMillis(),
             places = places,
@@ -46,13 +52,34 @@ class TestCards {
         return card
     }
 
+    /**
+     * Fino a [clear] la lista è in ordine "Usate di recente": una preferita con `lastUsed` da
+     * [usedIn] viene prima di tutte, anche su un telefono con tessere vere (che restano come sono).
+     */
+    fun firstInList() {
+        val prefs = app.listPrefs
+        if (savedOrder == null) savedOrder = prefs.sortOrder.value to prefs.favoritesOrder.value
+        prefs.setSortOrder(SortOrder.RECENT)
+        prefs.setFavoritesOrder(SortOrder.RECENT)
+    }
+
     fun find(id: String): Card? = app.cards.find(id)
 
     fun clear() = runBlocking {
         loaded()
         added.forEach { app.cards.delete(it).join() }
         added.clear()
+        savedOrder?.let { (order, favorites) ->
+            app.listPrefs.setSortOrder(order)
+            app.listPrefs.setFavoritesOrder(favorites)
+        }
+        savedOrder = null
     }
 
     private suspend fun loaded() = withTimeout(10_000) { app.cards.cards.first { it != null } }
+
+    companion object {
+        /** Ultimo uso tra [hours] ore: nell'ordine "Usate di recente" prima di ogni tessera vera. */
+        fun usedIn(hours: Int): Long = System.currentTimeMillis() + hours * 3_600_000L
+    }
 }

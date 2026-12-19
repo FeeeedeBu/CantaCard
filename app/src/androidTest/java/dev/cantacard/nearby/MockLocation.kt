@@ -5,9 +5,8 @@ import android.location.Criteria
 import android.location.Location
 import android.location.LocationManager
 import android.os.Build
-import android.os.ParcelFileDescriptor
 import android.os.SystemClock
-import androidx.test.platform.app.InstrumentationRegistry
+import dev.cantacard.shell
 import java.util.concurrent.Executors
 import java.util.concurrent.ScheduledExecutorService
 import java.util.concurrent.TimeUnit
@@ -111,11 +110,5 @@ class MockLocation(private val context: Context) {
             shell("pm grant ${context.packageName} android.permission.ACCESS_FINE_LOCATION")
             shell("pm grant ${context.packageName} android.permission.ACCESS_COARSE_LOCATION")
         }
-
-        /** Comando della shell del telefono (con i permessi della shell), aspettando che finisca. */
-        fun shell(command: String): String =
-            ParcelFileDescriptor.AutoCloseInputStream(
-                InstrumentationRegistry.getInstrumentation().uiAutomation.executeShellCommand(command),
-            ).use { it.readBytes().decodeToString() }
     }
 }

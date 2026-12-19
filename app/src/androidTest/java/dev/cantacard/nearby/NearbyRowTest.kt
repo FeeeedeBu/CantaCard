@@ -67,10 +67,12 @@ class NearbyRowTest {
         assumeFalse("Permesso di posizione già concesso (test rilanciato senza reinstallare l'app)", app.nearby.locator.hasPermission())
         assertTrue(app.nearby.storesEnabled.value)
         cards.add("Sanitaria di prova", "CC-TS-1", "CODE_128", storeId = HEALTH_CARD)
+        // Su un telefono che il file l'aveva già (permesso tolto dopo) deve restare quello di prima.
+        val before = placesFile.takeIf { it.exists() }?.lastModified()
         ActivityScenario.launch(MainActivity::class.java).use {
             compose.waitUntil(TIMEOUT) { compose.onAllNodesWithTextExists(app.getString(R.string.nearby_invite_title)) }
             compose.onNodeWithText(app.getString(R.string.nearby_invite_enable)).assertExists()
-            assertFalse(placesFile.exists())
+            assertEquals("File dei punti vendita scaricato senza permesso", before, placesFile.takeIf { it.exists() }?.lastModified())
         }
     }
 

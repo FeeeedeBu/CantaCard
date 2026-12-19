@@ -293,7 +293,23 @@ Klarna e che spesso chiede aggiornamenti proprio alla cassa).
   Espresso 3.5.0, portato dal Compose ui-test, si ferma (`InputManager.getInstance` tolto): per provare
   lì serve Espresso 3.8.0-alpha04 (forzato con uno script `-I` di Gradle fuori dal repo, dipendenze del
   progetto invariate). Durante le feste servono le animazioni spente (la neve tiene Compose sempre
-  occupato). `LockedCardTest` si aspetta un'app senza altre tessere: con tessere vere fallisce.
+  occupato). Dati rimessi dopo la prova con `adb exec-in run-as … tar -xf - < backup.tar` (nessun
+  file provvisorio sul telefono). I test che aprono "la prima tessera" (`LockedCardTest`,
+  `LargeTextTest.listOpensCard`) funzionano anche con tessere vere (dal 19/12/2026): le loro tessere
+  sono preferite usate "tra qualche ora" (`TestCards.usedIn`) e fino alla fine del test l'ordine
+  della lista è "Usate di recente" (`TestCards.firstInList`, rimesso da `clear`);
+  `onlyPersonalCardsOpenTheNormalScreen` si salta se c'è un'altra tessera che si vede sopra il blocco.
+  In `NearbyRowTest` l'invito senza permesso controlla che il file dei punti vendita non cambi (su un
+  telefono può esserci già).
+  **Testo grande** (19/12/2026, richiesta dell'utente): `LargeTextTest` (4 test) con il testo di
+  Android al 200% (`settings put system font_scale`, rimesso alla fine; Android riscrive
+  l'impostazione quando applica quella di prima, quindi il test la rimette finché non resta e aspetta
+  la nuova misura nella schermata aperta): nella tessera aperta il codice si rilegge dallo schermo
+  (Code 128 lungo con nome lungo, EAN-13, QR) e il numero si vede tutto (non fuori schermo, non
+  tagliato dai contenitori, niente `hasVisualOverflow`); la lista si apre e un tocco apre la tessera.
+  Da Android 14 la scala è non lineare (su API 36 il numero cresce meno che su API 26). Provato il
+  19/12/2026 sull'emulatore locale (API 37), anche con un errore voluto (numero su una riga sola: il
+  test fallisce). Helper in comune: `readCodeOnScreen` (`ComposeTestExt`) e `shell` (`Shell.kt`).
 - Tessere senza sbloccare (17/12/2026, richiesta dell'utente; versione portata a **0.4.15**
   (versionCode 26) con la voce in `News.entries`, note in `.github/release-notes/v0.4.15.md` e
   `play/release-notes/0.4.15.txt`, portata su `main`; **uscita il 17/12/2026** su GitHub (pre-release, `CantaCard-0.4.15.apk`,

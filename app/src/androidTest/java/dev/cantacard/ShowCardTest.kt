@@ -1,15 +1,10 @@
 package dev.cantacard
 
-import android.graphics.Bitmap
 import android.view.WindowManager
-import androidx.compose.ui.graphics.asAndroidBitmap
-import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.junit4.createEmptyComposeRule
 import androidx.compose.ui.test.onNodeWithText
-import androidx.compose.ui.test.onRoot
 import androidx.test.core.app.ActivityScenario
 import androidx.test.ext.junit.runners.AndroidJUnit4
-import dev.cantacard.barcode.BarcodeDecoder
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
@@ -65,11 +60,7 @@ class ShowCardTest {
         ActivityScenario.launch<ShowCardActivity>(ShowCardActivity.intent(cards.app, card.id)).use {
             compose.waitUntil(TIMEOUT) { compose.onAllNodesWithTextExists(number) }
             compose.onNodeWithText(name).assertExists()
-            compose.waitForIdle()
-            val screen: Bitmap = compose.onRoot().captureToImage().asAndroidBitmap()
-            val pixels = IntArray(screen.width * screen.height)
-            screen.getPixels(pixels, 0, screen.width, 0, 0, screen.width, screen.height)
-            val read = BarcodeDecoder.decodeImage(pixels, screen.width, screen.height)
+            val read = compose.readCodeOnScreen()
             assertNotNull("Nessun codice letto dallo schermo ($format)", read)
             assertEquals(number, read!!.text)
             assertEquals(format, read.format.name)
