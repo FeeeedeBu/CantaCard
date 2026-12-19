@@ -387,13 +387,13 @@ Klarna e che spesso chiede aggiornamenti proprio alla cassa).
   `BarcodeDecoder.asEan13` lo riporta a EAN-13 con lo `0` (fotocamera, foto, immagine condivisa).
   Le tessere già salvate come UPC-A **restano come sono** (scelta dell'utente: in cassa si leggono
   uguali). Test in `BarcodeDecoderTest`.
-- Cestino e "Annulla" (19/12/2026, richiesta dell'utente, **non ancora uscito**; provato sull'emulatore
+- Cestino e "Annulla" (19/12/2026, richiesta dell'utente, **uscito nella 0.4.20**; provato sull'emulatore
   locale, API 37): vedi la riga "Cestino e «Annulla»" nelle decisioni. Test `TrashTest` (4 sull'emulatore: Elimina e
   "Annulla", Archivia e "Annulla", Ripristina ed "Elimina per sempre" nel cestino, scadenza dei 30 giorni),
   file `compat/v0.4.20-cards.json` e test del ripristino col cestino in `BackupFormatTest`. Informativa
   aggiornata (IT/EN, "Cancellazione dei dati"). `CardListTest` ora mette le sue tessere in cima (con
   tessere vere finivano sotto "Aggiungi"). APK `github` release locale 2.591.010 byte.
-- Codice da un PDF (19/12/2026, richiesta dell'utente, **non ancora uscito**; provato sull'emulatore locale,
+- Codice da un PDF (19/12/2026, richiesta dell'utente, **uscito nella 0.4.20**; provato sull'emulatore locale,
   API 37): un PDF **condiviso** con CantaCard o aperto con **"Apri con"** (filtri `SEND`/`VIEW`
   `application/pdf` su `ShareImageActivity`, nessun pulsante nel modulo, scelta dell'utente) apre il modulo
   di una nuova tessera col codice letto e la pagina da ritagliare (se non c'è codice, la prima pagina e
@@ -403,7 +403,7 @@ Klarna e che spesso chiede aggiornamenti proprio alla cassa).
   pagina, ~4 s per un codice piccolo, 5–7 s senza codice (per questo il messaggio "Cerco il codice nel
   PDF…"). Il QR di "Condividi" dentro un PDF aggiunge quella tessera. Test `image.PdfCodesTest` (9, PDF
   creati nel test con `PdfDocument`). APK `github` release locale 2.591.874 byte (+864).
-- Condivisione di più tessere (19/12/2026, richiesta dell'utente, **non ancora uscita**; provata sull'emulatore locale,
+- Condivisione di più tessere (19/12/2026, richiesta dell'utente, **uscita nella 0.4.20**; provata sull'emulatore locale,
   API 37): "Condividi tessere" nel menu ⋮ della lista apre `ShareCardsActivity` (elenco con le spunte delle
   tessere attive, nell'ordine della lista, "Dati personali" sulle personali; `ui.share.PickCardsScreen`), poi
   il solito `ShareCardDialog` con un link solo e il QR solo se il link non supera 700 caratteri (circa dieci
@@ -416,6 +416,10 @@ Klarna e che spesso chiede aggiornamenti proprio alla cassa).
   poi in background dà a ognuna l'icona del negozio o il simbolo del catalogo. `docs/t/index.html` mostra
   l'elenco per i link con più tessere. Test `SharedCardTest` (JVM) e `ShareCardsTest` (2 sull'emulatore).
   Informativa aggiornata (IT/EN). APK `github` release locale 2.612.294 byte (+20 KB: due schermate nuove).
+- Versione **0.4.20** (versionCode 31, 19/12/2026, richiesta dell'utente): cestino e «Annulla», codice da un PDF,
+  condivisione di più tessere, catalogo 24–26; voce in `News.entries`, note in `.github/release-notes/v0.4.20.md`
+  e `play/release-notes/0.4.20.txt`. Pubblicata dal workflow Release (pre-release su GitHub e AAB nell'artifact
+  `CantaCard-0.4.20-play`).
 - Icona: la tessera con la faccia che urla, inclinata di 8°, su verde acqua (vettoriale): icona
   adattiva + monocromatica + logo dell'intestazione. Le mani del concept "Carta canta" sono state
   tolte su richiesta dell'utente. APK release 2,06 MB. Dal 13/11/2026 bocca a spicchio curvo (disegno

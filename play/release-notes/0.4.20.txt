@@ -1,0 +1,12 @@
+<it-IT>
+• Cestino: le tessere eliminate restano 30 giorni e si ripristinano; «Annulla» dopo Elimina o Archivia.
+• Condividi con CantaCard un PDF con il codice di una tessera: il modulo si compila da solo.
+• «Condividi tessere»: più tessere in un solo link, chi lo riceve sceglie quali aggiungere.
+• Quasi 30 catene in più.
+</it-IT>
+<en-US>
+• Bin: deleted cards stay for 30 days and can be restored; «Undo» after Delete or Archive.
+• Share a PDF with a card's barcode with CantaCard: the form fills itself in.
+• «Share cards»: several cards in a single link, the recipient chooses which ones to add.
+• Almost 30 more chains.
+</en-US>

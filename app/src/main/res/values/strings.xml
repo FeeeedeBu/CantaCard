@@ -429,6 +429,12 @@
     <string name="news_version">Versione %1$s</string>
     <string name="news_latest">Nuova</string>
     <string name="badge_new">Nuovo</string>
+    <string-array name="news_0_4_20">
+        <item>Cestino e «Annulla»: una tessera eliminata resta nel cestino per 30 giorni (menu ⋮ della lista) e si può ripristinare; dopo Elimina o Archivia compare per qualche secondo «Annulla».</item>
+        <item>Tessere da un PDF: condividi con CantaCard un PDF con il codice della tessera, o aprilo con «Apri con», e il modulo si compila da solo.</item>
+        <item>Condividi più tessere: «Condividi tessere» nel menu ⋮ della lista le manda tutte in un solo link; chi lo riceve sceglie quali aggiungere.</item>
+        <item>Quasi 30 catene in più nell\'elenco dei negozi.</item>
+    </string-array>
     <string-array name="news_0_4_19">
         <item>Riquadro «Tessere» col logo: nella tendina delle impostazioni rapide il riquadro «Tessere» ora ha il logo di CantaCard invece di una tessera generica, così si riconosce subito.</item>
     </string-array>
