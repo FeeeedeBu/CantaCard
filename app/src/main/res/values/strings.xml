@@ -204,6 +204,10 @@
     <string name="crop_use">Usa la foto</string>
     <string name="share_label">Nuova tessera CantaCard</string>
     <string name="share_unreadable">Immagine non leggibile</string>
+    <string name="share_pdf_reading">Cerco il codice nel PDF…</string>
+    <string name="share_pdf_unreadable">PDF non leggibile</string>
+    <string name="share_pdf_locked">PDF protetto da password: CantaCard non può aprirlo. Fai uno screenshot del codice e condividi quello.</string>
+    <string name="share_pdf_no_code">Nessun codice trovato nel PDF: scansionalo o scrivi il numero</string>
 
     <!-- Condivisione di una tessera con un'altra persona (link e QR) -->
     <string name="share_card">Condividi</string>

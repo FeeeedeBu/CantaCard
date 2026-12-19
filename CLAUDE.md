@@ -393,6 +393,16 @@ Klarna e che spesso chiede aggiornamenti proprio alla cassa).
   file `compat/v0.4.20-cards.json` e test del ripristino col cestino in `BackupFormatTest`. Informativa
   aggiornata (IT/EN, "Cancellazione dei dati"). `CardListTest` ora mette le sue tessere in cima (con
   tessere vere finivano sotto "Aggiungi"). APK `github` release locale 2.591.010 byte.
+- Codice da un PDF (19/12/2026, richiesta dell'utente, **non ancora uscito**; provato sull'emulatore locale,
+  API 37): un PDF **condiviso** con CantaCard o aperto con **"Apri con"** (filtri `SEND`/`VIEW`
+  `application/pdf` su `ShareImageActivity`, nessun pulsante nel modulo, scelta dell'utente) apre il modulo
+  di una nuova tessera col codice letto e la pagina da ritagliare (se non c'è codice, la prima pagina e
+  l'avviso "Nessun codice trovato"). `image.PdfCodes`: `PdfRenderer` del framework (nessuna dipendenza),
+  prime 3 pagine a 2048 px sul lato lungo su fondo bianco, poi la prima a 2800 px per i codici piccoli;
+  PDF con password: messaggio "fai uno screenshot". Tempi sull'emulatore: ~0,5 s col codice nella prima
+  pagina, ~4 s per un codice piccolo, 5–7 s senza codice (per questo il messaggio "Cerco il codice nel
+  PDF…"). Il QR di "Condividi" dentro un PDF aggiunge quella tessera. Test `image.PdfCodesTest` (9, PDF
+  creati nel test con `PdfDocument`). APK `github` release locale 2.591.874 byte (+864).
 - Icona: la tessera con la faccia che urla, inclinata di 8°, su verde acqua (vettoriale): icona
   adattiva + monocromatica + logo dell'intestazione. Le mani del concept "Carta canta" sono state
   tolte su richiesta dell'utente. APK release 2,06 MB. Dal 13/11/2026 bocca a spicchio curvo (disegno

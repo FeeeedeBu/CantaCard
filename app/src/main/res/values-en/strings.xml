@@ -202,6 +202,10 @@
     <string name="crop_use">Use photo</string>
     <string name="share_label">New CantaCard card</string>
     <string name="share_unreadable">Unreadable image</string>
+    <string name="share_pdf_reading">Looking for the code in the PDF…</string>
+    <string name="share_pdf_unreadable">Unreadable PDF</string>
+    <string name="share_pdf_locked">Password-protected PDF: CantaCard can\'t open it. Take a screenshot of the code and share that.</string>
+    <string name="share_pdf_no_code">No code found in the PDF: scan it or type the number</string>
 
     <!-- Sharing a card with another person (link and QR) -->
     <string name="share_card">Share</string>
