@@ -83,7 +83,7 @@ Klarna e che spesso chiede aggiornamenti proprio alla cassa).
 - Sito (06/12/2026, richiesta dell'utente): pagina di presentazione in `docs/` (`index.html` con CSS
   e JS inline, `logo.svg` = `ic_logo` convertito, `.nojekyll`), servita da GitHub Pages
   su https://loller111.github.io/CantaCard/, pubblicata dal workflow `.github/workflows/pages.yml`
-  (Source "GitHub Actions" in Settings → Pages; parte a ogni push su main che tocca `docs/`). Niente librerie, font esterni o analytics; tema scuro
+  (Source "GitHub Actions" in Settings → Pages; parte a ogni push su main che tocca `docs/`). Niente librerie, font esterni o analytics (dal 19/12/2026, richiesta dell'utente, il nome "CantaCard" in alto e nei telefoni disegnati usa Baloo 2 Bold, lo stesso file dell'app servito da `docs/fonts/` con la licenza OFL, classe `title-font`); tema scuro
   automatico. Dal 09/12/2026 (richiesta dell'utente) **il sito non offre più il download dell'APK**
   (tolti pulsanti, passi d'installazione, script che leggeva `api.github.com`, nota su Obtainium e link
   "Tutte le versioni"): i pulsanti "Diventa un tester" portano alla sezione `#installa`/`#install`
@@ -381,7 +381,7 @@ Klarna e che spesso chiede aggiornamenti proprio alla cassa).
   spazio (11,6 KB, ~7 KB compresso), licenza SIL OFL in `fonts/OFL-Baloo2.txt`, `ui.TitleFont`.
   **Unica eccezione** alla regola "nessun font aggiunto": il resto dell'app usa il font di sistema. Se
   il titolo deve mostrare altri caratteri (accenti, nuove traduzioni), rifare il sottoinsieme con
-  `pyftsubset` da `Baloo2[wght].ttf` di google/fonts.
+  `pyftsubset` da `Baloo2[wght].ttf` di google/fonts (e ricopiarlo in `docs/fonts/` per il sito).
 - Zero iniziale degli EAN-13 (17/12/2026, segnalato dall'utente, **uscito nella 0.4.18**): ZXing
   restituiva un EAN-13 che comincia con `0` come UPC-A senza lo `0` (stesse barre). Ora
   `BarcodeDecoder.asEan13` lo riporta a EAN-13 con lo `0` (fotocamera, foto, immagine condivisa).

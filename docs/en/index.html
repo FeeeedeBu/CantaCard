@@ -57,6 +57,8 @@ a { color: var(--teal); }
   display: flex; align-items: center; justify-content: space-between;
   padding: 16px 0;
 }
+@font-face { font-family: "Baloo 2"; font-weight: 700; font-display: swap; src: url("../fonts/baloo2_bold.ttf") format("truetype"); }
+.title-font { font-family: "Baloo 2", system-ui, sans-serif; font-weight: 700; }
 .brand { display: flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; font-weight: 800; font-size: 20px; }
 .brand img { width: 40px; height: 40px; }
 .top nav ul { display: flex; gap: 22px; list-style: none; margin: 0; padding: 0; }
@@ -273,7 +275,7 @@ footer nav { display: flex; flex-wrap: wrap; gap: 18px; }
 <header class="top">
   <div class="wrap">
     <nav>
-      <a class="brand" href="#"><img src="../logo.svg" alt="">CantaCard</a>
+      <a class="brand" href="#"><img src="../logo.svg" alt=""><span class="title-font">CantaCard</span></a>
       <div class="nav-right">
       <ul>
         <li><a href="#why">Why</a></li>
@@ -303,7 +305,7 @@ footer nav { display: flex; flex-wrap: wrap; gap: 18px; }
           <div class="screen">
             <div class="s-head">
               <div class="status"><span>9:41</span><i></i></div>
-              <div class="row"><img src="../logo.svg" alt=""><b>CantaCard</b><span class="more"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg></span></div>
+              <div class="row"><img src="../logo.svg" alt=""><b class="title-font">CantaCard</b><span class="more"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg></span></div>
               <small>6 cards · saved today at 9:41</small>
               <div class="s-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4-4"/></svg>Search cards</div>
             </div>
