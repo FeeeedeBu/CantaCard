@@ -129,9 +129,15 @@ class TrashTest {
         compose.onNodeWithContentDescription(app.getString(R.string.more_options)).performClick()
     }
 
-    /** Id ricordati come eliminati (per la sincronizzazione), letti dal file salvato. */
-    private fun deletedIds(): Set<String> =
+    /**
+     * Id ricordati come eliminati (per la sincronizzazione), letti dal file salvato. Prima si passa
+     * dal mutex del repository, così la scrittura in corso è finita: leggere con `AtomicFile` mentre
+     * l'app scrive cancella il suo `cards.json.new` (da Android 11) e il salvataggio fallisce.
+     */
+    private fun deletedIds(): Set<String> = runBlocking {
+        app.cards.replace { it to Unit }
         dev.cantacard.data.CardStore(java.io.File(app.filesDir, "cards.json")).read().deleted.keys
+    }
 
     private companion object {
         const val TIMEOUT = 10_000L
