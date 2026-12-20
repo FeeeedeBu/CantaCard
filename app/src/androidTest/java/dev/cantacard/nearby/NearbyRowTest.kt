@@ -139,6 +139,30 @@ class NearbyRowTest {
         }
     }
 
+    /**
+     * Con la lista aperta la riga segue la posizione: lontano da tutto non c'è, arrivati vicino al
+     * negozio compare senza riaprire la lista, e andando via sparisce.
+     */
+    @Test
+    fun n4_rowFollowsTheLocationWhileTheListIsOpen() {
+        prepare()
+        location.set(FAR_LAT, LON)
+        val near = cards.add("Vicina di prova", "CC-NEAR-1", "CODE_128", storeId = "cc_prova_vicino")
+        ActivityScenario.launch(MainActivity::class.java).use {
+            // Riga calcolata lontano: nessuna tessera di prova. (Per un istante può comparire con la
+            // posizione dei test precedenti, che l'app riusa per 2 minuti: la prima nuova la toglie.)
+            compose.waitUntil(MOVE_TIMEOUT) { app.nearbyCards.value.at > 0 && near.id !in app.nearbyCards.value.ids }
+            compose.waitUntil(TIMEOUT) { !inRow("Vicina di prova") }
+
+            location.set(LAT, LON)
+            compose.waitUntil(MOVE_TIMEOUT) { inRow("Vicina di prova") }
+
+            location.set(FAR_LAT, LON)
+            compose.waitUntil(MOVE_TIMEOUT) { near.id !in app.nearbyCards.value.ids }
+            compose.waitUntil(TIMEOUT) { !inRow("Vicina di prova") }
+        }
+    }
+
     /** Permesso, file dei punti vendita e posizione inventata. */
     private fun prepare() {
         MockLocation.grantLocation(app)
@@ -161,11 +185,17 @@ class NearbyRowTest {
 
     private companion object {
         const val TIMEOUT = 15_000L
+
+        /** Con la lista aperta arriva al massimo una posizione ogni 15 s (Nearby.UPDATE_INTERVAL_MS). */
+        const val MOVE_TIMEOUT = 40_000L
         const val HEALTH_CARD = "tesserasanitaria"
 
         // Posizione inventata.
         const val LAT = 45.0
         const val LON = 9.0
+
+        /** ~11 km a nord: nessun punto vendita né farmacia di prova vicino. */
+        const val FAR_LAT = 45.1
 
         /**
          * Punti vendita inventati: a ~33 m, ~400 m (fuori dal raggio di 150 m) e ~5,5 km dalla

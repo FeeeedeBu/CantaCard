@@ -390,7 +390,7 @@
     <!-- Tessere vicine -->
     <string name="section_nearby">Qui vicino</string>
     <string name="settings_section_nearby">Tessere vicine</string>
-    <string name="nearby_intro">In cima alla lista le tessere dei negozi in cui ti trovi. La posizione si legge solo quando apri la lista o una tessera.</string>
+    <string name="nearby_intro">In cima alla lista le tessere dei negozi in cui ti trovi. La posizione si legge solo mentre la lista o una tessera sono aperte.</string>
     <string name="nearby_stores_title">Negozi delle catene</string>
     <string name="nearby_stores_body">Riconosce i punti vendita delle catene del catalogo, le farmacie (per la tessera sanitaria) e le biblioteche con le posizioni di OpenStreetMap (meno di 500 KB, scaricate una volta e ricontrollate ogni due settimane)</string>
     <string name="nearby_learned_title">Impara dove usi le tessere</string>

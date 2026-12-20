@@ -13,6 +13,11 @@ import android.os.CancellationSignal
 import android.os.Looper
 import android.os.SystemClock
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.channels.awaitClose
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.callbackFlow
+import kotlinx.coroutines.flow.emptyFlow
+import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
@@ -20,7 +25,8 @@ import kotlin.coroutines.resume
 
 /**
  * Posizione del telefono con il `LocationManager` del framework: niente Google Play Services, che
- * aggiungerebbe una libreria e non c'è su tutti i telefoni. Solo su richiesta, mai in background.
+ * aggiungerebbe una libreria e non c'è su tutti i telefoni. Solo su richiesta o mentre la lista è
+ * aperta ([updates]), mai in background.
  */
 class Locator(private val context: Context) {
 
@@ -60,6 +66,40 @@ class Locator(private val context: Context) {
         return withContext(Dispatchers.Main) {
             withTimeoutOrNull(timeoutMs) { request(manager, provider) }
         }
+    }
+
+    /**
+     * Posizioni man mano che arrivano, finché il flusso è raccolto (la lista aperta): la prima appena
+     * c'è, poi al massimo una ogni [intervalMs] e solo dopo uno spostamento di [minDistanceM] metri
+     * (il fornitore filtra da sé, così fermi in un negozio non arriva quasi niente). Chiuso il
+     * flusso, la richiesta si toglie. Vuoto senza permesso o senza fornitori.
+     */
+    @SuppressLint("MissingPermission")
+    fun updates(intervalMs: Long, minDistanceM: Float): Flow<Fix> {
+        if (!hasPermission()) return emptyFlow()
+        val manager = manager ?: return emptyFlow()
+        val provider = provider(manager) ?: return emptyFlow()
+        return callbackFlow {
+            // Prima di Android 11 i metodi dell'interfaccia non hanno un'implementazione predefinita.
+            val listener = object : LocationListener {
+                override fun onLocationChanged(location: Location) {
+                    trySend(location.toFix())
+                }
+
+                @Deprecated("Deprecated in Java")
+                override fun onStatusChanged(provider: String?, status: Int, extras: Bundle?) = Unit
+                override fun onProviderEnabled(provider: String) = Unit
+                override fun onProviderDisabled(provider: String) = Unit
+            }
+            try {
+                manager.requestLocationUpdates(provider, intervalMs, minDistanceM, listener, Looper.getMainLooper())
+            } catch (e: SecurityException) {
+                close()
+            } catch (e: IllegalArgumentException) {
+                close()
+            }
+            awaitClose { manager.removeUpdates(listener) }
+        }.flowOn(Dispatchers.Main)
     }
 
     /** Fornitore migliore disponibile: fuso (Android 12+), poi rete (Wi-Fi, al chiuso), poi GPS. */

@@ -26,6 +26,21 @@ object NearbyQuery {
 
     fun radius(fix: Fix): Float = fix.accuracy.coerceIn(MIN_RADIUS_M, MAX_RADIUS_M)
 
+    /** Spostamento dopo il quale, con la lista aperta, la riga si ricalcola. */
+    const val MOVE_M = 50.0
+
+    /**
+     * Con la lista aperta, la riga calcolata con [previous] va rifatta con [fix]? Sì se non c'era,
+     * se ci si è spostati di almeno [MOVE_M] o se la posizione nuova è più precisa (raggio più
+     * piccolo). Una posizione solo meno precisa nello stesso posto no: la riga non cambia mentre si
+     * è fermi in cassa per un GPS che oscilla.
+     */
+    fun shouldUpdate(previous: Fix?, fix: Fix): Boolean {
+        if (previous == null) return true
+        if (LearnedPlaces.distance(previous.lat, previous.lon, fix.lat, fix.lon) >= MOVE_M) return true
+        return radius(fix) < radius(previous)
+    }
+
     /**
      * Id delle tessere vicine, dalla più vicina; a parità di distanza (es. più tessere dello stesso
      * negozio) prima le preferite, poi la usata più di recente.

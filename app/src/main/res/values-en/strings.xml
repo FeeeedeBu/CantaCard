@@ -386,7 +386,7 @@
     <!-- Nearby cards -->
     <string name="section_nearby">Nearby</string>
     <string name="settings_section_nearby">Nearby cards</string>
-    <string name="nearby_intro">Cards of the stores you are in, at the top of the list. Location is read only when you open the list or a card.</string>
+    <string name="nearby_intro">Cards of the stores you are in, at the top of the list. Location is read only while the list or a card is open.</string>
     <string name="nearby_stores_title">Chain stores</string>
     <string name="nearby_stores_body">Recognizes the stores of the catalog chains, pharmacies (for the health card) and libraries using OpenStreetMap locations (under 500 KB, downloaded once and checked every two weeks)</string>
     <string name="nearby_learned_title">Learn where you use your cards</string>

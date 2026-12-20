@@ -175,4 +175,19 @@ class NearbyQueryTest {
         assertTrue(NearbyQuery.storesCanHelp(listOf(card("a"), card("b", "conad")), catalog))
         assertTrue(NearbyQuery.storesCanHelp(listOf(card("a", "tesserasanitaria")), catalog))
     }
+
+    @Test
+    fun rowUpdatesOnlyAfterMovingOrBetterPrecision() {
+        val here = Fix(45.0, 9.0, 20f)
+        assertTrue(NearbyQuery.shouldUpdate(null, here))
+        // Fermi: GPS che oscilla di qualche metro, o meno preciso, non cambia la riga.
+        assertFalse(NearbyQuery.shouldUpdate(here, Fix(45.0002, 9.0, 20f)))
+        assertFalse(NearbyQuery.shouldUpdate(here, Fix(45.0, 9.0, 250f)))
+        // Più preciso sotto il raggio minimo: stesso raggio, niente da rifare.
+        assertFalse(NearbyQuery.shouldUpdate(here, Fix(45.0, 9.0, 5f)))
+        // Spostati di ~55 m (0,0005° di latitudine).
+        assertTrue(NearbyQuery.shouldUpdate(here, Fix(45.0005, 9.0, 20f)))
+        // Prima poco precisa (raggio 250 m), poi precisa: raggio più piccolo.
+        assertTrue(NearbyQuery.shouldUpdate(Fix(45.0, 9.0, 250f), Fix(45.0, 9.0, 30f)))
+    }
 }

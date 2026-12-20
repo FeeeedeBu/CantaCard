@@ -48,7 +48,8 @@ enum class NearbySource {
  * - all'apertura di una tessera, il luogo viene annotato ([onCardShown]) se i punti vendita OSM non
  *   lo spiegano già (catene regionali, "Altro negozio").
  *
- * La posizione si legge solo in quei due momenti, mai in background, e non esce dal telefono; i
+ * La posizione si legge solo con la lista aperta (seguita finché resta aperta) e all'apertura di
+ * una tessera, mai in background, e non esce dal telefono; i
  * luoghi imparati finiscono nelle tessere (backup e sincronizzazione compresi, scelta dell'utente).
  */
 class Nearby(
@@ -120,8 +121,8 @@ class Nearby(
     /**
      * All'apertura della lista. La posizione si chiede subito, mentre si caricano tessere e punti
      * vendita; la riga compare appena arriva, anche dopo qualche secondo (scelta dell'utente: al
-     * primo uso il GPS può metterci un po'), e smette di aspettare alla chiusura della lista
-     * ([onListStop]) o dopo [LIST_TIMEOUT_MS].
+     * primo uso il GPS può metterci un po'), e si ricalcola se ci si sposta finché la lista resta
+     * aperta (scelta dell'utente del 20/12/2026). Tutto si ferma alla chiusura della lista ([onListStop]).
      */
     fun onListStart() {
         listJob?.cancel()
@@ -152,13 +153,9 @@ class Nearby(
         listJob = scope.launch(Dispatchers.Default) {
             val download = if (useStores) async { stores.refresh(force = false) } else null
             val quick = recentFix(LIST_MAX_AGE_MS) ?: locator.lastKnown(LIST_MAX_AGE_MS, LIST_MAX_ACCURACY)
-            val fresh = if (quick == null || quick.accuracy > GOOD_ACCURACY) {
-                async { locator.current(LIST_TIMEOUT_MS) }
-            } else {
-                null
-            }
             val all = cards.cards.filterNotNull().first()
             val today = LocalDate.now().toEpochDay()
+            var shown: Fix? = null
             // Punti vendita riletti a ogni posizione (sono in memoria): al primo uso il file può
             // arrivare mentre si aspetta il GPS.
             suspend fun show(fix: Fix) {
@@ -168,15 +165,21 @@ class Nearby(
                     download.await()
                     places = loadStores()
                 }
-                val ids = NearbyQuery.near(all, fix, places, today, useLearned)
-                val hideable = all.filter { it.id in ids && !NearbyQuery.nearStore(it, fix, places) }.map { it.id }.toSet()
+                // Tessere rilette ogni volta: con la lista aperta a lungo possono essere cambiate.
+                val current = cards.cards.value ?: all
+                val ids = NearbyQuery.near(current, fix, places, today, useLearned)
+                val hideable = current.filter { it.id in ids && !NearbyQuery.nearStore(it, fix, places) }.map { it.id }.toSet()
                 rowFix = fix
+                shown = fix
                 row.value = NearbyRow(ids, SystemClock.elapsedRealtime(), hideable)
             }
             if (quick != null) show(quick)
-            fresh?.await()?.let { fix ->
+            // Poi la posizione si segue finché la lista è aperta (scelta dell'utente del 20/12/2026):
+            // la riga compare appena il GPS risponde, anche dopo molto, e cambia se ci si sposta.
+            // Si ferma con onListStop (lista chiusa, app in background, schermo spento).
+            locator.updates(UPDATE_INTERVAL_MS, UPDATE_MIN_DISTANCE_M).collect { fix ->
                 keep(fix)
-                if (fix.accuracy <= LIST_MAX_ACCURACY) show(fix)
+                if (fix.accuracy <= LIST_MAX_ACCURACY && NearbyQuery.shouldUpdate(shown, fix)) show(fix)
             }
         }
     }
@@ -248,12 +251,15 @@ class Nearby(
         private const val DEFAULT_STORES = true
         private const val KEY_LEARNED = "learned"
 
-        /** Attesa massima di una posizione nuova per la riga (il GPS a freddo ci mette qualche secondo). */
-        private const val LIST_TIMEOUT_MS = 15_000L
+        /**
+         * Con la lista aperta: al massimo una posizione ogni 15 s, e solo dopo 25 m di spostamento
+         * (la riga si ricalcola poi solo oltre [NearbyQuery.MOVE_M] o con una posizione più precisa).
+         */
+        private const val UPDATE_INTERVAL_MS = 15_000L
+        private const val UPDATE_MIN_DISTANCE_M = 25f
         private const val STALE_MS = 5 * 60_000L
         private const val LIST_MAX_AGE_MS = 2 * 60_000L
         private const val LIST_MAX_ACCURACY = 200f
-        private const val GOOD_ACCURACY = 60f
 
         /** Per imparare un luogo serve una posizione più precisa che per mostrare la riga. */
         private const val RECORD_MAX_ACCURACY = 100f
