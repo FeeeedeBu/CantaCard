@@ -429,6 +429,9 @@
     <string name="news_version">Versione %1$s</string>
     <string name="news_latest">Nuova</string>
     <string name="badge_new">Nuovo</string>
+    <string-array name="news_0_4_21">
+        <item>«Qui vicino» si aggiorna da solo: con la lista aperta, le tessere del negozio in cui entri compaiono senza chiudere e riaprire l\'app. La posizione si segue al massimo per 3 minuti e mai con lo schermo spento.</item>
+    </string-array>
     <string-array name="news_0_4_20">
         <item>Cestino e «Annulla»: una tessera eliminata resta nel cestino per 30 giorni (menu ⋮ della lista) e si può ripristinare; dopo Elimina o Archivia compare per qualche secondo «Annulla».</item>
         <item>Tessere da un PDF: condividi con CantaCard un PDF con il codice della tessera, o aprilo con «Apri con», e il modulo si compila da solo.</item>

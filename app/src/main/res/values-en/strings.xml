@@ -425,6 +425,9 @@
     <string name="news_version">Version %1$s</string>
     <string name="news_latest">New</string>
     <string name="badge_new">New</string>
+    <string-array name="news_0_4_21">
+        <item>«Nearby» updates by itself: with the list open, the cards of the store you walk into appear without closing and reopening the app. Location is followed for at most 3 minutes and never with the screen off.</item>
+    </string-array>
     <string-array name="news_0_4_20">
         <item>Bin and «Undo»: a deleted card stays in the bin for 30 days (list ⋮ menu) and can be restored; after Delete or Archive, «Undo» appears for a few seconds.</item>
         <item>Cards from a PDF: share a PDF with the card\'s barcode with CantaCard, or open it with «Open with», and the form fills itself in.</item>

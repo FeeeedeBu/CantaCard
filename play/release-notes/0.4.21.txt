@@ -1,0 +1,8 @@
+<it-IT>
+• «Qui vicino» si aggiorna da solo con la lista aperta: entri in un negozio e la sua tessera compare in cima.
+• La posizione si segue al massimo 3 minuti, mai con lo schermo spento, e non esce dal telefono.
+</it-IT>
+<en-US>
+• «Nearby» updates by itself with the list open: walk into a store and its card appears at the top.
+• Location is followed for at most 3 minutes, never with the screen off, and never leaves your phone.
+</en-US>
