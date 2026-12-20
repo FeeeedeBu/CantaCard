@@ -14,6 +14,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withTimeoutOrNull
 import java.time.LocalDate
 
 /**
@@ -176,10 +177,14 @@ class Nearby(
             if (quick != null) show(quick)
             // Poi la posizione si segue finché la lista è aperta (scelta dell'utente del 20/12/2026):
             // la riga compare appena il GPS risponde, anche dopo molto, e cambia se ci si sposta.
-            // Si ferma con onListStop (lista chiusa, app in background, schermo spento).
-            locator.updates(UPDATE_INTERVAL_MS, UPDATE_MIN_DISTANCE_M).collect { fix ->
-                keep(fix)
-                if (fix.accuracy <= LIST_MAX_ACCURACY && NearbyQuery.shouldUpdate(shown, fix)) show(fix)
+            // Si ferma con onListStop (lista chiusa, app in background, schermo spento) o dopo
+            // FOLLOW_MAX_MS (scelta dell'utente del 20/12/2026: GPS mai acceso a lungo, anche con la
+            // lista lasciata aperta sullo schermo); riparte alla prossima apertura della lista.
+            withTimeoutOrNull(FOLLOW_MAX_MS) {
+                locator.updates(UPDATE_INTERVAL_MS, UPDATE_MIN_DISTANCE_M).collect { fix ->
+                    keep(fix)
+                    if (fix.accuracy <= LIST_MAX_ACCURACY && NearbyQuery.shouldUpdate(shown, fix)) show(fix)
+                }
             }
         }
     }
@@ -257,6 +262,9 @@ class Nearby(
          */
         private const val UPDATE_INTERVAL_MS = 15_000L
         private const val UPDATE_MIN_DISTANCE_M = 25f
+
+        /** Per quanto si segue la posizione dopo l'apertura della lista. */
+        private const val FOLLOW_MAX_MS = 3 * 60_000L
         private const val STALE_MS = 5 * 60_000L
         private const val LIST_MAX_AGE_MS = 2 * 60_000L
         private const val LIST_MAX_ACCURACY = 200f
