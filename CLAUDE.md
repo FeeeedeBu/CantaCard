@@ -150,6 +150,13 @@ Klarna e che spesso chiede aggiornamenti proprio alla cassa).
   `play/release-notes/0.4.8.txt`, note per GitHub pronte in `.github/release-notes/v0.4.8.md`.
   Build su Actions riuscita (08/12/2026): APK `github` 2.433.060 byte, `play` 2.432.228 byte, AAB
   5,9 MB; librerie native (CameraX e Compose) allineate a 16 KB.
+  **Scheda del Play aggiornata** (22/12/2026, richiesta dell'utente): testi e grafica in evidenza del 9
+  dicembre recuperati dal branch `ccr-4a985219-p0mgc3` (testi generici, senza dettagli che cambiano a ogni
+  versione; motto "la carta canta"), descrizione breve italiana accorciata a 80 caratteri (era di 81), e
+  screenshot rifatti con la 0.5.0 (data di novembre, senza grafica delle feste) in `play/screenshots/` (sette per lingua). `tools/screenshots/take.sh`
+  accetta solo un emulatore (al PC può essere collegato anche il telefono dell'utente via adb). Il
+  workflow `screenshots.yml` di quel branch non è stato portato: le immagini si rifanno in locale.
+  Da caricare a mano nella Console.
 - Condivisione delle tessere (10/12/2026, richiesta dell'utente, **non ancora uscita né provata su
   emulatore o telefono**): "Condividi" nel menu ⋮ della tessera apre `ui.card.ShareCardDialog` con il
   QR del link e "Invia il link" (foglio di condivisione di Android). Link
@@ -540,9 +547,10 @@ CantaCard/
 │                              # servito raw, MAI nell'APK
 ├── tools/
 │   ├── osm/                   # estrazione dei punti vendita da OSM (extract, match, check_places)
-│   └── sitecheck/             # verifica dei siti delle catene candidate (check.py), misura e colore
-│                              # delle icone dei negozi (icons.py, icons_diff.py, icons-state.json)
-├── play/                      # Google Play: procedura (README), testi della scheda, grafica
+│   ├── sitecheck/             # verifica dei siti delle catene candidate (check.py), misura e colore
+│   │                          # delle icone dei negozi (icons.py, icons_diff.py, icons-state.json)
+│   └── screenshots/           # screenshot del Play su emulatore, con tessere inventate (take.sh, cards.py)
+├── play/                      # Google Play: procedura (README), testi della scheda, grafica, screenshot
 ├── .github/workflows/         # build.yml (test e build), emulator.yml (test sull'emulatore, a mano e
 │                              # prima della release), release.yml, osm-places.yml (il 2 e il 16,
 │                              # apre una PR), site-check.yml, icons-check.yml (il 9

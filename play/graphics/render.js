@@ -14,19 +14,21 @@ const card = `<g transform="rotate(-8 626 481.5)">
 // Icona del Play: la parte visibile (72 dp centrali) dell'icona adattiva da 108 dp.
 const icon = `<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="18 18 72 72">
 <rect width="108" height="108" fill="#0F766E"/><g transform="translate(0.79 13.07) scale(0.085)">${card}</g></svg>`;
-const feature = (title, tagline) => `<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="500" viewBox="0 0 1024 500">
+// Grafica in evidenza: tessera a sinistra, a destra il nome, la descrizione breve e il motto.
+const feature = (lines, motto) => `<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="500" viewBox="0 0 1024 500">
 <rect width="1024" height="500" fill="#0F766E"/>
-<g transform="translate(-95 -39) scale(0.6)">${card}</g>
-<text x="520" y="228" font-family="Inter" font-weight="800" font-size="76" fill="#fff">CantaCard</text>
-<text font-family="Inter" font-weight="600" font-size="34" fill="#DDF3F0">${tagline.map((l,i)=>`<tspan x="523" y="${296+i*46}">${l}</tspan>`).join('')}</text>
+<g transform="translate(-85 -16) scale(0.52)">${card}</g>
+<text x="466" y="178" font-family="Inter" font-weight="800" font-size="72" fill="#fff">CantaCard</text>
+<text font-family="Inter" font-weight="600" font-size="31" fill="#DDF3F0">${lines.map((l,i)=>`<tspan x="469" y="${240+i*42}">${l}</tspan>`).join('')}</text>
+<text x="469" y="${240+lines.length*42+22}" font-family="Inter" font-weight="800" font-size="33" fill="#FFB49E">${motto}</text>
 </svg>`;
 (async () => {
   const browser = await chromium.launch();
   const page = await browser.newPage({ deviceScaleFactor: 1 });
   const shots = [
     ['icon-512.svg', icon, 512, 512, true],
-    ['feature-it.svg', feature('CantaCard', ['Le tessere fedeltà,', 'sempre pronte in cassa']), 1024, 500, false],
-    ['feature-en.svg', feature('CantaCard', ['Your loyalty cards,', 'always ready at the till']), 1024, 500, false],
+    ['feature-it.svg', feature(['Tessere fedeltà pronte in cassa,', 'anche senza rete.'], 'Con CantaCard, la carta canta!'), 1024, 500, false],
+    ['feature-en.svg', feature(['Loyalty cards ready at the till,', 'even without a connection.'], 'Always at hand, always offline.'), 1024, 500, false],
   ];
   for (const [name, svg, w, h, alpha] of shots) {
     fs.writeFileSync(`${out}/${name}`, svg);

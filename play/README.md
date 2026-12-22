@@ -76,9 +76,12 @@ stessa firma e si passa dall'una all'altro senza perdere le tessere.
 - Rigenerarle con `node play/graphics/render.js play/graphics`, poi ImageMagick:
   `convert icon-512.raw.png -define png:color-type=6 icon-512.png` e
   `convert feature-it.raw.png -alpha off -define png:color-type=2 feature-it.png` (idem `en`).
-- **Screenshot** (da fare sul telefono, almeno 2, meglio 4–8): lista, tessera aperta col codice,
-  aggiunta/scelta del negozio, widget o impostazioni. Solo tessere con **negozi inventati** ("Altro
-  negozio", es. "Panetteria Rossi"), mai loghi o nomi di catene vere; numeri finti. Formato 9:16.
+- **Screenshot**: `screenshots/it-*.png` e `screenshots/en-*.png`, 1080×1920 (9:16), nell'ordine in cui
+  caricarli: lista, tessera col codice a barre, tessera col QR, "Più tessere da una foto", modulo, "Qui
+  vicino", impostazioni. Rifatti con la 0.5.0 il 22/12/2026. Si rigenerano con
+  `tools/screenshots/take.sh` (istruzioni in cima al file), **solo su un emulatore** e con `-read-only`;
+  servono Python e Pillow. Solo **negozi inventati** (`cards.py`) e niente rete, mai loghi o nomi di
+  catene vere; data del 20 novembre, così non c'è la grafica delle feste.
 
 ## Aggiornamenti successivi
 
