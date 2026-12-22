@@ -426,8 +426,8 @@ Klarna e che spesso chiede aggiornamenti proprio alla cassa).
   `CantaCard-0.4.20-play`).
 - Versione **0.4.21** (versionCode 32, 20/12/2026, richiesta dell'utente): riga «Qui vicino» che segue la posizione con la lista aperta (al massimo 3 minuti, vedi "Tessere vicine" nelle decisioni); voce in `News.entries`, note in `.github/release-notes/v0.4.21.md` e `play/release-notes/0.4.21.txt`. Pubblicata dal workflow Release (pre-release su GitHub e AAB nell'artifact `CantaCard-0.4.21-play`).
 - Più tessere da una foto (17/12/2026, idea 6 della lista di idee, richiesta dell'utente; portata sul
-  `main` della 0.4.21 il 22/12/2026, branch `piu-tessere-da-foto`; preparata nella **0.5.0**, **non ancora uscita**, provata solo
-  dai test sull'emulatore, mai sul telefono): riga «Più tessere da una foto» in cima alla
+  `main` della 0.4.21 il 22/12/2026, branch `piu-tessere-da-foto`; uscita nella **0.5.0**, provata dai
+  test sull'emulatore e dall'utente sul telefono, 22/12/2026): riga «Più tessere da una foto» in cima alla
   scelta del negozio (solo in aggiunta, non nel cambio negozio; nascosta durante la ricerca) che apre
   la galleria (Photo Picker), e immagine condivisa con l'app (`ShareImageActivity`) con **due o più
   codici** (non i PDF, che si fermano al primo codice). `MultiAddActivity` cerca tutti i
@@ -446,11 +446,10 @@ Klarna e che spesso chiede aggiornamenti proprio alla cassa).
   con una vecchia UPC-A). APK `github` release locale 2.632.834 byte.
   Nello stesso branch: `android.hardware.camera` facoltativa nel manifest (il permesso `CAMERA` la
   rendeva obbligatoria e il Play nascondeva l'app ai dispositivi senza fotocamera posteriore).
-- Versione **0.5.0** (versionCode 33, preparata il 22/12/2026, richiesta dell'utente, **non ancora
-  pubblicata**): «Più tessere da una foto», doppioni con le vecchie UPC-A, fotocamera posteriore
-  facoltativa; voce in `News.entries` con la data 22/12/2026 (**da correggere se esce un altro giorno**),
-  note in `.github/release-notes/v0.5.0.md` e `play/release-notes/0.5.0.txt`. APK `github` release locale
-  2.633.698 byte, firmato con la chiave vera.
+- Versione **0.5.0** (versionCode 33, 22/12/2026, richiesta dell'utente): «Più tessere da una foto», doppioni con le vecchie UPC-A, fotocamera posteriore
+  facoltativa; voce in `News.entries`, note in `.github/release-notes/v0.5.0.md` e `play/release-notes/0.5.0.txt`. APK `github` release locale
+  2.633.698 byte, firmato con la chiave vera. Pubblicata dal workflow Release (pre-release su GitHub e
+  AAB nell'artifact `CantaCard-0.5.0-play`).
 - Icona: la tessera con la faccia che urla, inclinata di 8°, su verde acqua (vettoriale): icona
   adattiva + monocromatica + logo dell'intestazione. Le mani del concept "Carta canta" sono state
   tolte su richiesta dell'utente. APK release 2,06 MB. Dal 13/11/2026 bocca a spicchio curvo (disegno
