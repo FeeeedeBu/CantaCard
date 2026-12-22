@@ -348,7 +348,11 @@ Klarna e che spesso chiede aggiornamenti proprio alla cassa).
   scorciatoie della schermata di blocco (Samsung: Impostazioni → Schermata di blocco → Scorciatoie):
   bloccato apre le tessere sopra il blocco; sbloccato (o con l'impostazione spenta) apre la schermata
   normale della prima tessera, con lo sblocco se serve. **Non è certo che Samsung la apra senza
-  sblocco dall'angolo: da provare sul telefono.** Test `iconWhenUnlockedOpensTheNormalScreen` e
+  sblocco dall'angolo: da provare sul telefono.** Provato dall'utente (17/12/2026, Samsung): dall'angolo
+  della schermata di blocco **chiede sempre lo sblocco** (Samsung lo evita solo per le sue funzioni,
+  come la torcia); il **riquadro della tendina invece funziona** senza sblocco. L'icona resta (a
+  telefono sbloccato apre la prima tessera). Idee rimandate dall'utente: griglia delle tessere prima
+  del codice, indicazione «2 di 8» per lo scorrimento, notifica fissa nella schermata di blocco. Test `iconWhenUnlockedOpensTheNormalScreen` e
   `iconFollowsTheSetting`. Note in `.github/release-notes/v0.4.17.md` e
   `play/release-notes/0.4.17.txt` (riassume anche 0.4.15 e 0.4.16); **uscita il 17/12/2026** su
   GitHub (pre-release, `CantaCard-0.4.17.apk`, 2.558.978 byte, test sull'emulatore e certificato
@@ -421,6 +425,26 @@ Klarna e che spesso chiede aggiornamenti proprio alla cassa).
   e `play/release-notes/0.4.20.txt`. Pubblicata dal workflow Release (pre-release su GitHub e AAB nell'artifact
   `CantaCard-0.4.20-play`).
 - Versione **0.4.21** (versionCode 32, 20/12/2026, richiesta dell'utente): riga «Qui vicino» che segue la posizione con la lista aperta (al massimo 3 minuti, vedi "Tessere vicine" nelle decisioni); voce in `News.entries`, note in `.github/release-notes/v0.4.21.md` e `play/release-notes/0.4.21.txt`. Pubblicata dal workflow Release (pre-release su GitHub e AAB nell'artifact `CantaCard-0.4.21-play`).
+- Più tessere da una foto (17/12/2026, idea 6 della lista di idee, richiesta dell'utente; portata sul
+  `main` della 0.4.21 il 22/12/2026, branch `piu-tessere-da-foto`; **non ancora uscita**, provata solo
+  dai test sull'emulatore, mai sul telefono): riga «Più tessere da una foto» in cima alla
+  scelta del negozio (solo in aggiunta, non nel cambio negozio; nascosta durante la ricerca) che apre
+  la galleria (Photo Picker), e immagine condivisa con l'app (`ShareImageActivity`) con **due o più
+  codici** (non i PDF, che si fermano al primo codice). `MultiAddActivity` cerca tutti i
+  codici (`BarcodeDecoder.decodeAll`: `GenericMultipleBarcodeReader` di ZXing con TRY_HARDER, foto
+  letta fino a 3072 px dalla galleria; in ordine di lettura, a righe dall'alto; EAN-13 con lo zero
+  iniziale come in `asEan13`), **salta quelli già tra le tessere** (stesso numero, qualsiasi negozio;
+  una vecchia UPC-A vale come l'EAN-13 con lo `0` davanti) e apre il modulo di aggiunta per **uno
+  alla volta** (scelta dell'utente), già compilato con numero e formato, titolo «Tessera N di M» e il
+  riquadro «Trovata qui nella foto» col **pezzo di foto attorno al codice** (scelta dell'utente: per
+  capire di quale tessera si tratta; `FoundCode.cardRegion`, WebP in `cache/multi-add`, cancellati
+  alla fine). Il negozio si sceglie nel modulo. Chiudendo un modulo senza salvare si chiede «Avanti»
+  o «Basta così». Se tra i codici c'è il QR di «Condividi» (una o più tessere) vale solo quello
+  (`OpenLinkActivity.openShared`). Nessun permesso, connessione, dato o dipendenza nuovi (informativa
+  invariata). Test: `BarcodeDecoderTest` e `MultiAddTest` (4 sull'emulatore); il 22/12/2026 riusciti
+  211 test JVM e 44 sull'emulatore locale (API 35). APK `github` release locale 2.632.834 byte.
+  Nello stesso branch: `android.hardware.camera` facoltativa nel manifest (il permesso `CAMERA` la
+  rendeva obbligatoria e il Play nascondeva l'app ai dispositivi senza fotocamera posteriore).
 - Icona: la tessera con la faccia che urla, inclinata di 8°, su verde acqua (vettoriale): icona
   adattiva + monocromatica + logo dell'intestazione. Le mani del concept "Carta canta" sono state
   tolte su richiesta dell'utente. APK release 2,06 MB. Dal 13/11/2026 bocca a spicchio curvo (disegno

@@ -1,5 +1,7 @@
 package dev.cantacard
 
+import android.app.Activity
+import android.content.Intent
 import android.graphics.Bitmap
 import android.graphics.Color
 import android.view.KeyEvent
@@ -9,9 +11,12 @@ import androidx.compose.ui.test.performClick
 import androidx.test.core.app.ActivityScenario
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
+import androidx.test.runner.lifecycle.ActivityLifecycleMonitorRegistry
+import androidx.test.runner.lifecycle.Stage
 import dev.cantacard.barcode.BarcodeEncoder
 import dev.cantacard.barcode.BarcodeMatrix
 import dev.cantacard.data.CodeFormat
+import dev.cantacard.data.SharedCard
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -34,7 +39,12 @@ class MultiAddTest {
     private val app get() = cards.app
 
     @After
-    fun tearDown() = cards.clear()
+    fun tearDown() {
+        cards.clear()
+        InstrumentationRegistry.getInstrumentation().runOnMainSync {
+            ActivityLifecycleMonitorRegistry.getInstance().getActivitiesInStage(Stage.RESUMED).forEach(Activity::finish)
+        }
+    }
 
     @Test
     fun findsTheCodesInAPhotoAndCutsAPieceForEach() {
@@ -74,6 +84,38 @@ class MultiAddTest {
             waitFor(app.getString(R.string.multi_form_title, 2, 2))
             compose.onNodeWithText("MULTI-0003").assertExists()
         }
+    }
+
+    @Test
+    fun upcSavedByOldVersionsIsTheSameCard() {
+        // Prima della 0.4.18 un EAN-13 con lo zero davanti si salvava come UPC-A, senza lo zero.
+        cards.add("Vecchia di prova", "012345678905", "UPC_A")
+        val items = listOf(
+            MultiAddActivity.Item("0012345678905", CodeFormat.EAN_13, null),
+            MultiAddActivity.Item("MULTI-0004", CodeFormat.CODE_128, null),
+        )
+        ActivityScenario.launch<MultiAddActivity>(MultiAddActivity.fromItems(app, items)).use {
+            waitFor(app.getString(R.string.multi_form_title, 1, 1))
+            compose.onNodeWithText("MULTI-0004").assertExists()
+        }
+    }
+
+    @Test
+    fun sharedCardsQrOpensTheirList() {
+        val link = SharedCard.toLink(
+            listOf(
+                SharedCard(null, "Prova Foto Uno", "MULTI-SHARED-1", CodeFormat.CODE_128),
+                SharedCard(null, "Prova Foto Due", "MULTI-SHARED-2", CodeFormat.CODE_128),
+            ),
+        )
+        val items = listOf(
+            MultiAddActivity.Item("MULTI-0005", CodeFormat.CODE_128, null),
+            MultiAddActivity.Item(link, CodeFormat.QR_CODE, null),
+        )
+        app.startActivity(MultiAddActivity.fromItems(app, items).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+        waitFor(app.resources.getQuantityString(R.plurals.receive_cards_button, 2, 2))
+        compose.onNodeWithText("Prova Foto Uno").assertExists()
+        compose.onNodeWithText("Prova Foto Due").assertExists()
     }
 
     private fun waitFor(text: String) = compose.waitUntil(TIMEOUT) { compose.onAllNodesWithTextExists(text) }
