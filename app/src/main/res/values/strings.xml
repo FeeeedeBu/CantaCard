@@ -429,6 +429,10 @@
     <string name="news_version">Versione %1$s</string>
     <string name="news_latest">Nuova</string>
     <string name="badge_new">Nuovo</string>
+    <string-array name="news_0_5_0">
+        <item>Più tessere da una foto: fotografale tutte insieme sul tavolo, poi tocca «Aggiungi» e «Più tessere da una foto». L\'app trova i codici e apre un modulo già compilato per ognuna; quelle che hai già vengono saltate.</item>
+        <item>Doppioni riconosciuti meglio: l\'avviso «Tessera già presente» vale anche per le tessere salvate tempo fa con un numero che comincia con 0.</item>
+    </string-array>
     <string-array name="news_0_4_21">
         <item>«Qui vicino» si aggiorna da solo: con la lista aperta, le tessere del negozio in cui entri compaiono senza chiudere e riaprire l\'app. La posizione si segue al massimo per 3 minuti e mai con lo schermo spento.</item>
     </string-array>

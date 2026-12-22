@@ -1,0 +1,10 @@
+<it-IT>
+• Più tessere da una foto: fotografale tutte insieme, poi «Aggiungi» → «Più tessere da una foto». L'app trova i codici e apre un modulo già compilato per ognuna.
+• Le tessere che hai già vengono saltate.
+• Doppioni riconosciuti meglio per i numeri che cominciano con 0.
+</it-IT>
+<en-US>
+• Several cards from one photo: photograph them together, then «Add» → «Several cards from one photo». The app finds the codes and opens a filled-in form for each.
+• Cards you already have are skipped.
+• Better duplicate detection for numbers starting with 0.
+</en-US>

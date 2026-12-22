@@ -425,6 +425,10 @@
     <string name="news_version">Version %1$s</string>
     <string name="news_latest">New</string>
     <string name="badge_new">New</string>
+    <string-array name="news_0_5_0">
+        <item>Several cards from one photo: photograph them together on a table, then tap «Add» and «Several cards from one photo». The app finds the codes and opens a filled-in form for each; cards you already have are skipped.</item>
+        <item>Better duplicate detection: the warning that you already have a card now also covers cards saved a while ago with a number starting with 0.</item>
+    </string-array>
     <string-array name="news_0_4_21">
         <item>«Nearby» updates by itself: with the list open, the cards of the store you walk into appear without closing and reopening the app. Location is followed for at most 3 minutes and never with the screen off.</item>
     </string-array>

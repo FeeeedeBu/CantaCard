@@ -11,7 +11,7 @@ Sito: https://loller111.github.io/CantaCard/
 
 ## Funzioni
 
-- Aggiunta con la fotocamera (scansione offline), da una foto o a mano, con scelta del formato
+- Aggiunta con la fotocamera (scansione offline), da una foto (anche di più tessere insieme) o a mano, con scelta del formato
   (EAN, Code 128, QR e gli altri formati comuni).
 - Catalogo di catene italiane con ricerca; per i negozi non in elenco c'è "Altro negozio".
 - Codice a tutto schermo con luminosità al massimo e schermo sempre acceso finché è aperto.
