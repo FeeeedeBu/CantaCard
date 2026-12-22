@@ -61,23 +61,34 @@ class CardQueryTest {
             stored("1", "CTS Supermercati", "1234 5678", "cts"),
             stored("2", "Bar Sport", "999", null),
         )
-        assertEquals("1", CardQuery.findDuplicate(cards, "12345678", "cts", "CTS")?.id)
-        assertNull(CardQuery.findDuplicate(cards, "12345678", "pim", "PIM"))
-        assertNull(CardQuery.findDuplicate(cards, "12345679", "cts", "CTS"))
-        assertNull(CardQuery.findDuplicate(cards, "", "cts", "CTS"))
+        assertEquals("1", CardQuery.findDuplicate(cards, "12345678", CodeFormat.CODE_128, "cts", "CTS")?.id)
+        assertNull(CardQuery.findDuplicate(cards, "12345678", CodeFormat.CODE_128, "pim", "PIM"))
+        assertNull(CardQuery.findDuplicate(cards, "12345679", CodeFormat.CODE_128, "cts", "CTS"))
+        assertNull(CardQuery.findDuplicate(cards, "", CodeFormat.CODE_128, "cts", "CTS"))
     }
 
     @Test
     fun duplicateWithoutStoreComparesTheName() {
         val cards = listOf(stored("2", "Bar Sport", "AB 99", null), stored("3", "Altro", "AB99", "cts"))
-        assertEquals("2", CardQuery.findDuplicate(cards, "ab99", null, "  bar sport ")?.id)
-        assertNull(CardQuery.findDuplicate(cards, "ab99", null, "Bar Centrale"))
+        assertEquals("2", CardQuery.findDuplicate(cards, "ab99", CodeFormat.CODE_128, null, "  bar sport ")?.id)
+        assertNull(CardQuery.findDuplicate(cards, "ab99", CodeFormat.CODE_128, null, "Bar Centrale"))
     }
 
     @Test
     fun cardBeingEditedIsNotItsOwnDuplicate() {
         val cards = listOf(stored("1", "CTS", "123", "cts"))
-        assertNull(CardQuery.findDuplicate(cards, "123", "cts", "CTS", excludeId = "1"))
+        assertNull(CardQuery.findDuplicate(cards, "123", CodeFormat.CODE_128, "cts", "CTS", excludeId = "1"))
+    }
+
+    @Test
+    fun oldUpcIsTheSameCardAsEan13WithTheLeadingZero() {
+        val upc = stored("1", "CTS", "012345678905", "cts").copy(formatName = "UPC_A")
+        assertEquals("1", CardQuery.findDuplicate(listOf(upc), "0 012345 678905", CodeFormat.EAN_13, "cts", "CTS")?.id)
+        val ean = stored("2", "CTS", "0012345678905", "cts").copy(formatName = "EAN_13")
+        assertEquals("2", CardQuery.findDuplicate(listOf(ean), "012345678905", CodeFormat.UPC_A, "cts", "CTS")?.id)
+        // Solo per le UPC-A: negli altri formati uno zero in più è un altro numero.
+        val code128 = stored("3", "CTS", "012345678905", "cts").copy(formatName = "CODE_128")
+        assertNull(CardQuery.findDuplicate(listOf(code128), "0012345678905", CodeFormat.EAN_13, "cts", "CTS"))
     }
 
     @Test

@@ -417,11 +417,11 @@ fun EditCardScreen(
         // solo se è la modifica a crearlo (un doppione già esistente non viene richiesto ogni volta).
         if (!force) {
             val wasDuplicate = original != null &&
-                CardQuery.findDuplicate(cards, original.number, original.storeId, original.name, original.id) != null
+                CardQuery.findDuplicate(cards, original.number, original.format, original.storeId, original.name, original.id) != null
             val duplicate = if (wasDuplicate) {
                 null
             } else {
-                CardQuery.findDuplicate(cards, cleanNumber, storeId, trimmedName, original?.id)
+                CardQuery.findDuplicate(cards, cleanNumber, format, storeId, trimmedName, original?.id)
             }
             if (duplicate != null) {
                 duplicateOf = duplicate.name

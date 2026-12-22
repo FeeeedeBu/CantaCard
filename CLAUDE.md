@@ -442,7 +442,8 @@ Klarna e che spesso chiede aggiornamenti proprio alla cassa).
   o «Basta così». Se tra i codici c'è il QR di «Condividi» (una o più tessere) vale solo quello
   (`OpenLinkActivity.openShared`). Nessun permesso, connessione, dato o dipendenza nuovi (informativa
   invariata). Test: `BarcodeDecoderTest` e `MultiAddTest` (4 sull'emulatore); il 22/12/2026 riusciti
-  211 test JVM e 44 sull'emulatore locale (API 35). APK `github` release locale 2.632.834 byte.
+  212 test JVM e 45 sull'emulatore locale (API 35), compreso `DuplicateWarningTest` (avviso del modulo
+  con una vecchia UPC-A). APK `github` release locale 2.632.834 byte.
   Nello stesso branch: `android.hardware.camera` facoltativa nel manifest (il permesso `CAMERA` la
   rendeva obbligatoria e il Play nascondeva l'app ai dispositivi senza fotocamera posteriore).
 - Icona: la tessera con la faccia che urla, inclinata di 8°, su verde acqua (vettoriale): icona
@@ -593,7 +594,10 @@ CantaCard/
    dell'utente): prima di salvare, se c'è già una tessera con lo stesso numero (spazi e maiuscole
    ignorati) per lo stesso negozio (stesso `storeId`, oppure stesso nome per "Altro negozio"),
    il dialogo "Tessera già presente" chiede "Aggiungi comunque" / "Annulla" (`CardQuery.findDuplicate`).
-   In modifica avvisa solo se è la modifica a creare il doppione.
+   In modifica avvisa solo se è la modifica a creare il doppione. Dal 22/12/2026 (non ancora uscito) una
+   UPC-A vale come l'EAN-13 con lo `0` davanti (`CardQuery.numberKey`, usato anche per le tessere
+   ricevute e «Più tessere da una foto»): le tessere salvate prima della 0.4.18 si riconoscono senza
+   modificarle.
 4. **Immagine**, in ordine di preferenza:
    1. icona dal sito del negozio, scaricata una volta alla scelta: prima l'eventuale `icon` del
       catalogo, poi manifest PWA → apple-touch-icon →

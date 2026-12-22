@@ -141,30 +141,36 @@ object CardQuery {
         card.expiryDate?.let { ChronoUnit.DAYS.between(today, it) }
 
     /**
-     * Una tessera già salvata con lo stesso numero (ignorando spazi e maiuscole) per lo stesso
-     * negozio: stesso `storeId` del catalogo oppure, per "Altro negozio", stesso nome. [excludeId]
+     * Una tessera già salvata con lo stesso numero ([numberKey]) per lo stesso negozio: stesso `storeId` del catalogo oppure, per "Altro negozio", stesso nome. [excludeId]
      * è la tessera in modifica. `null` se non ce n'è.
      */
     fun findDuplicate(
         cards: List<Card>,
         number: String,
+        format: CodeFormat?,
         storeId: String?,
         name: String,
         excludeId: String? = null,
     ): Card? {
-        val key = compactNumber(number)
+        val key = numberKey(number, format)
         if (key.isEmpty()) return null
         val cardName = normalize(name.trim())
         return cards.firstOrNull { card ->
             card.id != excludeId &&
-                compactNumber(card.number) == key &&
+                numberKey(card.number, card.format) == key &&
                 if (storeId != null) card.storeId == storeId else card.storeId == null && normalize(card.name.trim()) == cardName
         }
     }
 
-    /** Numero senza spazi e senza maiuscole, per riconoscere la stessa tessera. */
-    fun compactNumber(number: String): String =
-        number.filterNot { it.isWhitespace() }.lowercase(Locale.ROOT)
+    /**
+     * Numero da confrontare per riconoscere la stessa tessera: senza spazi e senza maiuscole. Una
+     * UPC-A vale come l'EAN-13 con lo `0` davanti: le barre sono le stesse, e prima della 0.4.18 un
+     * EAN-13 che comincia con `0` si salvava come UPC-A.
+     */
+    fun numberKey(number: String, format: CodeFormat?): String {
+        val compact = number.filterNot { it.isWhitespace() }.lowercase(Locale.ROOT)
+        return if (format == CodeFormat.UPC_A && compact.length == 12) "0$compact" else compact
+    }
 
     fun normalize(text: String): String =
         Normalizer.normalize(text, Normalizer.Form.NFD)

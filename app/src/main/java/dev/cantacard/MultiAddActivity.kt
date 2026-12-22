@@ -168,8 +168,8 @@ class MultiAddActivity : ComponentActivity() {
         }
         // Codici già tra le tessere (qualsiasi negozio): sono le stesse tessere, si saltano.
         val cards = app.cards.cards.filterNotNull().first()
-        val existing = cards.mapTo(HashSet()) { key(it.number, it.format) }
-        val fresh = found.filter { key(it.text, it.format) !in existing }
+        val existing = cards.mapTo(HashSet()) { CardQuery.numberKey(it.number, it.format) }
+        val fresh = found.filter { CardQuery.numberKey(it.text, it.format) !in existing }
         skippedExisting = found.size - fresh.size
         when {
             found.isEmpty() -> {
@@ -259,15 +259,6 @@ class MultiAddActivity : ComponentActivity() {
                 .putExtra(EXTRA_TEXTS, items.map { it.text }.toTypedArray())
                 .putExtra(EXTRA_FORMATS, items.map { it.format.name }.toTypedArray())
                 .putExtra(EXTRA_CROPS, items.map { it.crop.orEmpty() }.toTypedArray())
-
-        /**
-         * Numero da confrontare. Una tessera salvata come UPC-A dalle versioni prima della 0.4.18 è lo
-         * stesso codice che ora si legge come EAN-13 con lo zero davanti.
-         */
-        private fun key(number: String, format: CodeFormat?): String {
-            val compact = CardQuery.compactNumber(number)
-            return if (format == null) compact else BarcodeDecoder.asEan13(ScannedCode(compact, format)).text
-        }
 
         private fun cacheDir(context: Context) = File(context.cacheDir, "multi-add")
 

@@ -58,7 +58,7 @@ suspend fun CantaCardApp.incoming(shared: List<SharedCard>): List<Incoming> {
     return shared.map { card ->
         val store = catalog.find(card.storeId)
         val name = card.name ?: store?.name ?: card.storeId.orEmpty()
-        Incoming(card, store, name, CardQuery.findDuplicate(saved, card.number, card.storeId, name) != null)
+        Incoming(card, store, name, CardQuery.findDuplicate(saved, card.number, card.format, card.storeId, name) != null)
     }
 }
 
