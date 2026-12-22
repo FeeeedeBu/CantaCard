@@ -449,7 +449,8 @@ Klarna e che spesso chiede aggiornamenti proprio alla cassa).
 - Versione **0.5.0** (versionCode 33, 22/12/2026, richiesta dell'utente): «Più tessere da una foto», doppioni con le vecchie UPC-A, fotocamera posteriore
   facoltativa; voce in `News.entries`, note in `.github/release-notes/v0.5.0.md` e `play/release-notes/0.5.0.txt`. APK `github` release locale
   2.633.698 byte, firmato con la chiave vera. Pubblicata dal workflow Release (pre-release su GitHub e
-  AAB nell'artifact `CantaCard-0.5.0-play`).
+  AAB nell'artifact `CantaCard-0.5.0-play`). Sito aggiornato lo stesso giorno (funzione e domanda «Ho tante
+  tessere», IT/EN).
 - Icona: la tessera con la faccia che urla, inclinata di 8°, su verde acqua (vettoriale): icona
   adattiva + monocromatica + logo dell'intestazione. Le mani del concept "Carta canta" sono state
   tolte su richiesta dell'utente. APK release 2,06 MB. Dal 13/11/2026 bocca a spicchio curvo (disegno
