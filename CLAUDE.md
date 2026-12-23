@@ -458,6 +458,20 @@ Klarna e che spesso chiede aggiornamenti proprio alla cassa).
   2.633.698 byte, firmato con la chiave vera. Pubblicata dal workflow Release (pre-release su GitHub e
   AAB nell'artifact `CantaCard-0.5.0-play`). Sito aggiornato lo stesso giorno (funzione e domanda «Ho tante
   tessere», IT/EN).
+- Punti vendita da All The Places (23/12/2026, richiesta dell'utente: a Roma, Via Cornelia 154, compariva la
+  Coop al posto del Conad perché OSM era vecchio): `tools/osm` unisce a OSM i negozi presi dai siti
+  ufficiali delle catene da All The Places (dati CC0; per i distributori i dati del ministero). `atp.py`
+  legge con richieste parziali solo i raccoglitori fidati di `atp_sources.json` (id del catalogo →
+  raccoglitori; **a ogni nuova catena guardare se ce n'è uno**) e, se uno si è rotto, i suoi dati
+  dell'esecuzione precedente. Regole in `merge.py` (test in `test_osm.py`): OSM resta la base; si aggiunge
+  un negozio se OSM non ha quella catena entro 300 m; tra supermercati o tra distributori, se il sito di
+  un'altra catena ha un negozio entro 40 m e quella di OSM non risulta, vale il sito, tranne se l'oggetto
+  OSM è stato modificato nell'ultimo anno (restano tutti e due); le catene con scarto mediano oltre 100 m
+  non si usano. Elenco delle insegne corrette e dubbie in `tools/osm/report.md`, con il link per
+  sistemarle su OSM. Farmacie e biblioteche solo da OSM. Da OSM si leggono anche bar, ristoranti e fast food,
+  abbinati solo alle catene di ristorazione (`FOOD` in `match.py`; prima McDonald's e simili avevano zero
+  punti). Workflow `osm-places.yml` con l'opzione "Solo prova" (artifact, nessuna PR). Testi dell'app
+  ("meno di 1 MB") e informativa aggiornati (IT/EN).
 - Icona: la tessera con la faccia che urla, inclinata di 8°, su verde acqua (vettoriale): icona
   adattiva + monocromatica + logo dell'intestazione. Le mani del concept "Carta canta" sono state
   tolte su richiesta dell'utente. APK release 2,06 MB. Dal 13/11/2026 bocca a spicchio curvo (disegno
@@ -546,7 +560,7 @@ CantaCard/
 │   └── places.txt             # punti vendita OSM, farmacie e biblioteche (tessere vicine): solo
 │                              # servito raw, MAI nell'APK
 ├── tools/
-│   ├── osm/                   # estrazione dei punti vendita da OSM (extract, match, check_places)
+│   ├── osm/                   # punti vendita da OSM e All The Places (extract, atp, merge, match, check_places)
 │   ├── sitecheck/             # verifica dei siti delle catene candidate (check.py), misura e colore
 │   │                          # delle icone dei negozi (icons.py, icons_diff.py, icons-state.json)
 │   └── screenshots/           # screenshot del Play su emulatore, con tessere inventate (take.sh, cards.py)

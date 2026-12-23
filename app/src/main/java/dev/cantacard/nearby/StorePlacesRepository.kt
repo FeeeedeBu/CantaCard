@@ -120,7 +120,7 @@ class StorePlacesRepository(context: Context) {
         }
     }
 
-    /** Il server lo manda compresso (gzip, decompresso da `HttpURLConnection`): ~250 KB scaricati, meno di 500 KB con farmacie e biblioteche. */
+    /** Il server lo manda compresso (gzip, decompresso da `HttpURLConnection`): ~600 KB scaricati con farmacie e biblioteche. */
     private fun download(): ByteArray? {
         var connection: HttpURLConnection? = null
         return try {

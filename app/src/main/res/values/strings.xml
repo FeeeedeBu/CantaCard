@@ -392,7 +392,7 @@
     <string name="settings_section_nearby">Tessere vicine</string>
     <string name="nearby_intro">In cima alla lista le tessere dei negozi in cui ti trovi. La posizione si legge solo mentre la lista o una tessera sono aperte.</string>
     <string name="nearby_stores_title">Negozi delle catene</string>
-    <string name="nearby_stores_body">Riconosce i punti vendita delle catene del catalogo, le farmacie (per la tessera sanitaria) e le biblioteche con le posizioni di OpenStreetMap (meno di 500 KB, scaricate una volta e ricontrollate ogni due settimane)</string>
+    <string name="nearby_stores_body">Riconosce i punti vendita delle catene del catalogo, le farmacie (per la tessera sanitaria) e le biblioteche con le posizioni di OpenStreetMap e dei siti delle catene (meno di 1 MB, scaricate una volta e ricontrollate ogni due settimane)</string>
     <string name="nearby_learned_title">Impara dove usi le tessere</string>
     <string name="nearby_learned_body">Ricorda i negozi in cui apri una tessera in almeno due giorni diversi, anche quelli che OpenStreetMap non conosce. Se compare nel posto sbagliato, tienila premuta in \"Qui vicino\".</string>
     <string name="nearby_stores">Posizioni di %1$s negozi, dati del %2$s</string>
@@ -415,7 +415,7 @@
     <string name="nearby_precise_needed">Serve la posizione precisa: quella approssimativa non distingue un negozio dall\'altro</string>
     <string name="nearby_permission_denied">Senza il permesso di posizione le tessere vicine restano spente. Puoi concederlo nelle impostazioni di Android.</string>
     <string name="nearby_invite_title">Le tessere dei negozi qui vicino</string>
-    <string name="nearby_invite_body">Quando sei in un negozio, la sua tessera compare qui in cima. Usa la posizione precisa, che non esce dal telefono, e le posizioni dei negozi di OpenStreetMap (meno di 500 KB).</string>
+    <string name="nearby_invite_body">Quando sei in un negozio, la sua tessera compare qui in cima. Usa la posizione precisa, che non esce dal telefono, e le posizioni dei negozi di OpenStreetMap e dei siti delle catene (meno di 1 MB).</string>
     <string name="nearby_invite_enable">Attiva</string>
     <string name="nearby_invite_dismiss">Non mi interessa</string>
     <string name="nearby_invite_off">Tessere vicine spente: puoi attivarle quando vuoi dalle impostazioni</string>

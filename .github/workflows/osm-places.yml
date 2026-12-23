@@ -1,11 +1,16 @@
-# Ogni due settimane rigenera places/places.txt (punti vendita OSM delle catene del catalogo, letti dall'app
-# con le tessere vicine attive) e apre una pull request con il riepilogo delle differenze: il file
+# Ogni due settimane rigenera places/places.txt (punti vendita delle catene del catalogo da OpenStreetMap,
+# completati con All The Places, letti dall'app con le tessere vicine attive) e apre una pull request con il riepilogo delle differenze: il file
 # arriva agli utenti solo dopo il merge (scelta dell'utente). Non apre la PR se il calo è sospetto.
 # Serve "Allow GitHub Actions to create and approve pull requests" nelle impostazioni del repo.
 name: Posizioni dei negozi (OSM)
 
 on:
   workflow_dispatch:
+    inputs:
+      prova:
+        description: 'Solo prova: file e report come artifact, nessuna pull request'
+        type: boolean
+        default: false
   schedule:
     - cron: '17 3 2,16 * *' # il 2 e il 16 di ogni mese alle 03:17 UTC
 
@@ -27,6 +32,12 @@ jobs:
       - name: Installa pyosmium
         run: pip install osmium
 
+      - name: Test delle regole
+        run: python -m unittest discover -s tools/osm
+
+      - name: Scarica i punti vendita di All The Places
+        run: python tools/osm/atp.py tools/osm/atp_sources.json "$RUNNER_TEMP/atp.tsv"
+
       - name: Scarica l'estratto Italia (Geofabrik)
         run: |
           curl -sSfL --retry 3 -A "CantaCard-catalog-tools (+https://github.com/LoLler111/CantaCard)" \
@@ -35,7 +46,7 @@ jobs:
       - name: Estrai e abbina al catalogo
         run: |
           python tools/osm/extract.py "$RUNNER_TEMP/italy.osm.pbf" "$RUNNER_TEMP/pois.tsv"
-          python tools/osm/match.py "$RUNNER_TEMP/pois.tsv" catalog/stores.json tools/osm/report.md "$RUNNER_TEMP/places.txt" "$(date -u +%Y%m%d)"
+          python tools/osm/match.py "$RUNNER_TEMP/pois.tsv" "$RUNNER_TEMP/atp.tsv" catalog/stores.json tools/osm/report.md "$RUNNER_TEMP/places.txt" "$(date -u +%Y%m%d)"
 
       # Si confronta con il file pubblicato e la PR parte dal branch principale (che l'app legge), anche
       # se il workflow gira altrove: così contiene solo places.txt e il report.
@@ -50,7 +61,18 @@ jobs:
           python tools/osm/check_places.py "$RUNNER_TEMP/old.txt" "$RUNNER_TEMP/places.txt" "$RUNNER_TEMP/summary.md"
           cat "$RUNNER_TEMP/summary.md" >> "$GITHUB_STEP_SUMMARY"
 
+      - name: Salva il risultato della prova
+        if: ${{ inputs.prova }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: places-prova
+          path: |
+            ${{ runner.temp }}/places.txt
+            ${{ runner.temp }}/summary.md
+            tools/osm/report.md
+
       - name: Apri la pull request
+        if: ${{ !inputs.prova }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -66,12 +88,12 @@ jobs:
           cp "$RUNNER_TEMP/places.txt" places/places.txt
           cp "$RUNNER_TEMP/report.md" tools/osm/report.md
           git add places/places.txt tools/osm/report.md
-          git commit -m "Posizioni dei negozi OSM $(date -u +%Y-%m-%d)"
+          git commit -m "Posizioni dei negozi $(date -u +%Y-%m-%d)"
           git push --force -u origin "$branch"
           body="$(cat "$RUNNER_TEMP/summary.md")
 
-          Generato da OpenStreetMap (© contributori di OpenStreetMap, ODbL) con tools/osm. Il file arriva agli utenti dopo il merge."
-          if ! out="$(gh api "repos/$GITHUB_REPOSITORY/pulls" -f title="Posizioni dei negozi OSM $(date -u +%Y-%m-%d)" \
+          Generato da OpenStreetMap (© contributori di OpenStreetMap, ODbL) e All The Places (CC0) con tools/osm; insegne corrette e dubbie in tools/osm/report.md. Il file arriva agli utenti dopo il merge."
+          if ! out="$(gh api "repos/$GITHUB_REPOSITORY/pulls" -f title="Posizioni dei negozi $(date -u +%Y-%m-%d)" \
               -f head="$branch" -f base="$BASE" -f body="$body" 2>&1)"; then
             echo "$out"
             if echo "$out" | grep -qi "already exists"; then

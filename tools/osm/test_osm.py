@@ -1,0 +1,94 @@
+# Test delle regole di atp.py e merge.py, con negozi inventati e senza rete.
+# Uso: python -m unittest discover -s tools/osm
+import json, unittest
+
+import atp
+from merge import dedupe, merge
+
+LAT, LON = 45.0, 9.0
+OLD, NEW = {'@date': '2023-06-14'}, {'@date': '2026-12-01'}
+SINCE = '2025-12-23'
+GROUPS = [{'alfa', 'beta', 'gamma'}]
+
+
+def at(north, east=0, row=None):
+    """Punto a tanti metri a nord e a est."""
+    return (LAT + north / 110_574, LON + east / (111_320 * 0.70711), row or OLD)
+
+
+def places(result, k):
+    return [p[:2] for p in result.points.get(k, [])]
+
+
+class MergeTest(unittest.TestCase):
+    def test_same_store_keeps_osm_position(self):
+        r = merge({'alfa': [at(0)]}, {'alfa': [at(200)]}, GROUPS, SINCE)
+        self.assertEqual([at(0)[:2]], places(r, 'alfa'))
+        self.assertEqual(0, r.added['alfa'])
+
+    def test_missing_store_is_added(self):
+        r = merge({'alfa': [at(0)]}, {'alfa': [at(500), at(510)], 'delta': [at(0)]}, GROUPS, SINCE)
+        self.assertEqual([at(0)[:2], at(500)[:2]], places(r, 'alfa'))
+        self.assertEqual([at(0)[:2]], places(r, 'delta'))
+
+    def test_changed_sign_is_replaced(self):
+        r = merge({'alfa': [at(0), at(3000)]}, {'beta': [at(16)]}, GROUPS, SINCE)
+        self.assertEqual([at(3000)[:2]], places(r, 'alfa'))
+        self.assertEqual([at(16)[:2]], places(r, 'beta'))
+        self.assertEqual([('alfa', 'beta')], [(c.osm_id, c.official_id) for c in r.replaced])
+
+    def test_node_and_building_are_both_replaced(self):
+        r = merge({'alfa': [at(0), at(10)]}, {'beta': [at(16)]}, GROUPS, SINCE)
+        self.assertEqual([], places(r, 'alfa'))
+
+    def test_recent_osm_edit_is_kept(self):
+        r = merge({'alfa': [at(0, row=NEW)]}, {'beta': [at(16)]}, GROUPS, SINCE)
+        self.assertEqual([at(0)[:2]], places(r, 'alfa'))
+        self.assertEqual([at(16)[:2]], places(r, 'beta'))
+        self.assertEqual(1, len(r.doubtful))
+
+    def test_not_replaced_when_confirmed_far_or_other_group(self):
+        confirmed = merge({'alfa': [at(0)]}, {'alfa': [at(20)], 'beta': [at(16)]}, GROUPS, SINCE)
+        self.assertEqual(1, len(places(confirmed, 'alfa')))
+        far = merge({'alfa': [at(0)]}, {'beta': [at(60)]}, GROUPS, SINCE)
+        self.assertEqual(1, len(places(far, 'alfa')))
+        other = merge({'alfa': [at(0)]}, {'delta': [at(5)]}, GROUPS, SINCE)
+        self.assertEqual(1, len(places(other, 'alfa')))
+        known = merge({'alfa': [at(0)], 'beta': [at(50)]}, {'beta': [at(16)]}, GROUPS, SINCE)
+        self.assertEqual(1, len(places(known, 'alfa')))
+
+    def test_imprecise_chain_is_ignored(self):
+        osm = {'alfa': [at(i * 5000) for i in range(12)]}
+        r = merge(osm, {'alfa': [at(i * 5000 + 180) for i in range(12)] + [at(900_00, 3000)]}, GROUPS, SINCE)
+        self.assertEqual(12, len(places(r, 'alfa')))
+        self.assertAlmostEqual(180, r.imprecise['alfa'], delta=1)
+
+    def test_dedupe(self):
+        self.assertEqual(2, len(dedupe([at(0), at(30), at(100)])))
+
+
+class AtpTest(unittest.TestCase):
+    def feature(self, lon=9.0, lat=45.0, **p):
+        p = {k.replace('__', ':'): v for k, v in p.items()}
+        return json.dumps({'type': 'Feature', 'properties': p, 'geometry': {'type': 'Point', 'coordinates': [lon, lat]}}).encode() + b','
+
+    def test_stores(self):
+        lines = [b'{"type":"FeatureCollection","features":[',
+                 self.feature(addr__country='IT', brand='Alfa', addr__street_address='Via Roma 1', addr__city='Prova'),
+                 self.feature(addr__country='FR', brand='Alfa'), self.feature(brand='Alfa'),
+                 self.feature(addr__country='IT', end_date='2020-01-01'), self.feature(lon=0, lat=0, addr__country='IT'),
+                 b'{"type":"Feature","properties":{"addr:country":"IT"},"geometry":null}', b']}']
+        self.assertEqual([(45.0, 9.0, 'Alfa', '', 'Via Roma 1, Prova')], atp.stores(lines, 'alfa'))
+        self.assertEqual(2, len(atp.stores(lines, 'alfa_it')))
+
+    def test_broken_spider_uses_older_run(self):
+        full, half, empty = [1] * 10, [1] * 4, []
+        self.assertEqual(0, atp.choose([full, full]))
+        self.assertEqual(0, atp.choose([full, empty]))
+        self.assertEqual(1, atp.choose([empty, full, full]))
+        self.assertEqual(1, atp.choose([half, full, full]))
+        self.assertEqual(2, atp.choose([empty, empty, full]))
+
+
+if __name__ == '__main__':
+    unittest.main()

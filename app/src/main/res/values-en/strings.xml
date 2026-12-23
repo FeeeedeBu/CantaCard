@@ -388,7 +388,7 @@
     <string name="settings_section_nearby">Nearby cards</string>
     <string name="nearby_intro">Cards of the stores you are in, at the top of the list. Location is read only while the list or a card is open.</string>
     <string name="nearby_stores_title">Chain stores</string>
-    <string name="nearby_stores_body">Recognizes the stores of the catalog chains, pharmacies (for the health card) and libraries using OpenStreetMap locations (under 500 KB, downloaded once and checked every two weeks)</string>
+    <string name="nearby_stores_body">Recognizes the stores of the catalog chains, pharmacies (for the health card) and libraries using locations from OpenStreetMap and the chains\' websites (under 1 MB, downloaded once and checked every two weeks)</string>
     <string name="nearby_learned_title">Learn where you use your cards</string>
     <string name="nearby_learned_body">Remembers the stores where you open a card on at least two different days, including those OpenStreetMap does not know. If it shows up in the wrong place, long-press it in \"Nearby\".</string>
     <string name="nearby_stores">Locations of %1$s stores, data from %2$s</string>
@@ -411,7 +411,7 @@
     <string name="nearby_precise_needed">Precise location is needed: approximate location cannot tell one store from another</string>
     <string name="nearby_permission_denied">Without location permission nearby cards stay off. You can grant it in Android settings.</string>
     <string name="nearby_invite_title">Cards for the stores around you</string>
-    <string name="nearby_invite_body">When you\'re in a store, its card shows up here at the top. It uses your precise location, which never leaves your phone, and store locations from OpenStreetMap (under 500 KB).</string>
+    <string name="nearby_invite_body">When you\'re in a store, its card shows up here at the top. It uses your precise location, which never leaves your phone, and store locations from OpenStreetMap and the chains\' websites (under 1 MB).</string>
     <string name="nearby_invite_enable">Turn on</string>
     <string name="nearby_invite_dismiss">Not interested</string>
     <string name="nearby_invite_off">Nearby cards turned off: you can turn them on anytime in Settings</string>

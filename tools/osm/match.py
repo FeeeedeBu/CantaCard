@@ -1,5 +1,6 @@
-# Abbina i punti vendita estratti da OSM (extract.py) alle catene di catalog/stores.json.
-# Uso: python match.py pois.tsv stores.json report.md places.txt [versione yyyymmdd]
+# Abbina i punti vendita estratti da OSM (extract.py) alle catene di catalog/stores.json e li completa
+# con quelli di All The Places (atp.py; regole in merge.py).
+# Uso: python match.py pois.tsv atp.tsv stores.json report.md places.txt [versione yyyymmdd]
 # - Si confronta prima il tag brand; se manca, il nome.
 # - Punti della stessa catena a meno di ~50 m (es. nodo + edificio) contano una volta sola.
 # - places.txt: il file letto dall'app (nearby.StorePlaces): intestazione
@@ -7,10 +8,12 @@
 # - Le voci "generic" del catalogo (tessera sanitaria, biblioteca...) non si abbinano per nome: quelle
 #   con "places" hanno righe "<categoria> <lat> <lon>" per tutti i luoghi OSM di quella categoria
 #   (CATEGORIES), una volta sola anche se più voci la usano (tessera sanitaria e ricetta: farmacie).
-import csv, collections, datetime, gzip, json, math, re, sys, unicodedata
+import csv, collections, datetime, gzip, json, os, re, sys, unicodedata
 
-pois_path, stores_path, report_path, places_path = sys.argv[1:5]
-version = sys.argv[5] if len(sys.argv) > 5 else datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%d')
+from merge import dedupe, merge
+
+pois_path, atp_path, stores_path, report_path, places_path = sys.argv[1:6]
+version = sys.argv[6] if len(sys.argv) > 6 else datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%d')
 csv.field_size_limit(10**7)
 CAT = json.load(open(stores_path, encoding='utf-8'))
 STORES = CAT['stores']
@@ -36,7 +39,21 @@ EXACT_ONLY = {'iper', 'opportunity', 'mercato', 'thun', 'motivi', 'oltre', 'prim
               'shell', 'tedi', 'pepco', 'geox', 'ekom', 'pandora', 'bata', 'coop', 'action', 'expert', 'ma', 'md', 'ip', 'pan', 'dok', 'eni', 'q8', 'dem', 'pim', 'cts', 'tigre',
               'emi', 'conte', 'metro', 'comet', 'chicco', 'limoni', 'cmp', 'lego', 'boots', 'replay',
               'boss', 'tommy', 'sensation', 'nashi', 'piadineria', 'payback', 'deborah', 'camomilla',
-              'zucchi', 'bassetti', 'emmezeta', 'lindt', 'intersport', 'croff'}
+              'zucchi', 'bassetti', 'emmezeta', 'lindt', 'intersport', 'croff', 'la piadineria'}
+# Catene di ristorazione: bar, ristoranti e fast food di OSM si abbinano solo a queste (un "Bar Metro" o
+# una "Pizzeria Oasi" non sono le insegne del catalogo).
+FOOD = {'autogrill', 'burgerking', 'chefexpress', 'lapiadineria', 'mcdonalds', 'oldwildwest', 'pizzium',
+        'pokehouse', 'rossopomodoro'}
+FOOD_AMENITIES = {'restaurant', 'fast_food', 'cafe', 'bar'}
+# Gruppi in cui due insegne diverse nello stesso punto sono un cambio d'insegna (merge.py). Fuori dai
+# gruppi due negozi vicini sono normali (centri commerciali).
+GROUPS = [
+    {'conad', 'coop', 'carrefour', 'lidl', 'eurospin', 'pam', 'despar', 'iper', 'bennet', 'aldi', 'md', 'crai',
+     'penny', 'famila', 'sigma', 'esselunga', 'todis', 'deco', 'oasitigre', 'dpiu', 'prix', 'sisa', 'ali', 'aeo',
+     'dok', 'pan', 'unes', 'iperal', 'tigros', 'ilgigante', 'ekom', 'arddiscount', 'mercato', 'basko',
+     'gulliver', 'sole365'},
+    {'ip', 'enilive', 'q8', 'esso', 'tamoil', 'shell', 'europam', 'giap', 'costantin'},
+]
 
 
 def norm(s):
@@ -91,48 +108,45 @@ for r in rows:
         key, value = CATEGORIES[c]
         if r.get(key) == value:
             category_hits[c].append(r)
-    if not (r['shop'] or r['amenity'] in ('fuel', 'cinema')):
+    food = not r['shop'] and r['amenity'] in FOOD_AMENITIES
+    if not (r['shop'] or food or r['amenity'] in ('fuel', 'cinema')):
         continue  # farmacie e biblioteche: solo per le categorie
     sid, how = None, None
     if r['brand']:
         sid, how = match(r['brand']), 'brand'
-        if not sid:
+        if not sid and not food:
             unmatched_brand[r['brand']] += 1
             unmatched_kind[r['brand']][r['shop'] or r['amenity']] += 1
             if r['brand:wikidata']:
                 unmatched_wd[r['brand']][r['brand:wikidata']] += 1
     if not sid and r['name']:
         sid, how = match(r['name']), 'nome'
-    if sid:
+    if sid and not (food and sid not in FOOD):
         hits[sid].append(r)
         via[sid][how] += 1
 
 
-def dedupe(points, meters=50):
-    cell = meters / 111_000
-    grid, kept = {}, []
-    for lat, lon in sorted(points):
-        cx, cy = int(lat / cell), int(lon / cell)
-        near = False
-        for dx in (-1, 0, 1):
-            for dy in (-1, 0, 1):
-                for plat, plon in grid.get((cx + dx, cy + dy), ()):
-                    d = math.hypot((lat - plat) * 111_000, (lon - plon) * 111_000 * math.cos(math.radians(lat)))
-                    if d < meters:
-                        near = True
-        if not near:
-            grid.setdefault((cx, cy), []).append((lat, lon))
-            kept.append((lat, lon))
-    return kept
+# All The Places: solo i raccoglitori fidati di ogni catena, abbinati con le stesse regole.
+SOURCES = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'atp_sources.json'), encoding='utf-8'))
+if set(SOURCES) - known:
+    sys.exit(f'atp_sources.json: negozi non nel catalogo: {sorted(set(SOURCES) - known)}')
+official = collections.defaultdict(list)
+for r in csv.DictReader(open(atp_path, encoding='utf-8'), delimiter='\t'):
+    sid = match(r['brand']) or match(r['name'])
+    if sid and r['spider'] in SOURCES.get(sid, ()):
+        official[sid].append((float(r['lat']), float(r['lon']), r))
+osm_points = {sid: [(float(r['@lat']), float(r['@lon']), r) for r in h] for sid, h in hits.items()}
+since = (datetime.datetime.strptime(version, '%Y%m%d') - datetime.timedelta(days=365)).strftime('%Y-%m-%d')
+merged = merge(osm_points, official, GROUPS, since)
 
 
 lines, table, total_raw, total = [], [], 0, 0
 for st in STORES:
     h = hits.get(st['id'], [])
-    pts = dedupe([(float(r['@lat']), float(r['@lon'])) for r in h])
+    pts = merged.points.get(st['id'], [])
     total_raw += len(h)
     total += len(pts)
-    lines += [f"{st['id']} {lat:.5f} {lon:.5f}" for lat, lon in pts]
+    lines += [f"{st['id']} {p[0]:.5f} {p[1]:.5f}" for p in pts]
     wd = collections.Counter(r['brand:wikidata'] for r in h if r['brand:wikidata']).most_common(1)
     names = collections.Counter(r['brand'] or r['name'] for r in h).most_common(3)
     table.append((st, len(pts), len(h), via[st['id']], wd, names))
@@ -140,7 +154,7 @@ category_table = []
 for c in used_categories:
     h = category_hits[c]
     pts = dedupe([(float(r['@lat']), float(r['@lon'])) for r in h])
-    lines += [f"{c} {lat:.5f} {lon:.5f}" for lat, lon in pts]
+    lines += [f"{c} {p[0]:.5f} {p[1]:.5f}" for p in pts]
     category_table.append((c, len(pts), len(h)))
 lines.sort()
 data = (f'# cantacard-places 1 {version}\n' + '\n'.join(lines) + '\n').encode()
@@ -148,10 +162,11 @@ open(places_path, 'wb').write(data)
 gz = len(gzip.compress(data, 9))
 
 out = []
-out.append('# Punti vendita OSM per le catene del catalogo\n')
-out.append(f"Catalogo versione {CAT['version']} ({len(STORES)} voci). Oggetti OSM letti (negozi, distributori, cinema "
-           f"con nome o marchio, farmacie e biblioteche): {len(rows)}.\n")
-out.append(f'**Totale punti vendita abbinati: {total}** (prima di togliere i doppioni entro 50 m: {total_raw}).\n')
+out.append('# Punti vendita per le catene del catalogo (OSM e All The Places)\n')
+out.append(f"Catalogo versione {CAT['version']} ({len(STORES)} voci). Oggetti OSM letti (negozi, distributori, cinema, "
+           f"ristorazione con nome o marchio, farmacie e biblioteche): {len(rows)}.\n")
+out.append(f'**Totale punti vendita: {total}**. Da OSM {total_raw} oggetti (doppioni compresi); aggiunti da All The '
+           f'Places {sum(merged.added.values())}; insegne OSM corrette {len(merged.replaced)}.\n')
 for c, n, nraw in category_table:
     users = ', '.join(st['name'] for st in STORES if st.get('places') == c)
     out.append(f'Categoria `{c}` ({users}): {n} luoghi (prima di togliere i doppioni entro 50 m: {nraw}).\n')
@@ -159,12 +174,44 @@ out.append(f'File di prova `places.txt` (una riga per negozio): {len(data) / 102
 shops_table = [t for t in table if not t[0].get('generic')]
 covered = sum(1 for t in shops_table if t[1] > 0)
 out.append(f'Catene con almeno un punto: {covered} su {len(shops_table)}.\n')
-out.append('| Catena | Punti | da brand | da nome | brand:wikidata più frequente | Nomi più frequenti |')
-out.append('|---|---:|---:|---:|---|---|')
+out.append('| Catena | Punti | aggiunti da ATP | OSM da brand | OSM da nome | brand:wikidata più frequente | Nomi più frequenti |')
+out.append('|---|---:|---:|---:|---:|---|---|')
 for st, n, nraw, v, wd, names in sorted(shops_table, key=lambda t: -t[1]):
     wds = f"{wd[0][0]} ({wd[0][1]})" if wd else ''
     nm = ', '.join(f'{k} ({c})' for k, c in names)
-    out.append(f"| {st['name']} | {n} | {v['brand']} | {v['nome']} | {wds} | {nm} |")
+    out.append(f"| {st['name']} | {n} | {merged.added[st['id']]} | {v['brand']} | {v['nome']} | {wds} | {nm} |")
+NAMES = {st['id']: st['name'] for st in STORES}
+
+
+def link(r):
+    kind = {'n': 'node', 'w': 'way', 'r': 'relation'}[r['@type']]
+    return f"[{kind} {r['@id']}](https://www.openstreetmap.org/{kind}/{r['@id']})"
+
+
+def conflict_table(rows):
+    out.append('| In OSM | Sito ufficiale | Distanza | Indirizzo | Oggetto OSM | Modificato |')
+    out.append('|---|---|---:|---|---|---|')
+    for c in sorted(rows, key=lambda c: (c.osm_id, c.official_id, c.osm[:2])):
+        address = c.official[2]['address'].replace('|', '/')
+        out.append(f"| {NAMES[c.osm_id]} | {NAMES[c.official_id]} | {c.meters:.0f} m | {address} | {link(c.osm[2])} | {c.osm[2]['@date']} |")
+
+
+out.append('\n## Insegne corrette (da sistemare anche su OSM)\n')
+out.append('OSM ha un\'insegna, il sito ufficiale di un\'altra catena dice di essere in quel punto e quella di OSM '
+           'non risulta: vale il sito ufficiale.\n')
+conflict_table(merged.replaced)
+out.append('\n## Insegne dubbie (restano tutte e due)\n')
+out.append(f'Come sopra, ma l\'oggetto OSM è stato modificato dopo il {since}: può essere più aggiornato del sito.\n')
+conflict_table(merged.doubtful)
+out.append('\n## Catene di All The Places non usate\n')
+out.append('Posizioni troppo imprecise rispetto a OSM (scarto mediano) o nessun negozio trovato.\n')
+out.append('| Catena | Negozi | Scarto mediano |')
+out.append('|---|---:|---:|')
+for sid in sorted(SOURCES):
+    if sid in merged.imprecise:
+        out.append(f'| {NAMES[sid]} | {len(official[sid])} | {merged.imprecise[sid]:.0f} m |')
+    elif not official.get(sid):
+        out.append(f'| {NAMES[sid]} | 0 | |')
 # Tipi di negozio che non hanno tessere da mostrare in cassa (auto, telefonia, scommesse, finanziarie...):
 # restano fuori dall'elenco dei candidati.
 NOT_CANDIDATE = {'car', 'car_repair', 'car_parts', 'tyres', 'motorcycle', 'truck', 'mobile_phone',
