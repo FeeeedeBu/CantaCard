@@ -32,6 +32,12 @@ enum CardQuery {
         }
     }
 
+    /// Per i widget: le preferite nel loro ordine, poi le altre per uso recente.
+    static func quickAccess(_ cards: [Card], order: SortOrder) -> [Card] {
+        let active = cards.filter { !$0.archived && !$0.trashed }
+        return sorted(active.filter(\.favorite), order: order) + sorted(active.filter { !$0.favorite })
+    }
+
     static func filter(_ cards: [Card], query: String) -> [Card] {
         let q = normalize(query.trimmingCharacters(in: .whitespacesAndNewlines))
         if q.isEmpty { return cards }

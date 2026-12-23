@@ -9,13 +9,19 @@ telefono si ripristina sull'altro.
 Lista con ricerca, etichette e preferite; codice a tutto schermo con luminosità al massimo; aggiunta con
 fotocamera, da una foto o a mano; scadenza e note; archivio e cestino; backup e ripristino.
 
-Non ancora: inglese, icone dei negozi e foto scattate dall'iPhone (quelle arrivate da un backup Android si
-vedono), sincronizzazione, tessere vicine, widget, importazione da Catima, condivisione.
+- **Loghi dei negozi**: scaricati dal sito di ogni negozio e tenuti sul telefono, mai inclusi nell'app; si spengono dalle impostazioni.
+- **Tessere vicine**: le stesse regole e lo stesso `places.txt` di Android. La posizione si chiede solo toccando
+  "Attiva" (o dalle impostazioni) e si legge solo con l'app aperta.
+- **Widget** "Tessere preferite" e "Tessera". L'app copia nome, colore e logo (mai il numero) in un App Group.
+  Se chi rifirma l'`.ipa` toglie il gruppo, i widget non vedono le tessere e le impostazioni lo dicono.
+
+Non ancora: inglese, foto della tessera scattate dall'iPhone (quelle arrivate da un backup Android si
+vedono), aggiornamento del catalogo, sincronizzazione, importazione da Catima, condivisione.
 
 ## Compilare
 
 - **Senza Mac**: il workflow `iOS` di GitHub Actions fa i test sul simulatore (artefatto `prove`, con le
-  schermate) e produce `CantaCard.ipa`, non firmato (artefatto `CantaCard-ipa`). Si installa da Windows con Sideloadly o AltStore e un
+  schermate) e produce `CantaCard.ipa`, da firmare (artefatto `CantaCard-ipa`). Si installa da Windows con Sideloadly o AltStore e un
   Apple ID; con un account gratuito va rinnovato ogni 7 giorni.
 - **Con un Mac**: `brew install xcodegen`, poi `xcodegen generate` in questa cartella e si apre `CantaCard.xcodeproj` (Xcode 26).
 

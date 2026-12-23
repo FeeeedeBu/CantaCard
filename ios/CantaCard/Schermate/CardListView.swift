@@ -3,6 +3,8 @@ import UniformTypeIdentifiers
 
 struct CardListView: View {
     @Environment(CardStore.self) private var store
+    @Environment(Nearby.self) private var nearby
+    @Environment(\.scenePhase) private var phase
     @AppStorage("ordine") private var order = SortOrder.RECENT
     @State private var path: [Route] = []
     @State private var query = ""
@@ -13,7 +15,7 @@ struct CardListView: View {
     @State private var pending: PendingRestore?
     @State private var message: String?
 
-    enum Route: Hashable { case card(String), archive, trash, info }
+    enum Route: Hashable { case card(String), archive, trash, settings }
 
     struct PendingRestore {
         var content: BackupFormat.Content
@@ -48,7 +50,7 @@ struct CardListView: View {
                 case .card(let id): ShowCardView(id: id)
                 case .archive: ArchiveView { path.append(.card($0)) }
                 case .trash: TrashView()
-                case .info: InfoView()
+                case .settings: SettingsView()
                 }
             }
             .fileImporter(isPresented: $importing, allowedContentTypes: [.zip]) { readBackup($0) }
@@ -72,12 +74,23 @@ struct CardListView: View {
         .alert("Attenzione", isPresented: Binding { store.problem != nil } set: { if !$0 { store.problem = nil } }) {
             Button("OK") {}
         } message: { Text(store.problem ?? "") }
+        .onChange(of: phase == .active && path.isEmpty, initial: true) { _, open in
+            if open { nearby.listOpened() } else { nearby.listClosed() }
+        }
+        .task { await IconRefresher.fillMissing(store) }
+        // Dai widget: cantacard://card/<id>.
+        .onOpenURL { url in
+            guard url.scheme == "cantacard", url.host() == "card", store.find(url.lastPathComponent) != nil else { return }
+            adding = false
+            path = [.card(url.lastPathComponent)]
+        }
         #if DEBUG
         .task {
             switch Demo.screen {
             case "tessera": path = [.card("pane")]
             case "qr": path = [.card("caffe")]
             case "negozi", "modulo": adding = true
+            case "impostazioni": path = [.settings]
             default: break
             }
         }
@@ -116,8 +129,34 @@ struct CardListView: View {
                 ContentUnavailableView.search(text: query)
             }
         }
+        if query.isEmpty && label == nil { nearbyRow }
         section("Preferite", visible.filter(\.favorite))
         section("Le tue tessere", visible.filter { !$0.favorite })
+    }
+
+    @ViewBuilder private var nearbyRow: some View {
+        let near = nearby.row.compactMap(store.find)
+        if nearby.showsInvite {
+            NearbyInvite()
+        } else if !near.isEmpty {
+            VStack(alignment: .leading, spacing: 10) {
+                Label("Qui vicino", systemImage: "location.fill").font(.headline).foregroundStyle(Color.brand)
+                ScrollView(.horizontal, showsIndicators: false) {
+                    HStack(spacing: 12) {
+                        ForEach(near) { card in
+                            NavigationLink(value: Route.card(card.id)) { CardTile(card: card).frame(width: 168) }
+                                .buttonStyle(.plain)
+                                .contextMenu {
+                                    if nearby.hideable.contains(card.id) {
+                                        Button("Non mostrarla qui", systemImage: "location.slash") { nearby.hideHere(card.id) }
+                                    }
+                                }
+                        }
+                    }
+                }
+                .scrollClipDisabled()
+            }
+        }
     }
 
     @ViewBuilder private func section(_ title: String, _ cards: [Card]) -> some View {
@@ -182,7 +221,7 @@ struct CardListView: View {
                         .disabled(store.cards.isEmpty)
                     Button("Ripristina backup", systemImage: "square.and.arrow.down") { importing = true }
                 }
-                Button("Informazioni", systemImage: "info.circle") { path.append(.info) }
+                Button("Impostazioni", systemImage: "gearshape") { path.append(.settings) }
             }
         }
         if #available(iOS 26.0, *) {

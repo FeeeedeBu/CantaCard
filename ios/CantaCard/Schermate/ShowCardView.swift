@@ -3,6 +3,7 @@ import SwiftUI
 /// Il codice da far leggere in cassa: luminosità al massimo e schermo acceso finché è aperto.
 struct ShowCardView: View {
     @Environment(CardStore.self) private var store
+    @Environment(Nearby.self) private var nearby
     @Environment(\.dismiss) private var dismiss
     @Environment(\.scenePhase) private var phase
     let id: String
@@ -79,10 +80,15 @@ struct ShowCardView: View {
         .onAppear {
             bright()
             store.markUsed(id)
+            nearby.cardShown(id)
         }
-        .onDisappear(perform: restoreBrightness)
+        .task { await IconRefresher.cardShown(id, store) }
+        .onDisappear {
+            restoreBrightness()
+            nearby.cardClosed()
+        }
         .onChange(of: phase) { _, phase in
-            if phase == .active { bright() } else { restoreBrightness() }
+            if phase == .active { bright() } else { restoreBrightness(); nearby.cardClosed() }
         }
     }
 

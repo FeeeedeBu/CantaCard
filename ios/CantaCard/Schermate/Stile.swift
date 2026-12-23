@@ -1,11 +1,8 @@
 import SwiftUI
 
 extension Color {
-    static let brand = Color(uiColor: UIColor { $0.userInterfaceStyle == .dark ? UIColor(argb: 0xFF5EEAD4) : UIColor(argb: 0xFF0F766E) })
     static let coral = Color(argb: 0xFFFF7A59)
     static let sun = Color(argb: 0xFFFFC857)
-
-    init(argb: UInt32) { self.init(uiColor: UIColor(argb: argb)) }
 
     /// Colore scelto dall'utente, sempre opaco.
     var argb: UInt32 {
@@ -16,24 +13,9 @@ extension Color {
     }
 }
 
-extension UIColor {
-    convenience init(argb: UInt32) {
-        let part = { (shift: UInt32) in CGFloat(argb >> shift & 0xFF) / 255 }
-        self.init(red: part(16), green: part(8), blue: part(0), alpha: part(24))
-    }
-}
-
 extension Card {
-    /// Bianco o quasi nero, secondo quanto è chiaro il colore della tessera.
-    var onColor: Color { usesDarkText ? Color(argb: 0xFF111111) : .white }
-
-    var usesDarkText: Bool {
-        let channel = { (shift: UInt32) -> Double in
-            let v = Double(color >> shift & 0xFF) / 255
-            return v <= 0.04045 ? v / 12.92 : pow((v + 0.055) / 1.055, 2.4)
-        }
-        return 0.2126 * channel(16) + 0.7152 * channel(8) + 0.0722 * channel(0) > 0.55
-    }
+    var onColor: Color { .on(color) }
+    var usesDarkText: Bool { Color.needsDarkText(color) }
 
     var expiryText: String? {
         guard let days = daysToExpiry(), days <= 30 else { return nil }
@@ -63,26 +45,13 @@ extension View {
     }
 }
 
-/// Immagine della tessera, o iniziale su un cerchio.
+/// Logo o foto della tessera, o iniziale su un cerchio.
 struct CardIcon: View {
     @Environment(CardStore.self) private var store
     let card: Card
     let size: CGFloat
 
     var body: some View {
-        Group {
-            if let url = store.imageURL(card.image), let image = UIImage(contentsOfFile: url.path) {
-                Image(uiImage: image).resizable().scaledToFill().background(.white)
-            } else {
-                Text(card.initial)
-                    .font(.system(size: size * 0.46, weight: .bold))
-                    .foregroundStyle(card.onColor)
-                    .frame(maxWidth: .infinity, maxHeight: .infinity)
-                    .background(card.onColor.opacity(0.2))
-            }
-        }
-        .frame(width: size, height: size)
-        .clipShape(Circle())
-        .accessibilityHidden(true)
+        CardMark(name: card.name, color: card.color, image: Images.load(store.imageURL(card.image)), size: size)
     }
 }

@@ -26,12 +26,15 @@ enum CodeFormat: String, CaseIterable, Identifiable {
     }
 }
 
-/// Luogo imparato dall'app Android ("tessere vicine"). Qui non si usa ancora, ma si conserva.
+/// Luogo in cui la tessera è stata aperta (tessere vicine), arrotondato a circa 50 m.
 struct CardPlace: Equatable {
     var lat: Double
     var lon: Double
+    /// Giorni diversi in cui è stata aperta qui.
     var visits = 1
+    /// Ultimo giorno, contato dal 1970.
     var lastDay: Int64 = 0
+    /// "Non mostrarla qui".
     var hidden = false
 }
 

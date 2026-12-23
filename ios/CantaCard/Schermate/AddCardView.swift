@@ -40,10 +40,7 @@ struct AddCardView: View {
                 ForEach(stores) { store in
                     NavigationLink(value: Choice.store(store.id)) {
                         HStack(spacing: 12) {
-                            Text(Card.initial(of: store.name)).font(.headline).foregroundStyle(.white)
-                                .frame(width: 36, height: 36)
-                                .background(Color(argb: store.color ?? CardColors.forName(store.name)), in: Circle())
-                                .accessibilityHidden(true)
+                            StoreLogo(store: store)
                             Text(store.name)
                         }
                     }

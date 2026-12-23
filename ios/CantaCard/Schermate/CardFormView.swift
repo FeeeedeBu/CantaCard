@@ -15,6 +15,9 @@ struct CardFormView: View {
     @State private var photo: PhotosPickerItem?
     @State private var message: String?
     @State private var duplicate: Card?
+    /// Il logo del negozio, se la tessera non ha ancora un'immagine.
+    @State private var icon: StoreIcon?
+    @State private var iconColor: UInt32?
 
     private let isNew: Bool
     private let shop: Store?
@@ -39,8 +42,8 @@ struct CardFormView: View {
         self.done = done
         _draft = State(initialValue: card)
         _format = State(initialValue: new ? nil : card.format)
-        // Con un'icona scaricata da Android il colore può venire da lì: si lascia com'è.
-        let automatic = new || (card.image == nil && CardColors.isAutomatic(card.color, name: card.name, store: store))
+        // Se il colore viene dal logo salvato lo si scopre in `loadIcon`.
+        let automatic = new || ((card.image == nil || card.siteIcon) && CardColors.isAutomatic(card.color, name: card.name, store: store))
         _color = State(initialValue: automatic ? nil : card.color)
         _labels = State(initialValue: card.labels.joined(separator: ", "))
         _note = State(initialValue: card.note ?? "")
@@ -53,11 +56,17 @@ struct CardFormView: View {
     }
 
     private var chosenFormat: CodeFormat { format ?? shop?.format ?? CardInput.guessFormat(draft.number) }
-    private var chosenColor: UInt32 { color ?? CardColors.automatic(name: draft.name, store: shop) }
+    private var chosenColor: UInt32 { color ?? iconColor ?? CardColors.automatic(name: draft.name, store: shop) }
 
     var body: some View {
         Form {
             Section {
+                if let shop {
+                    HStack(spacing: 12) {
+                        StoreLogo(store: shop, size: 44)
+                        Text(shop.name).font(.headline)
+                    }
+                }
                 TextField("Nome", text: $draft.name)
                 TextField("Numero della tessera", text: $draft.number)
                     .autocorrectionDisabled().textInputAutocapitalization(.never)
@@ -97,6 +106,7 @@ struct CardFormView: View {
         .fullScreenCover(isPresented: $scanning) {
             ScannerView { use($0) }
         }
+        .task { await loadIcon() }
         .onChange(of: photo) { _, item in
             guard let item else { return }
             photo = nil
@@ -121,6 +131,17 @@ struct CardFormView: View {
 
     private var preview: BarcodeMatrix? {
         BarcodeEncoder.encode(CardInput.normalize(draft.number, chosenFormat), chosenFormat)
+    }
+
+    private func loadIcon() async {
+        guard let shop else { return }
+        if draft.image == nil {
+            icon = await SiteIcons.shared.icon(for: shop)
+            iconColor = icon?.color(preferred: shop.color)
+        } else if draft.siteIcon, let saved = Images.load(cards.imageURL(draft.image))?.cgImage {
+            iconColor = IconColors.dominant(saved, preferred: shop.color)
+            if color == iconColor { color = nil }
+        }
     }
 
     private func use(_ code: ScannedCode) {
@@ -157,7 +178,8 @@ struct CardFormView: View {
         card.note = text.isEmpty ? nil : text
         card.expiry = expiry.map(Card.formatDate)
         if isNew { card.createdAt = Card.now() }
-        cards.save(card)
+        cards.save(card, icon: card.image == nil ? icon : nil)
+        if let shop, icon != nil { IconRefresher.done(shop) }
         done()
     }
 }

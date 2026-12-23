@@ -75,19 +75,3 @@ private struct CardRow: View {
         .contentShape(Rectangle())
     }
 }
-
-struct InfoView: View {
-    var body: some View {
-        List {
-            Section {
-                LabeledContent("Versione", value: Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "")
-                LabeledContent("Catalogo negozi", value: "\(Catalog.bundled.version)")
-            } footer: { Text("Sempre offline: niente account, pubblicità o tracciamento. Le tessere restano sul telefono.") }
-            Section {
-                Link("Sito di CantaCard", destination: URL(string: "https://loller111.github.io/CantaCard/")!)
-                Link("Codice sorgente", destination: URL(string: "https://github.com/LoLler111/CantaCard")!)
-            } footer: { Text("Copyright © 2026 LoLler111. Software libero con licenza GNU GPL versione 3, senza alcuna garanzia.") }
-        }
-        .navigationTitle("Informazioni")
-    }
-}

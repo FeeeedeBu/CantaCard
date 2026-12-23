@@ -116,29 +116,3 @@ enum BackupMerge {
         card.formatName + "|" + card.number.trimmingCharacters(in: .whitespacesAndNewlines)
     }
 }
-
-/// Unione dei luoghi imparati, come `LearnedPlaces.merge` dell'app Android.
-enum LearnedPlaces {
-    static let maxPlaces = 6
-
-    static func merge(_ a: [CardPlace], _ resetA: Int64, _ b: [CardPlace], _ resetB: Int64) -> [CardPlace] {
-        if b.isEmpty && resetB <= resetA { return a }
-        if a.isEmpty && resetA <= resetB { return b }
-        let reset = max(resetA, resetB)
-        var merged: [CardPlace] = []
-        for place in a + b where place.lastDay >= reset {
-            if let i = merged.firstIndex(where: { $0.lat == place.lat && $0.lon == place.lon }) {
-                merged[i].visits = max(merged[i].visits, place.visits)
-                merged[i].lastDay = max(merged[i].lastDay, place.lastDay)
-                merged[i].hidden = merged[i].hidden || place.hidden
-            } else {
-                merged.append(place)
-            }
-        }
-        if merged.count > maxPlaces {
-            merged.sort { ($0.hidden ? 1 : 0, $0.visits, $0.lastDay) > ($1.hidden ? 1 : 0, $1.visits, $1.lastDay) }
-            merged = Array(merged.prefix(maxPlaces))
-        }
-        return merged.sorted { ($0.lat, $0.lon) < ($1.lat, $1.lon) }
-    }
-}

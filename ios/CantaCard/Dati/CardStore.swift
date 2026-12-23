@@ -8,7 +8,7 @@ final class CardStore {
     /// Messaggio da mostrare se il salvataggio o la lettura non riescono.
     var problem: String?
 
-    @ObservationIgnored private let folder: URL
+    @ObservationIgnored let folder: URL
     private var file: URL { folder.appendingPathComponent("cards.json") }
     private var images: URL { folder.appendingPathComponent("images") }
 
@@ -31,6 +31,51 @@ final class CardStore {
         update { s in
             if let i = s.cards.firstIndex(where: { $0.id == card.id }) { s.cards[i] = edited } else { s.cards.append(edited) }
             s.deleted[card.id] = nil
+        }
+    }
+
+    /// Salva la tessera con il logo del negozio come immagine.
+    func save(_ card: Card, icon: StoreIcon?) {
+        var card = card
+        if let icon, let name = write(icon.data, "png") {
+            card.image = name
+            card.siteIcon = true
+        }
+        save(card)
+    }
+
+    /// Logo riscaricato: vale solo se intanto l'immagine non è cambiata, e non conta come modifica.
+    func replaceSiteIcon(_ card: Card, _ icon: StoreIcon, _ shop: Store) {
+        let old = imageURL(card.image).flatMap { try? Data(contentsOf: $0) }
+        guard old != icon.data, find(card.id)?.image == card.image, let name = write(icon.data, "png") else { return }
+        let oldColor = StoreIcon(old)?.color(preferred: shop.color)
+        update { s in
+            guard let i = s.cards.firstIndex(where: { $0.id == card.id }) else { return }
+            let color = s.cards[i].color
+            if color == oldColor || CardColors.isAutomatic(color, name: card.name, store: shop) {
+                s.cards[i].color = icon.color(preferred: shop.color) ?? CardColors.automatic(name: card.name, store: shop)
+            }
+            s.cards[i].image = name
+            s.cards[i].siteIcon = true
+        }
+        removeUnusedImages([card.image, name].compactMap { $0 })
+    }
+
+    /// Luoghi in cui la tessera è stata aperta: non contano come modifica. `nil` = niente da cambiare.
+    func changePlaces(_ id: String, _ change: ([CardPlace]) -> [CardPlace]?) {
+        guard let card = find(id), let places = change(card.places) else { return }
+        update { s in
+            if let i = s.cards.firstIndex(where: { $0.id == id }) { s.cards[i].places = places }
+        }
+    }
+
+    func forgetPlaces() {
+        let today = LearnedPlaces.today()
+        update { s in
+            for i in s.cards.indices where !s.cards[i].places.isEmpty || s.cards[i].placesReset < today {
+                s.cards[i].places = []
+                s.cards[i].placesReset = today
+            }
         }
     }
 
@@ -101,8 +146,11 @@ final class CardStore {
     }
 
     private func store(_ files: [String: Data], _ entry: String?) -> String? {
-        guard let entry, let data = files[entry] else { return nil }
-        let name = UUID().uuidString.lowercased() + ".webp"
+        entry.flatMap { files[$0] }.flatMap { write($0, "webp") }
+    }
+
+    private func write(_ data: Data, _ type: String) -> String? {
+        let name = UUID().uuidString.lowercased() + "." + type
         do {
             try data.write(to: images.appendingPathComponent(name), options: .atomic)
             return name

@@ -16,6 +16,7 @@ targets:
     platform: iOS
     sources:
       - path: CantaCard
+      - path: Condivisi
       # Stessi file dell'app Android, una sola copia nel repository.
       - path: ../catalog/stores.json
         buildPhase: resources
@@ -39,7 +40,38 @@ targets:
         UIAppFonts: [baloo2_bold.ttf]
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
         NSCameraUsageDescription: Serve solo per leggere il codice della tessera. Le immagini non lasciano il telefono.
+        NSLocationWhenInUseUsageDescription: Serve per mostrare in cima le tessere dei negozi in cui ti trovi. La posizione non esce dal telefono.
+        CFBundleURLTypes:
+          - CFBundleURLName: io.github.loller111.cantacard
+            CFBundleURLSchemes: [cantacard]
         ITSAppUsesNonExemptEncryption: false
+    entitlements: &gruppo
+      path: CantaCard.entitlements
+      properties:
+        com.apple.security.application-groups: [group.io.github.loller111.cantacard]
+    dependencies:
+      - target: CantaCardWidget
+  CantaCardWidget:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: CantaCardWidget
+      - path: Condivisi
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.loller111.cantacard.widget
+        TARGETED_DEVICE_FAMILY: "1"
+    info:
+      path: CantaCardWidget/Info.plist
+      properties:
+        CFBundleDisplayName: CantaCard
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        CFBundleDevelopmentRegion: it
+        CFBundleLocalizations: [it]
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    entitlements: *gruppo
   CantaCardTests:
     type: bundle.unit-test
     platform: iOS
@@ -54,11 +86,22 @@ targets:
     settings:
       base:
         GENERATE_INFOPLIST_FILE: YES
+  CantaCardUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: CantaCardUITests
+    dependencies:
+      - target: CantaCard
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
 schemes:
   CantaCard:
     build:
       targets:
         CantaCard: all
         CantaCardTests: [test]
+        CantaCardUITests: [test]
     test:
-      targets: [CantaCardTests]
+      targets: [CantaCardTests, CantaCardUITests]

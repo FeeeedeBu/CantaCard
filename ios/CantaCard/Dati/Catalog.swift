@@ -10,6 +10,13 @@ struct Store: Identifiable, Equatable {
     var formerColors: [UInt32] = []
     /// Tessera che non è di un negozio (sanitaria, biblioteca...).
     var generic = false
+    var domain: String?
+    /// Il logo sul sito del negozio, provato prima della ricerca automatica.
+    var icon: URL?
+    /// Categoria di luoghi di `places.txt` (farmacie, biblioteche) al posto dell'id.
+    var placesKey: String?
+    /// Disegno incluso nell'app, per le voci senza sito.
+    var symbol: String?
 
     var format: CodeFormat? { formatName.flatMap(CodeFormat.init) }
 }
@@ -33,12 +40,29 @@ struct Catalog {
         var seen = Set<String>()
         let stores = root.objects("stores").compactMap { item -> Store? in
             guard let o = item, let id = o.text("id"), let name = o.text("name"), seen.insert(id).inserted else { return nil }
+            let domain = o.text("domain")
             return Store(id: id, name: name, aliases: o["aliases"] as? [String] ?? [],
                          color: CardColors.parse(o.text("color")), formatName: o.text("format"),
                          formerColors: (o["formerColors"] as? [String] ?? []).compactMap(CardColors.parse),
-                         generic: o.flag("generic"))
+                         generic: o.flag("generic"), domain: domain, icon: iconURL(o.text("icon"), domain),
+                         placesKey: key(o, "places"), symbol: key(o, "symbol"))
         }
         return Catalog(version: Int(root.number("version")), stores: stores)
+    }
+
+    private static func key(_ o: JSONObject, _ name: String) -> String? {
+        o.text(name).flatMap { $0.wholeMatch(of: /[a-z0-9_]+/) == nil ? nil : $0 }
+    }
+
+    /// Solo HTTPS e sul sito del negozio, mai immagini di servizi terzi.
+    static func iconURL(_ text: String?, _ domain: String?) -> URL? {
+        guard let domain, let url = text.flatMap({ URL(string: $0) }), url.scheme?.lowercased() == "https",
+              let host = url.host()?.lowercased(), host == domain || host.hasSuffix("." + domain) else { return nil }
+        return url
+    }
+
+    var placeKeys: [String: String] {
+        Dictionary(uniqueKeysWithValues: stores.compactMap { store in store.placesKey.map { (store.id, $0) } })
     }
 
     /// Cerca in nome e alias: prima chi inizia con il testo, poi chi lo contiene.

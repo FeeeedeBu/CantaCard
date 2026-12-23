@@ -46,7 +46,7 @@ jobs:
         run: |
           set -o pipefail
           xcodebuild build-for-testing -project CantaCard.xcodeproj -scheme CantaCard -destination "id=$SIM" \
-            -derivedDataPath build CODE_SIGNING_ALLOWED=NO 2>&1 | grep -E "error:|warning: .*swift|\*\*"
+            -derivedDataPath build CODE_SIGN_IDENTITY=- 2>&1 | grep -E "error:|warning: .*swift|\*\*"
           xcrun simctl bootstatus "$SIM"
 
       - name: Test
@@ -55,24 +55,42 @@ jobs:
         run: |
           set -o pipefail
           xcodebuild test-without-building -project CantaCard.xcodeproj -scheme CantaCard -destination "id=$SIM" \
-            -derivedDataPath build CODE_SIGNING_ALLOWED=NO 2>&1 | tee "$RUNNER_TEMP/test.log" | grep -E "error:|warning: .*swift|Test Case|\*\*|failed"
+            -only-testing:CantaCardTests -derivedDataPath build 2>&1 | tee "$RUNNER_TEMP/test.log" | grep -E "error:|warning: .*swift|Test Case|\*\*|failed"
 
       - name: Schermate
         run: |
           mkdir -p "$RUNNER_TEMP/schermate"
           xcrun simctl install "$SIM" build/Build/Products/Debug-iphonesimulator/CantaCard.app
           xcrun simctl status_bar "$SIM" override --time 9:41 --batteryState charged --batteryLevel 100
+          # Posizione inventata: accanto a un supermercato e a una farmacia di Roma.
+          xcrun simctl location "$SIM" set 41.90061,12.56915
           # Il primo avvio è lento: uno a vuoto prima delle schermate.
           xcrun simctl launch "$SIM" io.github.loller111.cantacard -demo lista
           sleep 20
+          xcrun simctl launch --terminate-running-process "$SIM" io.github.loller111.cantacard -demo vicine
+          sleep 12
+          xcrun simctl io "$SIM" screenshot "$RUNNER_TEMP/schermate/invito.png"
+          xcrun simctl privacy "$SIM" grant location io.github.loller111.cantacard
+          xcrun simctl launch --terminate-running-process "$SIM" io.github.loller111.cantacard -demo vicine
+          sleep 30
           for tema in light dark; do
             xcrun simctl ui "$SIM" appearance $tema
-            for s in lista tessera qr negozi modulo; do
+            for s in lista tessera qr negozi modulo vicine impostazioni widget; do
               xcrun simctl launch --terminate-running-process "$SIM" io.github.loller111.cantacard -demo $s
               sleep 12
               xcrun simctl io "$SIM" screenshot "$RUNNER_TEMP/schermate/$s-$tema.png"
             done
           done
+
+      # Usa la schermata Home del simulatore, che cambia da una versione di iOS all'altra: non blocca il resto.
+      - name: Widget nella schermata Home
+        continue-on-error: true
+        env:
+          TEST_RUNNER_CARTELLA_SCHERMATE: ${{ runner.temp }}/schermate
+        run: |
+          set -o pipefail
+          xcodebuild test-without-building -project CantaCard.xcodeproj -scheme CantaCard -destination "id=$SIM" \
+            -only-testing:CantaCardUITests -derivedDataPath build 2>&1 | tee "$RUNNER_TEMP/widget.log" | grep -E "error:|Test Case|skipped|\*\*"
 
       - uses: actions/upload-artifact@v7
         if: always()
@@ -82,6 +100,7 @@ jobs:
             ${{ runner.temp }}/schermate
             ${{ runner.temp }}/codici
             ${{ runner.temp }}/test.log
+            ${{ runner.temp }}/widget.log
 
   ipa:
     runs-on: macos-26-intel
@@ -100,13 +119,18 @@ jobs:
           unzip -q "$RUNNER_TEMP/xcodegen.zip" -d "$RUNNER_TEMP"
           "$RUNNER_TEMP/xcodegen/bin/xcodegen" generate
 
-      - name: Ipa non firmato
+      - name: Ipa da firmare
         run: |
           set -o pipefail
           xcodebuild build -project CantaCard.xcodeproj -scheme CantaCard -configuration Release -sdk iphoneos \
             -destination generic/platform=iOS -derivedDataPath build CODE_SIGNING_ALLOWED=NO 2>&1 | grep -E "error:|\*\*"
           mkdir Payload
           cp -R build/Build/Products/Release-iphoneos/CantaCard.app Payload/
+          # Firma provvisoria, solo per dichiarare il gruppo in comune tra app e widget: Sideloadly o AltStore
+          # la sostituiscono con quella dell'Apple ID.
+          codesign -f -s - --entitlements CantaCard.entitlements Payload/CantaCard.app/PlugIns/CantaCardWidget.appex
+          codesign -f -s - --entitlements CantaCard.entitlements Payload/CantaCard.app
+          codesign -d --entitlements - Payload/CantaCard.app/PlugIns/CantaCardWidget.appex
           zip -qry "$RUNNER_TEMP/CantaCard.ipa" Payload
           ls -l "$RUNNER_TEMP/CantaCard.ipa" | tee -a "$GITHUB_STEP_SUMMARY"
 
