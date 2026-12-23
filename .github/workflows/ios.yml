@@ -15,11 +15,18 @@ on:
 permissions:
   contents: read
 
-# I Mac Intel sono gratuiti come quelli con chip Apple, ma con meno coda. I due lavori girano insieme.
+# I Mac Intel sono gratuiti come quelli con chip Apple, ma con meno coda. I lavori girano insieme, ognuno sul suo Mac.
 jobs:
-  test:
+  prove:
+    name: ${{ matrix.prova }}
     runs-on: macos-26-intel
     timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        prova: [test, light, dark, widget]
+    env:
+      PROVA: ${{ matrix.prova }}
     defaults:
       run:
         working-directory: ios
@@ -50,6 +57,7 @@ jobs:
           xcrun simctl bootstatus "$SIM"
 
       - name: Test
+        if: matrix.prova == 'test'
         env:
           TEST_RUNNER_CARTELLA_CODICI: ${{ runner.temp }}/codici
         run: |
@@ -58,44 +66,45 @@ jobs:
             -only-testing:CantaCardTests -derivedDataPath build 2>&1 | tee "$RUNNER_TEMP/test.log" | grep -E "error:|warning: .*swift|Test Case|\*\*|failed"
 
       - name: Schermate
+        if: matrix.prova == 'light' || matrix.prova == 'dark'
         run: |
           mkdir -p "$RUNNER_TEMP/schermate"
           xcrun simctl install "$SIM" build/Build/Products/Debug-iphonesimulator/CantaCard.app
           xcrun simctl status_bar "$SIM" override --time 9:41 --batteryState charged --batteryLevel 100
           # Posizione inventata: accanto a un supermercato e a una farmacia di Roma.
           xcrun simctl location "$SIM" set 41.90061,12.56915
+          xcrun simctl ui "$SIM" appearance "$PROVA"
           # Il primo avvio è lento: uno a vuoto prima delle schermate.
           xcrun simctl launch "$SIM" io.github.loller111.cantacard -demo lista
           sleep 20
           xcrun simctl launch --terminate-running-process "$SIM" io.github.loller111.cantacard -demo vicine
           sleep 12
-          xcrun simctl io "$SIM" screenshot "$RUNNER_TEMP/schermate/invito.png"
+          xcrun simctl io "$SIM" screenshot "$RUNNER_TEMP/schermate/invito-$PROVA.png"
           xcrun simctl privacy "$SIM" grant location io.github.loller111.cantacard
           xcrun simctl launch --terminate-running-process "$SIM" io.github.loller111.cantacard -demo vicine
           sleep 30
-          for tema in light dark; do
-            xcrun simctl ui "$SIM" appearance $tema
-            for s in lista tessera qr negozi modulo vicine impostazioni widget; do
-              xcrun simctl launch --terminate-running-process "$SIM" io.github.loller111.cantacard -demo $s
-              sleep 12
-              xcrun simctl io "$SIM" screenshot "$RUNNER_TEMP/schermate/$s-$tema.png"
-            done
+          for s in lista tessera qr negozi modulo vicine impostazioni widget; do
+            xcrun simctl launch --terminate-running-process "$SIM" io.github.loller111.cantacard -demo $s
+            sleep 12
+            xcrun simctl io "$SIM" screenshot "$RUNNER_TEMP/schermate/$s-$PROVA.png"
           done
 
       # Usa la schermata Home del simulatore, che cambia da una versione di iOS all'altra: non blocca il resto.
       - name: Widget nella schermata Home
+        if: matrix.prova == 'widget'
         continue-on-error: true
         env:
           TEST_RUNNER_CARTELLA_SCHERMATE: ${{ runner.temp }}/schermate
         run: |
           set -o pipefail
+          mkdir -p "$RUNNER_TEMP/schermate"
           xcodebuild test-without-building -project CantaCard.xcodeproj -scheme CantaCard -destination "id=$SIM" \
             -only-testing:CantaCardUITests -derivedDataPath build 2>&1 | tee "$RUNNER_TEMP/widget.log" | grep -E "error:|Test Case|skipped|\*\*"
 
       - uses: actions/upload-artifact@v7
         if: always()
         with:
-          name: prove
+          name: prove-${{ matrix.prova }}
           path: |
             ${{ runner.temp }}/schermate
             ${{ runner.temp }}/codici

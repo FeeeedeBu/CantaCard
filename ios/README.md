@@ -20,7 +20,7 @@ vedono), aggiornamento del catalogo, sincronizzazione, importazione da Catima, c
 
 ## Compilare
 
-- **Senza Mac**: il workflow `iOS` di GitHub Actions fa i test sul simulatore (artefatto `prove`, con le
+- **Senza Mac**: il workflow `iOS` di GitHub Actions fa i test sul simulatore (artefatti `prove-…`, con le
   schermate) e produce `CantaCard.ipa`, da firmare (artefatto `CantaCard-ipa`). Si installa da Windows con Sideloadly o AltStore e un
   Apple ID; con un account gratuito va rinnovato ogni 7 giorni.
 - **Con un Mac**: `brew install xcodegen`, poi `xcodegen generate` in questa cartella e si apre `CantaCard.xcodeproj` (Xcode 26).

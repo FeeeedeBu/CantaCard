@@ -177,7 +177,9 @@ private final class SvgBuilder {
         case "g", "a":
             for child in node.children { try walk(child, style) }
         case "path":
-            if let d = node.attrs["d"], let path = SvgPathReader(d).read() { try add(path, style) }
+            guard let d = node.attrs["d"] else { return }
+            var reader = SvgPathReader(d)
+            if let path = reader.read() { try add(path, style) }
         case "rect":
             guard let w = number("width"), let h = number("height"), w > 0, h > 0 else { return }
             var rx = number("rx") ?? 0, ry = number("ry") ?? 0
