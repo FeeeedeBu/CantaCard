@@ -59,6 +59,8 @@ jobs:
           git fetch --depth=1 origin "$base"
           git show "origin/$base:places/places.txt" > "$RUNNER_TEMP/old.txt" 2>/dev/null || rm -f "$RUNNER_TEMP/old.txt"
           python tools/osm/check_places.py "$RUNNER_TEMP/old.txt" "$RUNNER_TEMP/places.txt" "$RUNNER_TEMP/summary.md"
+          echo >> "$RUNNER_TEMP/summary.md"
+          sed -n '/^## Punti OSM tolti per catena/,/^## Elenco/{/^## Elenco/!p}' tools/osm/report.md >> "$RUNNER_TEMP/summary.md"
           cat "$RUNNER_TEMP/summary.md" >> "$GITHUB_STEP_SUMMARY"
 
       - name: Salva il risultato della prova
@@ -66,9 +68,12 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: places-prova
+          retention-days: 7
           path: |
             ${{ runner.temp }}/places.txt
             ${{ runner.temp }}/summary.md
+            ${{ runner.temp }}/pois.tsv
+            ${{ runner.temp }}/atp.tsv
             tools/osm/report.md
 
       - name: Apri la pull request

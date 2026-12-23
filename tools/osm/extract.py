@@ -3,7 +3,7 @@
 # Due passate: 1) oggetti con i tag giusti (per le aree solo il primo nodo), 2) coordinate di quei nodi.
 import sys, csv, osmium
 src, out = sys.argv[1], sys.argv[2]
-FIELDS = ['brand', 'brand:wikidata', 'name', 'shop', 'amenity']
+FIELDS = ['brand', 'brand:wikidata', 'name', 'shop', 'amenity', 'addr:postcode', 'addr:city']
 AMENITIES = ('fuel', 'cinema', 'restaurant', 'fast_food', 'cafe', 'bar')
 CATEGORIES = ('pharmacy', 'library')
 def wanted(tags):

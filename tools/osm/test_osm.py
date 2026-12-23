@@ -4,7 +4,7 @@ import http.server, io, json, threading, unittest, zipfile
 from unittest import mock
 
 import atp
-from merge import dedupe, merge
+from merge import dedupe, merge, misplaced, town_keys
 
 LAT, LON = 45.0, 9.0
 OLD, NEW = {'@date': '2023-06-14'}, {'@date': '2026-12-01'}
@@ -64,6 +64,37 @@ class MergeTest(unittest.TestCase):
         self.assertEqual(12, len(places(r, 'alfa')))
         self.assertAlmostEqual(180, r.imprecise['alfa'], delta=1)
 
+    def test_closed_store_is_removed(self):
+        known = [at(i * 5000) for i in range(20)]
+        r = merge({'alfa': known + [at(-20_000), at(-30_000, row=NEW)]}, {'alfa': known}, GROUPS, SINCE, '2023-12-24')
+        self.assertEqual([at(-20_000)[:2]], [p[:2] for p in r.closed['alfa']])
+        self.assertEqual(21, len(places(r, 'alfa')))
+
+    def test_incomplete_list_removes_nothing(self):
+        osm = [at(i * 5000) for i in range(20)]
+        r = merge({'alfa': osm}, {'alfa': osm[:15]}, GROUPS, SINCE, '2023-12-24')
+        self.assertEqual(20, len(places(r, 'alfa')))
+        r = merge({'alfa': osm[:5]}, {'alfa': osm[:4]}, GROUPS, SINCE, '2023-12-24')  # troppo pochi per giudicare
+        self.assertEqual(5, len(places(r, 'alfa')))
+
+    def test_town_keys(self):
+        self.assertEqual(('00100', 'roma'), town_keys('', '', 'VIA CORNELIA 154, 00100 ROMA'))
+        self.assertEqual(('', 'forli'), town_keys('', "Forlì (FC)", 'Via Prova 3'))
+        self.assertEqual(('', ''), town_keys('123', '', 'Via Prova 12345'))
+
+    def test_misplaced(self):
+        near = [('osm', *at(i * 100)[:2], ('20100', 'prova')) for i in range(3)]
+        far = [('osm', *at(300_000)[:2], ('99999', 'altrove'))] * 3
+        stores = [('alfa', *at(500)[:2], ('20100', 'prova')),         # giusto
+                  ('alfa', *at(300_000)[:2], ('20100', 'prova')),     # nel posto sbagliato
+                  ('alfa', *at(500)[:2], ('99999', 'prova')),         # sbagliato solo il CAP
+                  ('alfa', *at(500)[:2], ('99999', 'prova centro')),  # comune con il quartiere
+                  ('alfa', *at(300_000)[:2], ('12345', 'ignoto')),    # sconosciuti: non si giudica
+                  ('alfa', *at(30_000)[:2], ('20100', 'ignoto')),     # CAP che copre una zona larga
+                  ('alfa', *at(100_000)[:2], ('20100', '')),          # solo il CAP, troppo lontano
+                  ('alfa', *at(300_000)[:2], ('', ''))]
+        self.assertEqual({1, 6}, misplaced(stores, near + far))
+
     def test_dedupe(self):
         self.assertEqual(2, len(dedupe([at(0), at(30), at(100)])))
 
@@ -79,7 +110,7 @@ class AtpTest(unittest.TestCase):
                  self.feature(addr__country='FR', brand='Alfa'), self.feature(brand='Alfa'),
                  self.feature(addr__country='IT', end_date='2020-01-01'), self.feature(lon=0, lat=0, addr__country='IT'),
                  b'{"type":"Feature","properties":{"addr:country":"IT"},"geometry":null}', b']}']
-        self.assertEqual([(45.0, 9.0, 'Alfa', '', 'Via Roma 1, Prova')], atp.stores(lines, 'alfa'))
+        self.assertEqual([(45.0, 9.0, 'Alfa', '', 'Via Roma 1, Prova', '', 'Prova')], atp.stores(lines, 'alfa'))
         self.assertEqual(2, len(atp.stores(lines, 'alfa_it')))
 
     def test_broken_spider_uses_older_run(self):

@@ -10,7 +10,7 @@
 #   (CATEGORIES), una volta sola anche se più voci la usano (tessera sanitaria e ricetta: farmacie).
 import csv, collections, datetime, gzip, json, os, re, sys, unicodedata
 
-from merge import dedupe, merge
+from merge import dedupe, merge, misplaced, town_keys
 
 pois_path, atp_path, stores_path, report_path, places_path = sys.argv[1:6]
 version = sys.argv[6] if len(sys.argv) > 6 else datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%d')
@@ -130,14 +130,29 @@ for r in rows:
 SOURCES = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'atp_sources.json'), encoding='utf-8'))
 if set(SOURCES) - known:
     sys.exit(f'atp_sources.json: negozi non nel catalogo: {sorted(set(SOURCES) - known)}')
+atp_rows = list(csv.DictReader(open(atp_path, encoding='utf-8'), delimiter='\t'))
+wrong = misplaced(
+    [(r['spider'], float(r['lat']), float(r['lon']), town_keys(r['postcode'], r['city'], r['address'])) for r in atp_rows],
+    [('osm', float(r['@lat']), float(r['@lon']), town_keys(r['addr:postcode'], r['addr:city'])) for r in rows
+     if r['addr:postcode'] or r['addr:city']])
 official = collections.defaultdict(list)
-for r in csv.DictReader(open(atp_path, encoding='utf-8'), delimiter='\t'):
+wrong_rows = []
+for i, r in enumerate(atp_rows):
     sid = match(r['brand']) or match(r['name'])
     if sid and r['spider'] in SOURCES.get(sid, ()):
-        official[sid].append((float(r['lat']), float(r['lon']), r))
+        if i in wrong:
+            wrong_rows.append((sid, r))
+        else:
+            official[sid].append((float(r['lat']), float(r['lon']), r))
 osm_points = {sid: [(float(r['@lat']), float(r['@lon']), r) for r in h] for sid, h in hits.items()}
-since = (datetime.datetime.strptime(version, '%Y%m%d') - datetime.timedelta(days=365)).strftime('%Y-%m-%d')
-merged = merge(osm_points, official, GROUPS, since)
+
+
+def years_ago(n):
+    return (datetime.datetime.strptime(version, '%Y%m%d') - datetime.timedelta(days=365 * n)).strftime('%Y-%m-%d')
+
+
+since, old = years_ago(1), years_ago(3)
+merged = merge(osm_points, official, GROUPS, since, old)
 
 
 lines, table, total_raw, total = [], [], 0, 0
@@ -166,7 +181,9 @@ out.append('# Punti vendita per le catene del catalogo (OSM e All The Places)\n'
 out.append(f"Catalogo versione {CAT['version']} ({len(STORES)} voci). Oggetti OSM letti (negozi, distributori, cinema, "
            f"ristorazione con nome o marchio, farmacie e biblioteche): {len(rows)}.\n")
 out.append(f'**Totale punti vendita: {total}**. Da OSM {total_raw} oggetti (doppioni compresi); aggiunti da All The '
-           f'Places {sum(merged.added.values())}; insegne OSM corrette {len(merged.replaced)}.\n')
+           f'Places {sum(merged.added.values())}; insegne OSM corrette {len(merged.replaced)}; punti OSM tolti perché '
+           f'probabilmente chiusi {sum(map(len, merged.closed.values()))}; negozi di All The Places scartati per la '
+           f'posizione sbagliata {len(wrong_rows)}.\n')
 for c, n, nraw in category_table:
     users = ', '.join(st['name'] for st in STORES if st.get('places') == c)
     out.append(f'Categoria `{c}` ({users}): {n} luoghi (prima di togliere i doppioni entro 50 m: {nraw}).\n')
@@ -203,6 +220,23 @@ conflict_table(merged.replaced)
 out.append('\n## Insegne dubbie (restano tutte e due)\n')
 out.append(f'Come sopra, ma l\'oggetto OSM è stato modificato dopo il {since}: può essere più aggiornato del sito.\n')
 conflict_table(merged.doubtful)
+closed = sorted((k for k in merged.closed if merged.closed[k]), key=lambda k: -len(merged.closed[k]))
+out.append('\n## Punti OSM tolti per catena\n')
+out.append(f'Probabilmente chiusi: non modificati su OSM dal {old} e nessun negozio della catena entro 1 km '
+           'nell\'elenco ufficiale, che per il resto conferma almeno l\'80% dei punti OSM.\n')
+out.append('| Catena | Punti OSM | Tolti |')
+out.append('|---|---:|---:|')
+out += [f'| {NAMES[k]} | {len(osm_points[k])} | {len(merged.closed[k])} |' for k in closed]
+out.append('\n## Elenco dei punti OSM tolti\n')
+out.append('| Catena | Oggetto OSM | Modificato |')
+out.append('|---|---|---|')
+out += [f"| {NAMES[k]} | {link(p[2])} | {p[2]['@date']} |" for k in closed for p in merged.closed[k]]
+out.append('\n## Negozi di All The Places nel posto sbagliato\n')
+out.append('Scartati: la posizione è a più di 15 km dai luoghi con lo stesso comune (o 50 km da quelli con lo stesso CAP).\n')
+out.append('| Catena | Indirizzo | CAP | Comune | Posizione |')
+out.append('|---|---|---|---|---|')
+out += ['| ' + ' | '.join(t.replace('|', '/') for t in (NAMES[k], r['address'], r['postcode'], r['city'], f"{r['lat']}, {r['lon']}")) + ' |'
+        for k, r in sorted(wrong_rows, key=lambda w: w[0])]
 out.append('\n## Catene di All The Places non usate\n')
 out.append('Posizioni troppo imprecise rispetto a OSM (scarto mediano) o nessun negozio trovato.\n')
 out.append('| Catena | Negozi | Scarto mediano |')

@@ -14,7 +14,7 @@ HISTORY = 'https://data.alltheplaces.xyz/runs/history.json'
 AGENT = 'CantaCard-catalog-tools (+https://github.com/LoLler111/CantaCard)'
 RUNS = 3          # esecuzioni confrontate, dalla più recente
 MIN_SHARE = 0.5   # quota minima di negozi rispetto all'esecuzione precedente
-FIELDS = ['spider', 'lat', 'lon', 'brand', 'name', 'address', 'run']
+FIELDS = ['spider', 'lat', 'lon', 'brand', 'name', 'address', 'postcode', 'city', 'run']
 
 
 def get(url, start=None, length=None, tries=6):
@@ -100,7 +100,8 @@ def stores(lines, spider):
             continue
         address = p.get('addr:full') or ', '.join(
             p[k] for k in ('addr:street_address', 'addr:city') if p.get(k))
-        out.append((lat, lon, p.get('brand') or '', p.get('name') or '', address))
+        out.append((lat, lon, p.get('brand') or '', p.get('name') or '', address,
+                    p.get('addr:postcode') or '', p.get('addr:city') or ''))
     return out
 
 

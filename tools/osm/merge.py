@@ -3,9 +3,12 @@
 # - Cambio d'insegna: nei gruppi (supermercati, distributori) un punto OSM si toglie se il sito di
 #   un'altra catena del gruppo ha un negozio entro CONFLICT m che OSM non conosce, e la catena di OSM
 #   non risulta lì da ATP. Se l'oggetto OSM è stato modificato da poco restano tutti e due.
+# - Negozi chiusi: un punto OSM si toglie se non è modificato da anni, l'elenco ATP della catena è completo
+#   (conferma almeno COMPLETE dei punti OSM) e non ha nessun negozio entro MATCH m.
+# - Un negozio ATP la cui posizione non corrisponde a CAP o comune si scarta (misplaced).
 # - Le catene con posizioni ATP imprecise (scarto mediano da OSM oltre MAX_MEDIAN m) non si usano.
 # I punti sono tuple (lat, lon, riga di origine).
-import collections, math, statistics
+import collections, math, re, statistics, unicodedata
 
 DUPLICATE = 50      # stessa catena entro questa distanza: un negozio solo (nodo + edificio)
 SAME_STORE = 300    # OSM e ATP parlano dello stesso negozio
@@ -13,9 +16,13 @@ CONFLICT = 40       # due insegne "nello stesso punto"
 MAX_MEDIAN = 100    # il raggio dell'app è di 150 m
 MATCH = 1000        # oltre, i due punti non sono lo stesso negozio messo male
 MIN_MATCHES = 10    # con meno confronti lo scarto mediano non dice niente
+COMPLETE = 0.8      # quota di punti OSM confermati perché l'elenco ufficiale valga come completo
+WRONG_TOWN = 15_000 # distanza dai luoghi con lo stesso comune oltre cui la posizione è sbagliata
+WRONG_CAP = 50_000  # lo stesso per il CAP: quelli generici (00010, 07020) coprono zone larghe
+MIN_REFERENCES = 3  # luoghi di altre fonti che servono per dire che una posizione è sbagliata
 
 Conflict = collections.namedtuple('Conflict', 'osm_id official_id osm official meters')
-Merged = collections.namedtuple('Merged', 'points added replaced doubtful imprecise')
+Merged = collections.namedtuple('Merged', 'points added replaced doubtful closed imprecise')
 
 
 def meters(a, b):
@@ -41,6 +48,45 @@ class Grid:
         return min(found, key=lambda f: f[0], default=(math.inf, None))
 
 
+def town_keys(postcode, city, address=''):
+    """CAP e comune di un indirizzo ("Via Roma 1, 00100 ROMA (RM)"), normalizzati per il confronto."""
+    found = re.search(r'\b(\d{5})\s+([^,(]+)', address)
+    postcode = postcode.strip() or (found.group(1) if found else '')
+    city = re.sub(r'\(.*', '', city) or (found.group(2) if found else '')
+    city = unicodedata.normalize('NFKD', city).encode('ascii', 'ignore').decode().lower()
+    city = re.sub(r'[^a-z]+', ' ', city).strip()
+    return postcode if re.fullmatch(r'\d{5}', postcode) else '', city
+
+
+def misplaced(stores, references):
+    """Indici dei negozi messi nel posto sbagliato. Tutti sono (fonte, lat, lon, [town_keys]); un negozio
+    si confronta solo con altre fonti. Basta un luogo vicino con lo stesso comune (anche solo le prime parole:
+    "Bari Amendola") o CAP per confermarlo; per scartarlo il comune, o se è sconosciuto il CAP, deve avere
+    almeno MIN_REFERENCES luoghi, tutti lontani."""
+    places, counts = collections.defaultdict(list), collections.defaultdict(collections.Counter)
+    for source, lat, lon, keys in list(references) + list(stores):
+        for k in filter(None, keys):
+            places[k].append((lat, lon, source))
+            counts[k][source] += 1
+
+    def others(k, source):
+        return sum(counts[k].values()) - counts[k][source] if k in counts else 0
+
+    def near(k, source, p, limit):
+        return any(q[2] != source and meters(p, q) <= limit for q in places.get(k, ()))
+
+    wrong = set()
+    for i, (source, lat, lon, (cap, city)) in enumerate(stores):
+        p, words = (lat, lon), city.split()
+        names = [' '.join(words[:n]) for n in range(len(words), 0, -1)]
+        if near(cap, source, p, WRONG_TOWN) or any(near(n, source, p, WRONG_TOWN) for n in names):
+            continue
+        if others(city, source) >= MIN_REFERENCES or (
+                others(cap, source) >= MIN_REFERENCES and not near(cap, source, p, WRONG_CAP)):
+            wrong.add(i)
+    return wrong
+
+
 def dedupe(points, limit=DUPLICATE):
     grid, kept = Grid(), []
     for p in sorted(points, key=lambda p: p[:2]):
@@ -50,8 +96,9 @@ def dedupe(points, limit=DUPLICATE):
     return kept
 
 
-def merge(osm, official, groups, trusted_since):
-    """[osm] e [official]: id → punti; [trusted_since]: data ISO, da lì le modifiche OSM si tengono."""
+def merge(osm, official, groups, trusted_since, old_before=''):
+    """[osm] e [official]: id → punti. Date ISO: da [trusted_since] le modifiche OSM si tengono; prima di
+    [old_before] un punto che la catena non elenca più vale come chiuso."""
     osm_grid = {k: Grid(v) for k, v in osm.items()}
     imprecise, good = {}, {}
     for k, pts in official.items():
@@ -77,9 +124,16 @@ def merge(osm, official, groups, trusted_since):
                     (doubtful if p[2]['@date'] >= trusted_since else replaced).append(Conflict(k, other, p, q, d))
     dropped = {id(c.osm) for c in replaced}
 
+    closed = {}
+    for k in set(osm) & set(good):
+        far = [p for p in osm[k] if good_grid[k].nearest(p)[0] > MATCH]
+        if len(osm[k]) - len(far) >= max(MIN_MATCHES, len(osm[k]) * COMPLETE):
+            closed[k] = [p for p in far if p[2]['@date'] < old_before and id(p) not in dropped]
+            dropped |= {id(p) for p in closed[k]}
+
     points, added = {}, collections.Counter()
     for k in set(osm) | set(good):
         base = dedupe([p for p in osm.get(k, ()) if id(p) not in dropped])
         points[k] = base + missing.get(k, [])
         added[k] = len(missing.get(k, []))
-    return Merged(points, added, replaced, doubtful, imprecise)
+    return Merged(points, added, replaced, doubtful, closed, imprecise)

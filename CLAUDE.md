@@ -467,7 +467,11 @@ Klarna e che spesso chiede aggiornamenti proprio alla cassa).
   un negozio se OSM non ha quella catena entro 300 m; tra supermercati o tra distributori, se il sito di
   un'altra catena ha un negozio entro 40 m e quella di OSM non risulta, vale il sito, tranne se l'oggetto
   OSM è stato modificato nell'ultimo anno (restano tutti e due); le catene con scarto mediano oltre 100 m
-  non si usano. Elenco delle insegne corrette e dubbie in `tools/osm/report.md`, con il link per
+  non si usano. Un negozio ATP si scarta se la posizione non corrisponde al comune (oltre 15 km dai luoghi con
+  lo stesso comune, o 50 km se si conosce solo il CAP; `misplaced`). Un punto OSM si toglie come probabilmente
+  chiuso se non è modificato da 3 anni, l'elenco ufficiale conferma almeno l'80% dei punti OSM della catena e
+  non ha nessun negozio entro 1 km (scelte dell'utente del 23/12/2026; mai solo per l'età: la data di OSM è
+  l'ultima modifica, non l'ultima verifica). Elenco delle insegne corrette e dubbie in `tools/osm/report.md`, con il link per
   sistemarle su OSM. Farmacie e biblioteche solo da OSM. Da OSM si leggono anche bar, ristoranti e fast food,
   abbinati solo alle catene di ristorazione (`FOOD` in `match.py`; prima McDonald's e simili avevano zero
   punti). Workflow `osm-places.yml` con l'opzione "Solo prova" (artifact, nessuna PR). Testi dell'app
