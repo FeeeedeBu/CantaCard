@@ -1,0 +1,81 @@
+# App per iPhone: test sul simulatore, schermate e .ipa non firmato, da installare con Sideloadly o AltStore.
+name: iOS
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'ios/**'
+      - 'catalog/stores.json'
+      - '.github/workflows/ios.yml'
+  pull_request:
+    paths:
+      - 'ios/**'
+
+permissions:
+  contents: read
+
+jobs:
+  ios:
+    runs-on: macos-26
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: ios
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Progetto Xcode
+        run: |
+          brew install xcodegen
+          xcodegen generate
+          xcodebuild -version
+
+      - name: Simulatore
+        run: |
+          id=$(xcrun simctl list devices available -j | jq -r '[.devices | to_entries | sort_by(.key) | reverse[] | select(.key | contains("iOS")) | .value[] | select(.name | startswith("iPhone"))][0].udid')
+          echo "SIM=$id" >> "$GITHUB_ENV"
+          xcrun simctl boot "$id"
+          xcrun simctl bootstatus "$id"
+
+      - name: Test
+        env:
+          TEST_RUNNER_CARTELLA_CODICI: ${{ runner.temp }}/codici
+        run: |
+          set -o pipefail
+          xcodebuild test -project CantaCard.xcodeproj -scheme CantaCard -destination "id=$SIM" \
+            -derivedDataPath build CODE_SIGNING_ALLOWED=NO 2>&1 | tee "$RUNNER_TEMP/test.log" | grep -E "error:|warning: .*swift|Test Case|\*\*|failed" 
+
+      - name: Schermate
+        run: |
+          mkdir -p "$RUNNER_TEMP/schermate"
+          xcrun simctl install "$SIM" build/Build/Products/Debug-iphonesimulator/CantaCard.app
+          xcrun simctl status_bar "$SIM" override --time 9:41 --batteryState charged --batteryLevel 100
+          for tema in light dark; do
+            xcrun simctl ui "$SIM" appearance $tema
+            for s in lista tessera qr negozi modulo; do
+              xcrun simctl launch --terminate-running-process "$SIM" io.github.loller111.cantacard -demo $s
+              sleep 6
+              xcrun simctl io "$SIM" screenshot "$RUNNER_TEMP/schermate/$s-$tema.png"
+            done
+          done
+
+      - name: Ipa non firmato
+        run: |
+          set -o pipefail
+          xcodebuild build -project CantaCard.xcodeproj -scheme CantaCard -configuration Release -sdk iphoneos \
+            -destination generic/platform=iOS -derivedDataPath build CODE_SIGNING_ALLOWED=NO 2>&1 | grep -E "error:|\*\*"
+          mkdir Payload
+          cp -R build/Build/Products/Release-iphoneos/CantaCard.app Payload/
+          zip -qry "$RUNNER_TEMP/CantaCard.ipa" Payload
+          ls -l "$RUNNER_TEMP/CantaCard.ipa" | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: ios
+          path: |
+            ${{ runner.temp }}/CantaCard.ipa
+            ${{ runner.temp }}/schermate
+            ${{ runner.temp }}/codici
+            ${{ runner.temp }}/test.log
