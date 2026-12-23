@@ -25,7 +25,7 @@ SKIP = {'fidaty', 'idla', 'carta insieme', 'socio coop', 'lidl plus', 'blucard',
         'il viaggiator goloso', 'u2 supermercato', 'oasi', 'tigre', 'toys', 'eni live',
         'sorrisi card', 'top', 'maury s fidelity', 'giunticard', 'giunti', 'isola club',
         'thun lovers', 'club emi', 'my boots', 'love card', 'nashilovers club', 'ubik card',
-        'rp card', 'my autogrill', 'club house card', 'bofrost club', 'promod club',
+        'rp card', 'piadineria', 'my autogrill', 'club house card', 'bofrost club', 'promod club',
         'card naima', 'special card si con te', 'club lovable', 'twinset for you', 'camicissima club',
         'doppelganger club', 'bb club', 'falconeri club', 'giaplus'}
 # Nomi usati in OSM che non sono alias del catalogo (insegne, vecchi nomi) → id della catena.
@@ -38,7 +38,7 @@ OSM_ALIASES = {'q8 easy': 'q8', 'tigre': 'oasitigre', 'tigre amico': 'oasitigre'
 EXACT_ONLY = {'iper', 'opportunity', 'mercato', 'thun', 'motivi', 'oltre', 'primadonna', 'calliope',
               'shell', 'tedi', 'pepco', 'geox', 'ekom', 'pandora', 'bata', 'coop', 'action', 'expert', 'ma', 'md', 'ip', 'pan', 'dok', 'eni', 'q8', 'dem', 'pim', 'cts', 'tigre',
               'emi', 'conte', 'metro', 'comet', 'chicco', 'limoni', 'cmp', 'lego', 'boots', 'replay',
-              'boss', 'tommy', 'sensation', 'nashi', 'piadineria', 'payback', 'deborah', 'camomilla',
+              'boss', 'tommy', 'sensation', 'nashi', 'payback', 'deborah', 'camomilla',
               'zucchi', 'bassetti', 'emmezeta', 'lindt', 'intersport', 'croff', 'la piadineria'}
 # Catene di ristorazione: bar, ristoranti e fast food di OSM si abbinano solo a queste (un "Bar Metro" o
 # una "Pizzeria Oasi" non sono le insegne del catalogo).
