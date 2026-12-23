@@ -4,7 +4,7 @@ import http.server, io, json, threading, unittest, zipfile
 from unittest import mock
 
 import atp
-from merge import check_towns, dedupe, merge, rounded, shared_positions, street_words, town_keys
+from merge import check_towns, dedupe, merge, rounded, shared_positions, street_words, town_keys, town_places
 
 LAT, LON = 45.0, 9.0
 OLD, NEW = {'@date': '2023-06-14', 'confirmed': True}, {'@date': '2026-12-01'}  # riga OSM o ATP
@@ -74,6 +74,22 @@ class MergeTest(unittest.TestCase):
         r = merge({'alfa': known + [at(-20_000), at(-30_000, row=NEW)]}, {'alfa': known}, GROUPS, SINCE, '2023-12-24')
         self.assertEqual([at(-20_000)[:2]], [p[:2] for p in r.closed['alfa']])
         self.assertEqual(21, len(places(r, 'alfa')))
+
+    def test_possibly_misplaced_store_is_kept(self):
+        known, date = [at(i * 5000) for i in range(20)], '2023-12-24'
+        osm = {'alfa': known + [at(-20_000)]}
+        r = merge(osm, {'alfa': known + [at(-23_000)]}, GROUPS, SINCE, date)  # ufficiale senza coppia a 3 km
+        self.assertEqual([], r.closed['alfa'])
+        r = merge(osm, {'alfa': known}, GROUPS, SINCE, date, {'alfa': [at(-26_000)[:2]]})  # scartato, stesso comune
+        self.assertEqual([], r.closed['alfa'])
+        r = merge(osm, {'alfa': known + [at(-23_000)], 'beta': [at(-20_010)]}, GROUPS, SINCE, date)  # altra insegna
+        self.assertEqual(1, len(r.closed['alfa']) + len(r.replaced))
+
+    def test_town_places(self):
+        refs = [('osm', 1, 2, ('20100', 'prova')), ('osm', 3, 4, ('20100', 'altrove'))]
+        self.assertEqual([(1, 2)], town_places(('20100', 'prova'), refs))
+        self.assertEqual([(1, 2), (3, 4)], town_places(('20100', 'ignoto'), refs))
+        self.assertEqual([], town_places(('', ''), refs))
 
     def test_incomplete_list_removes_nothing(self):
         osm = [at(i * 5000) for i in range(20)]

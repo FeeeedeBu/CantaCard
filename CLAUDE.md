@@ -473,7 +473,9 @@ Klarna e che spesso chiede aggiornamenti proprio alla cassa).
   del sito confermano la posizione, altrimenti restano tutte e due (i distributori del ministero non hanno
   indirizzo, quindi mai). Un punto OSM si toglie come probabilmente
   chiuso se non è modificato da 3 anni, l'elenco ufficiale conferma almeno l'80% dei punti OSM della catena e
-  non ha nessun negozio entro 1 km (scelte dell'utente del 23/12/2026; mai solo per l'età: la data di OSM è
+  non ha nessun negozio entro 1 km; resta però se entro 5 km c'è un negozio ufficiale senza punto OSM o se nel suo
+  comune ce n'è uno scartato (il sito potrebbe averlo messo nel posto sbagliato), salvo un'altra insegna
+  ufficiale nello stesso punto (scelte dell'utente del 23/12/2026; mai solo per l'età: la data di OSM è
   l'ultima modifica, non l'ultima verifica). Elenco delle insegne corrette e dubbie in `tools/osm/report.md`, con il link per
   sistemarle su OSM. Farmacie e biblioteche solo da OSM. Da OSM si leggono anche bar, ristoranti e fast food,
   abbinati solo alle catene di ristorazione (`FOOD` in `match.py`; prima McDonald's e simili avevano zero

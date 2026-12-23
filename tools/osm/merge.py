@@ -5,7 +5,9 @@
 #   non risulta lì da ATP. Se l'oggetto OSM è stato modificato da poco, o se comune e CAP del sito non
 #   confermano quella posizione, restano tutti e due.
 # - Negozi chiusi: un punto OSM si toglie se non è modificato da anni, l'elenco ATP della catena è completo
-#   (conferma almeno COMPLETE dei punti OSM) e non ha nessun negozio entro MATCH m.
+#   (conferma almeno COMPLETE dei punti OSM) e non ha nessun negozio entro MATCH m. Resta se potrebbe essere un
+#   negozio ufficiale messo nel posto sbagliato: uno senza un punto OSM vicino a meno di UNPAIRED m, o uno
+#   scartato del cui comune il punto fa parte (town_places). Se lì c'è un'altra insegna ufficiale si toglie.
 # - Un negozio ATP si scarta se la posizione non corrisponde a CAP o comune (check_towns), è la stessa di
 #   almeno SHARED indirizzi diversi (shared_positions) o è troppo arrotondata (rounded).
 # - Le catene con posizioni ATP imprecise (scarto mediano da OSM oltre MAX_MEDIAN m) non si usano.
@@ -22,6 +24,7 @@ COMPLETE = 0.8      # quota di punti OSM confermati perché l'elenco ufficiale v
 WRONG_TOWN = 15_000 # distanza dai luoghi con lo stesso comune oltre cui la posizione è sbagliata
 WRONG_CAP = 50_000  # lo stesso per il CAP: quelli generici (00010, 07020) coprono zone larghe
 MIN_REFERENCES = 3  # luoghi di altre fonti che servono per dire che una posizione è sbagliata
+UNPAIRED = 5_000    # raggio in cui un negozio ufficiale senza punto OSM può essere quello di OSM
 SHARED = 3          # indirizzi diversi nello stesso punto: è una posizione di ripiego
 
 Conflict = collections.namedtuple('Conflict', 'osm_id official_id osm official meters')
@@ -62,8 +65,8 @@ def town_keys(postcode, city, address=''):
 
 
 def check_towns(stores, references):
-    """Per ogni negozio True se la posizione è confermata, False se è sbagliata, None se non si sa. Tutti sono (fonte, lat, lon, [town_keys]); un negozio
-    si confronta solo con altre fonti. Basta un luogo vicino con lo stesso comune (anche solo le prime parole:
+    """Per ogni negozio True se la posizione è confermata, False se è sbagliata, None se non si sa.
+    Tutti sono (fonte, lat, lon, [town_keys]); un negozio si confronta solo con altre fonti. Basta un luogo vicino con lo stesso comune (anche solo le prime parole:
     "Bari Amendola") o CAP per confermarlo; per scartarlo il comune, o se è sconosciuto il CAP, deve avere
     almeno MIN_REFERENCES luoghi, tutti lontani."""
     places, counts = collections.defaultdict(list), collections.defaultdict(collections.Counter)
@@ -90,6 +93,13 @@ def check_towns(stores, references):
         else:
             result.append(None)
     return result
+
+
+def town_places(keys, references):
+    """I luoghi di [references] nello stesso comune (o, se è sconosciuto, con lo stesso CAP) di [keys]."""
+    cap, city = keys
+    same_town = [(r[1], r[2]) for r in references if city and r[3][1] == city]
+    return same_town or [(r[1], r[2]) for r in references if cap and r[3][0] == cap]
 
 
 def rounded(lat, lon):
@@ -135,9 +145,10 @@ def dedupe(points, limit=DUPLICATE):
     return kept
 
 
-def merge(osm, official, groups, trusted_since, old_before=''):
+def merge(osm, official, groups, trusted_since, old_before='', lost={}):
     """[osm] e [official]: id → punti. Date ISO: da [trusted_since] le modifiche OSM si tengono; prima di
-    [old_before] un punto che la catena non elenca più vale come chiuso."""
+    [old_before] un punto che la catena non elenca più vale come chiuso; [lost]: id → luoghi dei comuni
+    dei negozi scartati per la posizione."""
     osm_grid = {k: Grid(v) for k, v in osm.items()}
     imprecise, good = {}, {}
     for k, pts in official.items():
@@ -167,7 +178,15 @@ def merge(osm, official, groups, trusted_since, old_before=''):
     for k in set(osm) & set(good):
         far = [p for p in osm[k] if good_grid[k].nearest(p)[0] > MATCH]
         if len(osm[k]) - len(far) >= max(MIN_MATCHES, len(osm[k]) * COMPLETE):
-            closed[k] = [p for p in far if p[2]['@date'] < old_before and id(p) not in dropped]
+            alone = [q for q in good[k] if osm_grid[k].nearest(q)[0] > SAME_STORE]
+            others = {c for g in groups if k in g for c in g if c != k and c in good}
+
+            def gone(p):
+                return any(good_grid[c].nearest(p)[0] <= CONFLICT for c in others) or not (
+                    any(meters(p, q) <= UNPAIRED for q in alone)
+                    or any(meters(p, q) <= WRONG_TOWN for q in lost.get(k, ())))
+
+            closed[k] = [p for p in far if p[2]['@date'] < old_before and id(p) not in dropped and gone(p)]
             dropped |= {id(p) for p in closed[k]}
 
     points, added = {}, collections.Counter()

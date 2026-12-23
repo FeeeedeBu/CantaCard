@@ -10,7 +10,7 @@
 #   (CATEGORIES), una volta sola anche se più voci la usano (tessera sanitaria e ricetta: farmacie).
 import csv, collections, datetime, gzip, json, os, re, sys, unicodedata
 
-from merge import check_towns, dedupe, merge, rounded, shared_positions, street_words, town_keys
+from merge import check_towns, dedupe, merge, rounded, shared_positions, street_words, town_keys, town_places
 
 pois_path, atp_path, stores_path, report_path, places_path = sys.argv[1:6]
 version = sys.argv[6] if len(sys.argv) > 6 else datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%d')
@@ -131,13 +131,16 @@ SOURCES = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__))
 if set(SOURCES) - known:
     sys.exit(f'atp_sources.json: negozi non nel catalogo: {sorted(set(SOURCES) - known)}')
 atp_rows = list(csv.DictReader(open(atp_path, encoding='utf-8'), delimiter='\t'))
-towns = check_towns(
-    [(r['spider'], float(r['lat']), float(r['lon']), town_keys(r['postcode'], r['city'], r['address'])) for r in atp_rows],
-    [('osm', float(r['@lat']), float(r['@lon']), town_keys(r['addr:postcode'], r['addr:city'])) for r in rows
-     if r['addr:postcode'] or r['addr:city']])
+atp_places = [
+    (r['spider'], float(r['lat']), float(r['lon']), town_keys(r['postcode'], r['city'], r['address'])) for r in atp_rows]
+osm_places = [
+    ('osm', float(r['@lat']), float(r['@lon']), town_keys(r['addr:postcode'], r['addr:city'])) for r in rows
+    if r['addr:postcode'] or r['addr:city']]
+towns = check_towns(atp_places, osm_places)
 shared = shared_positions([(r['spider'], float(r['lat']), float(r['lon']), street_words(r['address'], r['city'])) for r in atp_rows])
 official = collections.defaultdict(list)
 wrong_rows = []
+lost = collections.defaultdict(list)  # dove cercare i negozi scartati: non vanno tolti da OSM
 for i, r in enumerate(atp_rows):
     sid = match(r['brand']) or match(r['name'])
     if sid and r['spider'] in SOURCES.get(sid, ()):
@@ -145,6 +148,7 @@ for i, r in enumerate(atp_rows):
                else 'troppo arrotondata' if rounded(float(r['lat']), float(r['lon'])) else '')
         if why:
             wrong_rows.append((sid, r, why))
+            lost[sid] += town_places(atp_places[i][3], osm_places + [a for a in atp_places if a[0] != r['spider']])
         else:
             r['confirmed'] = towns[i]
             official[sid].append((float(r['lat']), float(r['lon']), r))
@@ -156,7 +160,7 @@ def years_ago(n):
 
 
 since, old = years_ago(1), years_ago(3)
-merged = merge(osm_points, official, GROUPS, since, old)
+merged = merge(osm_points, official, GROUPS, since, old, lost)
 
 
 lines, table, total_raw, total = [], [], 0, 0
@@ -228,7 +232,8 @@ conflict_table(merged.doubtful)
 closed = sorted((k for k in merged.closed if merged.closed[k]), key=lambda k: -len(merged.closed[k]))
 out.append('\n## Punti OSM tolti per catena\n')
 out.append(f'Probabilmente chiusi: non modificati su OSM dal {old} e nessun negozio della catena entro 1 km '
-           'nell\'elenco ufficiale, che per il resto conferma almeno l\'80% dei punti OSM.\n')
+           'nell\'elenco ufficiale, che per il resto conferma almeno l\'80% dei punti OSM. Restano quelli che '
+           'potrebbero essere un negozio messo dal sito nel posto sbagliato.\n')
 out.append('| Catena | Punti OSM | Tolti |')
 out.append('|---|---:|---:|')
 out += [f'| {NAMES[k]} | {len(osm_points[k])} | {len(merged.closed[k])} |' for k in closed]
