@@ -208,15 +208,17 @@ enum StoreSymbols {
 enum IconRefresher {
     /// All'apertura di una tessera.
     static func cardShown(_ id: String, _ cards: CardStore) async {
-        guard let card = cards.find(id), let store = Catalog.bundled.find(card.storeId) else { return }
+        let catalog = await Catalog.ready()
+        guard let card = cards.find(id), let store = catalog.find(card.storeId) else { return }
         await refresh(store, cards)
     }
 
     /// Loghi che mancano ancora (tessere aggiunte senza rete o prima che l'app li scaricasse).
     static func fillMissing(_ cards: CardStore) async {
+        let catalog = await Catalog.ready()
         let ids = Set(cards.cards.filter { $0.image == nil && !$0.archived }.compactMap(\.storeId))
         await withTaskGroup(of: Void.self) { group in
-            for store in ids.compactMap(Catalog.bundled.find) { group.addTask { await refresh(store, cards) } }
+            for store in ids.compactMap(catalog.find) { group.addTask { await refresh(store, cards) } }
         }
     }
 
@@ -240,7 +242,7 @@ enum IconRefresher {
         let newLogo = defaults.string(forKey: sourceKey) ?? "" != source
         let due = now >= next || next - now > 7 * SiteIcons.day
         if !due && !newLogo {
-            guard missing, let copy = await SiteIcons.shared.cached(store) else { return }
+            guard missing, let copy = await SiteIcons.shared.icon(for: store) else { return }
             for card in targets where card.image == nil { cards.replaceSiteIcon(card, copy, store) }
             return
         }

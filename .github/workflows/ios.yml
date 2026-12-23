@@ -85,8 +85,13 @@ jobs:
           sleep 30
           for s in lista tessera qr negozi modulo vicine impostazioni widget; do
             xcrun simctl launch --terminate-running-process "$SIM" io.github.loller111.cantacard -demo $s
-            sleep 12
+            sleep 15
             xcrun simctl io "$SIM" screenshot "$RUNNER_TEMP/schermate/$s-$PROVA.png"
+            # Un'immagine piccolissima è uno schermo vuoto: il simulatore era ancora lento.
+            if [ "$(stat -f %z "$RUNNER_TEMP/schermate/$s-$PROVA.png")" -lt 100000 ]; then
+              sleep 20
+              xcrun simctl io "$SIM" screenshot "$RUNNER_TEMP/schermate/$s-$PROVA.png"
+            fi
           done
 
       # Usa la schermata Home del simulatore, che cambia da una versione di iOS all'altra: non blocca il resto.

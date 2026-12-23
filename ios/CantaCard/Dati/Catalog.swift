@@ -33,6 +33,21 @@ struct Catalog {
         return catalog
     }()
 
+    /// Letto fuori dal thread principale: aprire l'app non deve aspettare il catalogo.
+    static func ready() async -> Catalog {
+        await Task.detached(priority: .userInitiated) {
+            _ = index
+            return bundled
+        }.value
+    }
+
+    /// Negozi in ordine alfabetico, con nome e alias già pronti per la ricerca.
+    private static let index = makeIndex(bundled.stores)
+
+    private static func makeIndex(_ stores: [Store]) -> [(store: Store, keys: [String])] {
+        stores.sorted { CardQuery.before($0.name, $1.name) }.map { ($0, ([$0.name] + $0.aliases).map(key)) }
+    }
+
     func find(_ id: String?) -> Store? { id.flatMap { id in stores.first { $0.id == id } } }
 
     static func decode(_ data: Data) throws -> Catalog {
@@ -51,7 +66,7 @@ struct Catalog {
     }
 
     private static func key(_ o: JSONObject, _ name: String) -> String? {
-        o.text(name).flatMap { $0.wholeMatch(of: /[a-z0-9_]+/) == nil ? nil : $0 }
+        o.text(name).flatMap { $0.utf8.allSatisfy { (97...122).contains($0) || (48...57).contains($0) || $0 == 95 } ? $0 : nil }
     }
 
     /// Solo HTTPS e sul sito del negozio, mai immagini di servizi terzi.
@@ -65,15 +80,13 @@ struct Catalog {
         Dictionary(uniqueKeysWithValues: stores.compactMap { store in store.placesKey.map { (store.id, $0) } })
     }
 
-    /// Cerca in nome e alias: prima chi inizia con il testo, poi chi lo contiene.
-    func search(_ query: String) -> [Store] {
-        let q = Self.key(query)
-        let sorted = stores.sorted { CardQuery.before($0.name, $1.name) }
-        if q.isEmpty { return sorted }
-        let ranked = sorted.map { store in
-            (store, ([store.name] + store.aliases).map(Self.key).map { $0.hasPrefix(q) ? 0 : $0.contains(q) ? 1 : 2 }.min()!)
-        }
-        return ranked.filter { $0.1 == 0 }.map(\.0) + ranked.filter { $0.1 == 1 }.map(\.0)
+    /// Cerca in nome e alias del catalogo incluso: prima chi inizia con il testo, poi chi lo contiene.
+    static func search(_ query: String) -> [Store] {
+        let q = key(query)
+        if q.isEmpty { return index.map(\.store) }
+        let starts = index.filter { $0.keys.contains { $0.hasPrefix(q) } }.map(\.store)
+        let ids = Set(starts.map(\.id))
+        return starts + index.filter { item in !ids.contains(item.store.id) && item.keys.contains { $0.contains(q) } }.map(\.store)
     }
 
     /// Solo lettere e cifre senza accenti; "&" vale come "e".

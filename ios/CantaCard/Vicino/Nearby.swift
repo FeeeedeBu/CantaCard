@@ -19,6 +19,8 @@ final class Nearby: NSObject {
     private(set) var storeCount = 0
     private(set) var storeVersion = 0
 
+    private var catalog: Catalog?
+
     @ObservationIgnored private let manager = CLLocationManager()
     @ObservationIgnored private let cards: CardStore
     @ObservationIgnored private let places: PlacesFile
@@ -40,11 +42,13 @@ final class Nearby: NSObject {
         manager.desiredAccuracy = kCLLocationAccuracyNearestTenMeters
         manager.distanceFilter = 25
         readPermission()
+        Task { catalog = await Catalog.ready() }
     }
 
     /// Al posto della riga, finché non si è mai risposto alla richiesta di posizione.
     var showsInvite: Bool {
-        storesOn && permission == .notAsked && NearbyQuery.storesCanHelp(cards.cards, Catalog.bundled)
+        guard storesOn, permission == .notAsked, let catalog else { return false }
+        return NearbyQuery.storesCanHelp(cards.cards, catalog)
     }
 
     func askPermission() { manager.requestWhenInUseAuthorization() }

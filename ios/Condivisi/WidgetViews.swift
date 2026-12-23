@@ -9,6 +9,8 @@ struct FavoritesWidgetView: View {
 
     var body: some View {
         if let cards, !cards.isEmpty {
+            // Con poche tessere una riga vuota in meno, ma mai tessere altissime.
+            let rows = min(self.rows, max(2, (cards.count + 3) / 4))
             Grid(horizontalSpacing: 10, verticalSpacing: 10) {
                 ForEach(0..<rows, id: \.self) { row in
                     GridRow {

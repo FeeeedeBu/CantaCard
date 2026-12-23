@@ -55,7 +55,7 @@ struct SettingsView: View {
             VStack(alignment: .leading, spacing: 6) {
                 Text("In cima alla lista le tessere dei negozi in cui ti trovi. La posizione si legge solo con l'app aperta e non esce dal telefono; i luoghi imparati finiscono anche nel backup.")
                 Link("Posizioni dei negozi © contributori di OpenStreetMap (ODbL)", destination: URL(string: "https://www.openstreetmap.org/copyright")!)
-                    .font(.footnote)
+                    .font(.footnote).multilineTextAlignment(.leading)
             }
         }
     }
@@ -77,7 +77,7 @@ struct SettingsView: View {
             } else if nearby.downloadFailed {
                 Button("Download non riuscito: riprova") { nearby.retryDownload() }
             } else if nearby.storeCount > 0 {
-                LabeledContent("Posizioni", value: "\(nearby.storeCount.formatted()) negozi, \(dataDate)")
+                LabeledContent("Posizioni", value: "\(nearby.storeCount.formatted()) luoghi, \(dataDate)")
             }
         case .precise: EmptyView()
         }

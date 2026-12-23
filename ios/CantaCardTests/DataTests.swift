@@ -88,8 +88,8 @@ final class DataTests: XCTestCase {
 
     func testCatalog() {
         XCTAssertGreaterThan(Catalog.bundled.stores.count, 200)
-        XCTAssertEqual(Catalog.bundled.search("acqua e sapone").first?.name, "Acqua & Sapone")
-        XCTAssertEqual(Catalog.bundled.search("fidaty").first?.id, "esselunga")
+        XCTAssertEqual(Catalog.search("acqua e sapone").first?.name, "Acqua & Sapone")
+        XCTAssertEqual(Catalog.search("fidaty").first?.id, "esselunga")
     }
 
     func testQuery() {

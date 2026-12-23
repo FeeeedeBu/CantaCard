@@ -41,11 +41,18 @@ final class WidgetUITests: XCTestCase {
         picture("widget-scelta")
         try tap([" Add Widget", "Add Widget", " Aggiungi widget", "Aggiungi widget"])
         sleep(3)
-        XCUIDevice.shared.press(.home)
-        sleep(8)
-        picture("widget-home")
+        picture("widget-aggiunto")
+        let done = home.buttons.matching(NSPredicate(format: "label IN {'Done', 'Fine'}")).firstMatch
+        if done.waitForExistence(timeout: 5) { done.tap() } else { XCUIDevice.shared.press(.home) }
         let card = home.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS 'Panetteria Rossi'")).firstMatch
-        XCTAssertTrue(card.waitForExistence(timeout: 20), home.debugDescription)
+        if !card.waitForExistence(timeout: 15) {
+            // Lo schermo del simulatore si può essere spento.
+            XCUIDevice.shared.press(.home)
+            sleep(2)
+            home.swipeUp()
+        }
+        picture("widget-home")
+        XCTAssertTrue(card.waitForExistence(timeout: 20))
         card.tap()
         XCTAssertTrue(app.buttons["Ruota il codice"].waitForExistence(timeout: 30))
         picture("widget-aperta")

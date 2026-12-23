@@ -9,7 +9,7 @@ struct AddCardView: View {
     enum Choice: Hashable { case store(String), other }
 
     var body: some View {
-        let found = Catalog.bundled.search(query)
+        let found = Catalog.search(query)
         NavigationStack(path: $path) {
             List {
                 NavigationLink(value: Choice.other) {
