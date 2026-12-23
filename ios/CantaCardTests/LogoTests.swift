@@ -43,7 +43,7 @@ final class LogoTests: XCTestCase {
 
     func testSvgPaths() throws {
         // Numeri attaccati, archi con i flag attaccati, curve riflesse.
-        let arc = try draw(#"<path fill="#123456" d="M10,50a40,40 0 1180,0a40,40 0 11-80,0z"/>"#)
+        let arc = try draw(##"<path fill="#123456" d="M10,50a40,40 0 1180,0a40,40 0 11-80,0z"/>"##)
         check(arc, 50, 15, 0xFF123456)
         check(arc, 50, 85, 0xFF123456)
         check(arc, 14, 14, 0)
