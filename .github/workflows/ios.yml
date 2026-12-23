@@ -15,8 +15,9 @@ on:
 permissions:
   contents: read
 
+# I Mac Intel sono gratuiti come quelli con chip Apple, ma con meno coda. I due lavori girano insieme.
 jobs:
-  ios:
+  test:
     runs-on: macos-26-intel
     timeout-minutes: 45
     defaults:
@@ -35,16 +36,23 @@ jobs:
         run: |
           id=$(xcrun simctl list devices available -j | jq -r '[.devices | to_entries | sort_by(.key) | reverse[] | select(.key | contains("iOS")) | .value[] | select(.name | startswith("iPhone"))][0].udid')
           echo "SIM=$id" >> "$GITHUB_ENV"
+          # Si avvia mentre si compila: sui Mac Intel ci mette diversi minuti.
           xcrun simctl boot "$id"
-          xcrun simctl bootstatus "$id"
+
+      - name: Compilazione dei test
+        run: |
+          set -o pipefail
+          xcodebuild build-for-testing -project CantaCard.xcodeproj -scheme CantaCard -destination "id=$SIM" \
+            -derivedDataPath build CODE_SIGNING_ALLOWED=NO 2>&1 | grep -E "error:|warning: .*swift|\*\*"
+          xcrun simctl bootstatus "$SIM"
 
       - name: Test
         env:
           TEST_RUNNER_CARTELLA_CODICI: ${{ runner.temp }}/codici
         run: |
           set -o pipefail
-          xcodebuild test -project CantaCard.xcodeproj -scheme CantaCard -destination "id=$SIM" \
-            -derivedDataPath build CODE_SIGNING_ALLOWED=NO 2>&1 | tee "$RUNNER_TEMP/test.log" | grep -E "error:|warning: .*swift|Test Case|\*\*|failed" 
+          xcodebuild test-without-building -project CantaCard.xcodeproj -scheme CantaCard -destination "id=$SIM" \
+            -derivedDataPath build CODE_SIGNING_ALLOWED=NO 2>&1 | tee "$RUNNER_TEMP/test.log" | grep -E "error:|warning: .*swift|Test Case|\*\*|failed"
 
       - name: Schermate
         run: |
@@ -60,6 +68,29 @@ jobs:
             done
           done
 
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: prove
+          path: |
+            ${{ runner.temp }}/schermate
+            ${{ runner.temp }}/codici
+            ${{ runner.temp }}/test.log
+
+  ipa:
+    runs-on: macos-26-intel
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: ios
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Progetto Xcode
+        run: |
+          brew install xcodegen
+          xcodegen generate
+
       - name: Ipa non firmato
         run: |
           set -o pipefail
@@ -71,11 +102,6 @@ jobs:
           ls -l "$RUNNER_TEMP/CantaCard.ipa" | tee -a "$GITHUB_STEP_SUMMARY"
 
       - uses: actions/upload-artifact@v7
-        if: always()
         with:
-          name: ios
-          path: |
-            ${{ runner.temp }}/CantaCard.ipa
-            ${{ runner.temp }}/schermate
-            ${{ runner.temp }}/codici
-            ${{ runner.temp }}/test.log
+          name: CantaCard-ipa
+          path: ${{ runner.temp }}/CantaCard.ipa

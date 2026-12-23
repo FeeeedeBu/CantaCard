@@ -14,8 +14,8 @@ vedono), sincronizzazione, tessere vicine, widget, importazione da Catima, condi
 
 ## Compilare
 
-- **Senza Mac**: il workflow `iOS` di GitHub Actions fa i test sul simulatore e produce l'artefatto `ios`
-  con le schermate e `CantaCard.ipa`, non firmato. Si installa da Windows con Sideloadly o AltStore e un
+- **Senza Mac**: il workflow `iOS` di GitHub Actions fa i test sul simulatore (artefatto `prove`, con le
+  schermate) e produce `CantaCard.ipa`, non firmato (artefatto `CantaCard-ipa`). Si installa da Windows con Sideloadly o AltStore e un
   Apple ID; con un account gratuito va rinnovato ogni 7 giorni.
 - **Con un Mac**: `brew install xcodegen`, poi `xcodegen generate` in questa cartella e si apre `CantaCard.xcodeproj` (Xcode 26).
 
