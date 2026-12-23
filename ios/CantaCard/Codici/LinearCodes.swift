@@ -15,12 +15,15 @@ enum LinearCodes {
     static func ean13(_ text: String) -> [Bool]? {
         guard let d = checked(text, 13) else { return nil }
         let half = (1...6).flatMap { i in (ean13Parity[d[0]] >> (6 - i)) & 1 == 1 ? mirrored[d[i]] : left[d[i]] }
-        return bits("101") + half + bits("01010") + d[7...12].flatMap { right[$0] } + bits("101")
+        let end: [Bool] = d[7...12].flatMap { right[$0] }
+        return [bits("101"), half, bits("01010"), end, bits("101")].flatMap { $0 }
     }
 
     static func ean8(_ text: String) -> [Bool]? {
         guard let d = checked(text, 8) else { return nil }
-        return bits("101") + d[0...3].flatMap { left[$0] } + bits("01010") + d[4...7].flatMap { right[$0] } + bits("101")
+        let start: [Bool] = d[0...3].flatMap { left[$0] }
+        let end: [Bool] = d[4...7].flatMap { right[$0] }
+        return [bits("101"), start, bits("01010"), end, bits("101")].flatMap { $0 }
     }
 
     static func upcE(_ text: String) -> [Bool]? {
@@ -142,9 +145,17 @@ enum LinearCodes {
         }
         guard values.count <= 80 else { return nil }
         for limit in [20, 15] {
-            values.append(values.reversed().enumerated().reduce(0) { $0 + $1.element * ($1.offset % limit + 1) } % 47)
+            var sum = 0
+            for (offset, value) in values.reversed().enumerated() { sum += value * (offset % limit + 1) }
+            values.append(sum % 47)
         }
-        return ([47] + values + [47]).flatMap { v in (0..<9).map { patterns93[v] >> (8 - $0) & 1 == 1 } } + [true]
+        var modules: [Bool] = []
+        for value in [47] + values + [47] {
+            let pattern: Int = patterns93[value]
+            for bit in 0..<9 { modules.append((pattern >> (8 - bit)) & 1 == 1) }
+        }
+        modules.append(true)
+        return modules
     }
 
     /// Ogni carattere ASCII come carattere semplice o coppia "spostamento + lettera".
@@ -217,11 +228,22 @@ enum LinearCodes {
 
     /// "212" → due moduli di barra, uno di spazio, due di barra.
     private static func widths(_ text: String) -> [Bool] {
-        text.enumerated().flatMap { Array(repeating: $0.offset % 2 == 0, count: $0.element.wholeNumberValue!) }
+        var modules: [Bool] = []
+        var bar = true
+        for width in text.compactMap(\.wholeNumberValue) {
+            modules += [Bool](repeating: bar, count: width)
+            bar.toggle()
+        }
+        return modules
     }
 
     /// Bit a 1 = elemento largo (due moduli).
     private static func wideNarrow(_ pattern: Int, _ count: Int) -> [Bool] {
-        (0..<count).flatMap { i in Array(repeating: i % 2 == 0, count: pattern >> (count - 1 - i) & 1 == 1 ? 2 : 1) }
+        var modules: [Bool] = []
+        for i in 0..<count {
+            let wide = (pattern >> (count - 1 - i)) & 1 == 1
+            modules += [Bool](repeating: i % 2 == 0, count: wide ? 2 : 1)
+        }
+        return modules
     }
 }
