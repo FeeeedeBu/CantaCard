@@ -9,6 +9,9 @@
   "source": "manifest",
   "w": 195
  },
+ "adidas": {
+  "unreachable": true
+ },
  "aeo": {
   "color": "#D80041",
   "h": 255,
@@ -27,11 +30,7 @@
   "unreachable": true
  },
  "alphega": {
-  "color": "svg",
-  "h": 256,
-  "sha": "5fb9d1484c2b",
-  "source": "icon del catalogo",
-  "w": 256
+  "none": true
  },
  "arcaplanet": {
   "color": null,
@@ -77,11 +76,22 @@
  "bennet": {
   "unreachable": true
  },
+ "bershka": {
+  "unreachable": true
+ },
+ "bijoubrigitte": {
+  "color": null,
+  "h": 150,
+  "sha": "2b39b75615a8",
+  "source": "manifest",
+  "w": 150
+ },
  "bimbostore": {
   "color": "#BB3241",
   "h": 300,
   "sha": "b2c9c518f8b1",
   "source": "apple-touch-icon",
+  "unreachable": true,
   "w": 300
  },
  "bluespirit": {
@@ -180,12 +190,22 @@
   "source": "icon del catalogo",
   "w": 512
  },
+ "calvinklein": {
+  "unreachable": true
+ },
  "calzedonia": {
   "color": "svg",
   "h": 256,
   "sha": "502f8a60e210",
   "source": "icon del catalogo",
   "w": 256
+ },
+ "camicissima": {
+  "color": null,
+  "h": 48,
+  "sha": "9749e7246b4f",
+  "source": "link icon",
+  "w": 48
  },
  "camomilla": {
   "color": null,
@@ -212,11 +232,7 @@
   "w": 180
  },
  "castoro": {
-  "color": "#035E4E",
-  "h": 180,
-  "sha": "399390a73277",
-  "source": "apple-touch-icon",
-  "w": 180
+  "none": true
  },
  "chefexpress": {
   "color": null,
@@ -231,7 +247,7 @@
  "cisalfa": {
   "color": null,
   "h": 512,
-  "sha": "1284acb50d04",
+  "sha": "50dd8990ece8",
   "source": "manifest",
   "w": 512
  },
@@ -300,6 +316,13 @@
  "coop": {
   "unreachable": true
  },
+ "costantin": {
+  "color": "#FDED02",
+  "h": 150,
+  "sha": "eacf22fd1240",
+  "source": "favicon.ico",
+  "w": 150
+ },
  "crai": {
   "color": "#D71920",
   "h": 58,
@@ -357,11 +380,7 @@
   "w": 48
  },
  "dem": {
-  "color": "#1863AE",
-  "h": 300,
-  "sha": "eeea97f3284b",
-  "source": "apple-touch-icon",
-  "w": 300
+  "none": true
  },
  "despar": {
   "color": "#0E6C31",
@@ -381,11 +400,14 @@
   "unreachable": true
  },
  "dok": {
-  "color": "#DF7C23",
-  "h": 145,
-  "sha": "8e4c8efeaec4",
-  "source": "icon del catalogo",
-  "w": 174
+  "none": true
+ },
+ "doppelganger": {
+  "color": null,
+  "h": 32,
+  "sha": "0091617166fb",
+  "source": "favicon.ico",
+  "w": 32
  },
  "dorabella": {
   "color": "#A67D35",
@@ -398,11 +420,7 @@
   "unreachable": true
  },
  "dpiu": {
-  "color": "#025CA8",
-  "h": 152,
-  "sha": "e0eafd2c62a5",
-  "source": "icon del catalogo",
-  "w": 152
+  "none": true
  },
  "drmax": {
   "unreachable": true
@@ -436,6 +454,7 @@
   "h": 180,
   "sha": "c844893e1c72",
   "source": "apple-touch-icon",
+  "unreachable": true,
   "w": 180
  },
  "enilive": {
@@ -446,9 +465,9 @@
   "w": 181
  },
  "erbolario": {
-  "color": "#335439",
+  "color": "#34543A",
   "h": 180,
-  "sha": "821e24f9737b",
+  "sha": "9d4eec582696",
   "source": "apple-touch-icon",
   "w": 180
  },
@@ -460,7 +479,11 @@
   "w": 256
  },
  "ethos": {
-  "unreachable": true
+  "color": null,
+  "h": 145,
+  "sha": "f553520f3bc4",
+  "source": "icon del catalogo",
+  "w": 500
  },
  "euronics": {
   "color": "#1D428A",
@@ -491,7 +514,18 @@
   "w": 512
  },
  "expert": {
-  "none": true
+  "color": "#EA5B0C",
+  "h": 200,
+  "sha": "8707bd09328a",
+  "source": "apple-touch-icon",
+  "w": 200
+ },
+ "falconeri": {
+  "color": null,
+  "h": 32,
+  "sha": "141f515ff4a1",
+  "source": "manifest",
+  "w": 32
  },
  "famila": {
   "color": "#FF602E",
@@ -527,6 +561,13 @@
  "furla": {
   "unreachable": true
  },
+ "gamelife": {
+  "color": "#FE5608",
+  "h": 32,
+  "sha": "d3774e5db44d",
+  "source": "favicon.ico",
+  "w": 32
+ },
  "geox": {
   "color": null,
   "h": 180,
@@ -534,12 +575,11 @@
   "source": "apple-touch-icon",
   "w": 180
  },
+ "giap": {
+  "none": true
+ },
  "giocheria": {
-  "color": "#EEDE01",
-  "h": 180,
-  "sha": "aa5c0994c6ed",
-  "source": "apple-touch-icon",
-  "w": 180
+  "none": true
  },
  "giorgelle": {
   "color": "#F92F37",
@@ -582,7 +622,7 @@
  "happycasa": {
   "color": "#044078",
   "h": 156,
-  "sha": "6a1eadd7af4b",
+  "sha": "381aceab8dc2",
   "source": "icon del catalogo",
   "w": 600
  },
@@ -663,11 +703,7 @@
   "w": 1024
  },
  "ipertriscount": {
-  "color": "#FF5329",
-  "h": 180,
-  "sha": "b30e6061f551",
-  "source": "apple-touch-icon",
-  "w": 180
+  "none": true
  },
  "isoladeitesori": {
   "color": "#4EA40C",
@@ -720,7 +756,7 @@
  "lapiadineria": {
   "color": "#8C2A33",
   "h": 512,
-  "sha": "b610649c03d7",
+  "sha": "f2da25ae440a",
   "source": "link icon",
   "w": 512
  },
@@ -735,6 +771,13 @@
   "color": "#78BE20",
   "h": 48,
   "sha": "3abcd86b46ae",
+  "source": "favicon.ico",
+  "w": 48
+ },
+ "levis": {
+  "color": "#C41422",
+  "h": 48,
+  "sha": "82c69e02b4ce",
   "source": "favicon.ico",
   "w": 48
  },
@@ -766,6 +809,13 @@
   "source": "apple-touch-icon",
   "w": 180
  },
+ "lovable": {
+  "color": "#DD0330",
+  "h": 32,
+  "sha": "e2449cfd28b3",
+  "source": "link icon",
+  "w": 32
+ },
  "luisaspagnoli": {
   "color": null,
   "h": 96,
@@ -773,35 +823,32 @@
   "source": "link icon",
   "w": 96
  },
+ "mango": {
+  "unreachable": true
+ },
+ "marella": {
+  "unreachable": true
+ },
  "marionnaud": {
   "unreachable": true
  },
  "masupermercati": {
-  "color": "#BE1522",
-  "h": 180,
-  "sha": "d4dfef90b90a",
-  "source": "apple-touch-icon",
-  "w": 180
+  "none": true
  },
  "maurys": {
-  "color": "#093167",
-  "h": 180,
-  "sha": "a80b4e18031f",
-  "source": "apple-touch-icon",
-  "w": 180
+  "none": true
  },
  "maxco": {
+  "unreachable": true
+ },
+ "maxmara": {
   "unreachable": true
  },
  "mcdonalds": {
   "unreachable": true
  },
  "md": {
-  "color": "#FDE802",
-  "h": 180,
-  "sha": "175dc70dd225",
-  "source": "apple-touch-icon",
-  "w": 180
+  "none": true
  },
  "mediaworld": {
   "unreachable": true
@@ -837,6 +884,20 @@
   "source": "icon del catalogo",
   "w": 441
  },
+ "naima": {
+  "color": "#E10917",
+  "h": 180,
+  "sha": "410bf0e3027a",
+  "source": "apple-touch-icon",
+  "w": 180
+ },
+ "napapijri": {
+  "color": null,
+  "h": 16,
+  "sha": "d05e9af25579",
+  "source": "link icon",
+  "w": 16
+ },
  "nashiargan": {
   "color": "#75644F",
   "h": 180,
@@ -853,6 +914,20 @@
   "sha": "a633ffb618e5",
   "source": "link icon",
   "w": 166
+ },
+ "nespresso": {
+  "color": null,
+  "h": 16,
+  "sha": "244a6bdbc52e",
+  "source": "link icon",
+  "w": 16
+ },
+ "nike": {
+  "color": null,
+  "h": 152,
+  "sha": "7235bd57aebd",
+  "source": "apple-touch-icon",
+  "w": 152
  },
  "nkd": {
   "color": "#DF282C",
@@ -966,6 +1041,7 @@
   "h": 256,
   "sha": "43b9ccde2f05",
   "source": "icon del catalogo",
+  "unreachable": true,
   "w": 256
  },
  "pennyblack": {
@@ -986,11 +1062,7 @@
   "w": 256
  },
  "pewex": {
-  "color": "#163167",
-  "h": 180,
-  "sha": "0bde0a37a308",
-  "source": "apple-touch-icon",
-  "w": 180
+  "none": true
  },
  "piazzaitalia": {
   "color": "svg",
@@ -1000,11 +1072,7 @@
   "w": 256
  },
  "pim": {
-  "color": "#2BA955",
-  "h": 500,
-  "sha": "4c7612ab81c3",
-  "source": "apple-touch-icon",
-  "w": 500
+  "none": true
  },
  "pinalli": {
   "unreachable": true
@@ -1027,11 +1095,7 @@
   "w": 300
  },
  "pokehouse": {
-  "color": "#FF83AF",
-  "h": 180,
-  "sha": "107c1c7218b1",
-  "source": "apple-touch-icon",
-  "w": 180
+  "none": true
  },
  "pompea": {
   "color": null,
@@ -1045,6 +1109,7 @@
   "h": 180,
   "sha": "e60dea5509b9",
   "source": "apple-touch-icon",
+  "unreachable": true,
   "w": 180
  },
  "primadonna": {
@@ -1061,6 +1126,13 @@
   "source": "apple-touch-icon",
   "w": 55
  },
+ "prink": {
+  "color": "#E30613",
+  "h": 16,
+  "sha": "468ef9b1b12c",
+  "source": "link icon",
+  "w": 16
+ },
  "prix": {
   "color": "#79BD1F",
   "h": 512,
@@ -1074,6 +1146,9 @@
   "sha": "3c3103cbeb9f",
   "source": "apple-touch-icon",
   "w": 180
+ },
+ "pullandbear": {
+  "unreachable": true
  },
  "q8": {
   "color": "#1E3C8C",
@@ -1092,6 +1167,13 @@
  "rinascente": {
   "unreachable": true
  },
+ "rinascimento": {
+  "color": null,
+  "h": 179,
+  "sha": "0df6e3e645f6",
+  "source": "icon del catalogo",
+  "w": 256
+ },
  "risparmiocasa": {
   "color": "#0E489A",
   "h": 192,
@@ -1100,14 +1182,14 @@
   "w": 192
  },
  "rossopomodoro": {
-  "unreachable": true
+  "color": "#E32922",
+  "h": 100,
+  "sha": "e9413ae05a7c",
+  "source": "link icon",
+  "w": 100
  },
  "sacoph": {
-  "color": "#173E8B",
-  "h": 100,
-  "sha": "ce5db591809e",
-  "source": "icon del catalogo",
-  "w": 293
+  "none": true
  },
  "salmoiraghi": {
   "unreachable": true
@@ -1146,6 +1228,9 @@
   "source": "manifest",
   "w": 512
  },
+ "siconte": {
+  "none": true
+ },
  "sigma": {
   "color": "#E30613",
   "h": 32,
@@ -1182,11 +1267,7 @@
   "w": 201
  },
  "sole365": {
-  "color": "#F47920",
-  "h": 180,
-  "sha": "c13d4b458986",
-  "source": "apple-touch-icon",
-  "w": 180
+  "none": true
  },
  "sorelleramonda": {
   "color": "#E30713",
@@ -1194,6 +1275,9 @@
   "sha": "fccc6af123ed",
   "source": "link icon",
   "w": 84
+ },
+ "splendidiesplendenti": {
+  "none": true
  },
  "sport85": {
   "color": "svg",
@@ -1211,6 +1295,9 @@
   "sha": "d36e412f0552",
   "source": "apple-touch-icon",
   "w": 192
+ },
+ "stradivarius": {
+  "unreachable": true
  },
  "stroili": {
   "color": null,
@@ -1241,7 +1328,7 @@
  "terranova": {
   "color": null,
   "h": 256,
-  "sha": "7bf32fa35711",
+  "sha": "2dee50cf5e88",
   "source": "icon del catalogo",
   "w": 256
  },
@@ -1251,6 +1338,9 @@
   "sha": "0f9fa6bdae31",
   "source": "icon del catalogo",
   "w": 963
+ },
+ "thespacecinema": {
+  "unreachable": true
  },
  "thun": {
   "color": "#008F9D",
@@ -1299,6 +1389,13 @@
  "trony": {
   "unreachable": true
  },
+ "twinset": {
+  "color": null,
+  "h": 96,
+  "sha": "f15eb61d8649",
+  "source": "apple-touch-icon",
+  "w": 96
+ },
  "ubik": {
   "color": "#981224",
   "h": 205,
@@ -1320,11 +1417,7 @@
   "w": 512
  },
  "unigross": {
-  "color": "#022755",
-  "h": 180,
-  "sha": "27b69d5480b2",
-  "source": "apple-touch-icon",
-  "w": 180
+  "none": true
  },
  "upim": {
   "color": "#DD2E39",
@@ -1339,6 +1432,9 @@
   "sha": "41759e75f5c0",
   "source": "link icon",
   "w": 150
+ },
+ "wurth": {
+  "unreachable": true
  },
  "wycon": {
   "color": null,
