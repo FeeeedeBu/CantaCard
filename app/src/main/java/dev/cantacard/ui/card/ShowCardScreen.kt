@@ -48,6 +48,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.zIndex
 import androidx.core.view.WindowCompat
 import dev.cantacard.R
 import dev.cantacard.barcode.BarcodeEncoder
@@ -63,7 +64,11 @@ import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import dev.cantacard.ui.components.cardSurface
+import dev.cantacard.ui.Snowfall
 import dev.cantacard.ui.contentColorOn
+import dev.cantacard.ui.rememberFestive
+import dev.cantacard.ui.snowShield
+import dev.cantacard.ui.snowflakes
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.requiredSize
@@ -117,6 +122,9 @@ fun ShowCardScreen(
     val onColor = contentColorOn(color)
     val landscape = LocalConfiguration.current.orientation == Configuration.ORIENTATION_LANDSCAPE
     val images = LocalContext.current.app.images
+    // Grafica delle feste: la neve è disegnata dietro tutto il resto e il codice ha il suo fondo
+    // bianco pieno (BarcodeView), quindi un fiocco non può mai finire sopra le barre o i margini.
+    val festive = rememberFestive()
 
     // Icone di sistema leggibili sopra il colore del negozio.
     val view = LocalView.current
@@ -134,56 +142,59 @@ fun ShowCardScreen(
             .fillMaxSize()
             .cardSurface(color, corner = 0.dp),
     ) {
+        if (festive) Snowfall(Modifier.fillMaxSize(), outline = Color.Black)
         Column(Modifier.fillMaxSize()) {
-            TopBar(
-                card = card,
-                tint = onColor,
-                showTitle = landscape,
-                readOnly = readOnly,
-                onBack = onBack,
-                onToggleFavorite = onToggleFavorite,
-                onEdit = onEdit,
-                onDelete = { confirmDelete = true },
-                onArchive = onArchive,
-                onPin = onPin,
-                onShare = shareLink?.let { { sharing = true } },
-                isShareNew = isShareNew,
-            )
-            if (!landscape) {
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    modifier = Modifier.padding(start = 24.dp, end = 24.dp, top = 4.dp, bottom = 28.dp),
-                ) {
-                    val image = rememberCardImage(card.image?.let(images::file))
-                    if (image != null && image.isPhoto) {
-                        Image(
-                            bitmap = image.bitmap,
-                            contentDescription = null,
-                            contentScale = ContentScale.Crop,
-                            modifier = Modifier
-                                .height(60.dp)
-                                .aspectRatio(CARD_RATIO)
-                                .clip(RoundedCornerShape(10.dp)),
-                        )
-                    } else {
-                        StoreMark(card.initial, color, image, 60.dp)
-                    }
-                    Spacer(Modifier.width(16.dp))
-                    Column {
-                        Text(
-                            text = card.name,
-                            color = onColor,
-                            style = MaterialTheme.typography.headlineSmall,
-                            maxLines = 2,
-                            overflow = TextOverflow.Ellipsis,
-                        )
-                        Text(
-                            text = (listOf(format?.label ?: card.formatName) + card.labels).joinToString(" · "),
-                            color = onColor.copy(alpha = 0.75f),
-                            style = MaterialTheme.typography.labelLarge,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
-                        )
+            Column(Modifier.snowflakes(festive, onColor)) {
+                TopBar(
+                    card = card,
+                    tint = onColor,
+                    showTitle = landscape,
+                    readOnly = readOnly,
+                    onBack = onBack,
+                    onToggleFavorite = onToggleFavorite,
+                    onEdit = onEdit,
+                    onDelete = { confirmDelete = true },
+                    onArchive = onArchive,
+                    onPin = onPin,
+                    onShare = shareLink?.let { { sharing = true } },
+                    isShareNew = isShareNew,
+                )
+                if (!landscape) {
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        modifier = Modifier.padding(start = 24.dp, end = 24.dp, top = 4.dp, bottom = 28.dp),
+                    ) {
+                        val image = rememberCardImage(card.image?.let(images::file))
+                        if (image != null && image.isPhoto) {
+                            Image(
+                                bitmap = image.bitmap,
+                                contentDescription = null,
+                                contentScale = ContentScale.Crop,
+                                modifier = Modifier
+                                    .height(60.dp)
+                                    .aspectRatio(CARD_RATIO)
+                                    .clip(RoundedCornerShape(10.dp)),
+                            )
+                        } else {
+                            StoreMark(card.initial, color, image, 60.dp)
+                        }
+                        Spacer(Modifier.width(16.dp))
+                        Column {
+                            Text(
+                                text = card.name,
+                                color = onColor,
+                                style = MaterialTheme.typography.headlineSmall,
+                                maxLines = 2,
+                                overflow = TextOverflow.Ellipsis,
+                            )
+                            Text(
+                                text = (listOf(format?.label ?: card.formatName) + card.labels).joinToString(" · "),
+                                color = onColor.copy(alpha = 0.75f),
+                                style = MaterialTheme.typography.labelLarge,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                            )
+                        }
                     }
                 }
             }
@@ -197,6 +208,7 @@ fun ShowCardScreen(
                     .weight(1f)
                     .fillMaxWidth(),
             ) {
+                if (festive) Snowfall(Modifier.fillMaxSize(), onWhite = true)
                 Column(
                     horizontalAlignment = Alignment.CenterHorizontally,
                     modifier = Modifier
@@ -211,16 +223,19 @@ fun ShowCardScreen(
                         modifier = Modifier
                             .weight(1f)
                             .fillMaxWidth()
+                            // Prima dell'avviso e dei pulsanti: la sfumatura attorno al codice non li vela.
+                            .then(if (festive) Modifier.zIndex(-1f) else Modifier)
                             .padding(horizontal = 8.dp),
                     ) {
                         if (matrix != null && rotated) {
-                            RotatedBarcode(matrix, Modifier.weight(1f).fillMaxWidth())
+                            RotatedBarcode(matrix, festive, Modifier.weight(1f).fillMaxWidth())
                         } else if (matrix != null) {
                             BarcodeView(
                                 matrix = matrix,
                                 modifier = Modifier
                                     .weight(1f, fill = false)
-                                    .aspectRatio(BarcodeLayout.aspectRatio(matrix)),
+                                    .aspectRatio(BarcodeLayout.aspectRatio(matrix))
+                                    .snowShield(festive),
                             )
                         } else {
                             Text(
@@ -244,7 +259,9 @@ fun ShowCardScreen(
                                 fontSize = if (matrix == null) 34.sp else 26.sp,
                                 letterSpacing = 2.sp,
                                 textAlign = TextAlign.Center,
-                                modifier = Modifier.padding(horizontal = 16.dp),
+                                modifier = Modifier
+                                    .padding(horizontal = 16.dp)
+                                    .snowShield(festive, above = false),
                             )
                         }
                         card.note?.let { note ->
@@ -456,7 +473,11 @@ private fun TopBar(
  * facili da leggere per i lettori laser vecchi. Il telefono resta in verticale.
  */
 @Composable
-private fun RotatedBarcode(matrix: dev.cantacard.barcode.BarcodeMatrix, modifier: Modifier = Modifier) {
+private fun RotatedBarcode(
+    matrix: dev.cantacard.barcode.BarcodeMatrix,
+    festive: Boolean,
+    modifier: Modifier = Modifier,
+) {
     BoxWithConstraints(contentAlignment = Alignment.Center, modifier = modifier) {
         val ratio = BarcodeLayout.aspectRatio(matrix)
         // Larghezza del codice prima della rotazione: al massimo l'altezza disponibile.
@@ -467,7 +488,8 @@ private fun RotatedBarcode(matrix: dev.cantacard.barcode.BarcodeMatrix, modifier
                 matrix = matrix,
                 modifier = Modifier
                     .requiredSize(width = length, height = thickness)
-                    .graphicsLayer { rotationZ = 90f },
+                    .graphicsLayer { rotationZ = 90f }
+                    .snowShield(festive),
             )
         }
     }

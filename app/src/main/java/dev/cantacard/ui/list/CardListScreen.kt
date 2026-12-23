@@ -107,6 +107,7 @@ import dev.cantacard.ui.components.SearchField
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.filterNotNull
 import dev.cantacard.ui.headerColor
+import dev.cantacard.ui.snowflakes
 import dev.cantacard.ui.TitleFont
 import dev.cantacard.ui.FestiveHats
 import dev.cantacard.ui.Snowfall
@@ -392,7 +393,8 @@ private fun Header(
         Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(bottomStart = 28.dp, bottomEnd = 28.dp))
-            .background(headerColor),
+            .background(headerColor)
+            .snowflakes(festive),
     ) {
         Column(
             Modifier

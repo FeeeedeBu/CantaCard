@@ -10,7 +10,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.FilterQuality
 import androidx.compose.ui.graphics.ImageBitmap
@@ -32,11 +34,13 @@ import kotlin.random.Random
 
 /**
  * Grafica delle feste: dall'8 dicembre (Immacolata) al 6 gennaio (Epifania) il logo della lista ha
- * il cappello di Babbo Natale sulla faccia, sulla lista scende la neve ([Snowfall]) e le altre
- * intestazioni verdi hanno qualche fiocco fermo ([snowflakes]); le tessere della lista hanno un
+ * il cappello di Babbo Natale sulla faccia, sulla lista scende la neve ([Snowfall]) e tutte le
+ * intestazioni hanno qualche fiocco fermo ([snowflakes]); le tessere della lista hanno un
  * cappello sull'angolo ([FestiveHats]). Per tutti, senza impostazioni
- * (scelte dell'utente del 12/12/2026); conta la data del telefono, niente rete. Mai nella schermata
- * della tessera (il codice deve leggersi bene in cassa), in widget, scorciatoie o icona dell'app.
+ * (scelte dell'utente del 12/12/2026); conta la data del telefono, niente rete. Dal 23/12/2026 (scelta
+ * dell'utente) la neve scende anche nella schermata della tessera, ma **sempre dietro il codice**, che
+ * ha il suo fondo bianco pieno con i margini: in cassa deve leggersi come prima. Mai in widget,
+ * scorciatoie o icona dell'app.
  */
 object Festive {
     fun isActive(date: LocalDate): Boolean = when (date.monthValue) {
@@ -51,7 +55,8 @@ object Festive {
 fun rememberFestive(): Boolean = remember { Festive.isActive(LocalDate.now()) }
 
 /** Fiocchi di neve fermi dietro il contenuto (niente animazioni: nessun disegno continuo). */
-fun Modifier.snowflakes(enabled: Boolean): Modifier = if (enabled) drawBehind { drawFlakes() } else this
+fun Modifier.snowflakes(enabled: Boolean, color: Color = Color.White): Modifier =
+    if (enabled) drawBehind { drawFlakes(color) } else this
 
 /** Posizione in frazioni dell'intestazione, diametro in dp, opacità; `star` = fiocco a sei punte, altrimenti un puntino. */
 private class Flake(val x: Float, val y: Float, val diameter: Float, val alpha: Float, val star: Boolean)
@@ -73,20 +78,25 @@ private val flakes = listOf(
     Flake(0.04f, 0.30f, 6f, 0.24f, false),
 )
 
-private fun DrawScope.drawFlakes() {
+private fun DrawScope.drawFlakes(tint: Color) {
     for (flake in flakes) {
         val center = Offset(flake.x * size.width, flake.y * size.height)
         val radius = flake.diameter.dp.toPx() / 2
-        val color = Color.White.copy(alpha = flake.alpha)
+        val color = tint.copy(alpha = flake.alpha)
         if (!flake.star) {
             drawCircle(color, radius, center)
             continue
         }
-        for (i in 0 until 3) {
-            val angle = i * PI / 3 + PI / 2
-            val arm = Offset((cos(angle) * radius).toFloat(), (sin(angle) * radius).toFloat())
-            drawLine(color, center - arm, center + arm, strokeWidth = radius * 0.28f, cap = StrokeCap.Round)
-        }
+        drawStar(color, center, radius)
+    }
+}
+
+/** Fiocco a sei punte. */
+private fun DrawScope.drawStar(color: Color, center: Offset, radius: Float) {
+    for (i in 0 until 3) {
+        val angle = i * PI / 3 + PI / 2
+        val arm = Offset((cos(angle) * radius).toFloat(), (sin(angle) * radius).toFloat())
+        drawLine(color, center - arm, center + arm, strokeWidth = radius * 0.28f, cap = StrokeCap.Round)
     }
 }
 
@@ -125,10 +135,15 @@ private val fallingFlakes = Random(2026).let { random ->
  * e lettori di schermo arrivano alle tessere sotto come prima. Il tempo si legge solo nel disegno
  * (niente ricomposizioni) e si aggiorna circa 30 volte al secondo; si ferma da solo quando la lista
  * non è visibile. Con le animazioni tolte nelle impostazioni di Android i fiocchi restano fermi.
- * Ogni fiocco ha un bordo verde leggero per vedersi anche sullo sfondo chiaro.
+ * Ogni fiocco ha un bordo ([outline]) leggero per vedersi anche sullo sfondo chiaro. Con [onWhite]
+ * (il foglio bianco della tessera) i fiocchi sono celesti e uno su tre è una stella.
  */
 @Composable
-fun Snowfall(modifier: Modifier = Modifier) {
+fun Snowfall(
+    modifier: Modifier = Modifier,
+    outline: Color = Brand.Teal700,
+    onWhite: Boolean = false,
+) {
     val context = LocalContext.current
     val still = remember {
         Settings.Global.getFloat(context.contentResolver, Settings.Global.ANIMATOR_DURATION_SCALE, 1f) == 0f
@@ -146,19 +161,51 @@ fun Snowfall(modifier: Modifier = Modifier) {
     }
     Canvas(modifier) {
         val seconds = time.longValue / 1_000_000_000f
-        val outline = Stroke(width = 1.dp.toPx())
-        for (flake in fallingFlakes) {
+        val stroke = Stroke(width = 1.dp.toPx())
+        fallingFlakes.forEachIndexed { i, flake ->
             val radius = flake.radius.dp.toPx()
             val span = size.height + 2 * radius
             val y = (flake.y * span + flake.speed.dp.toPx() * seconds) % span - radius
             val swing = sin(2 * PI.toFloat() * seconds / flake.swayPeriod + flake.phase)
             val x = flake.x * size.width + flake.sway.dp.toPx() * swing
             val center = Offset(x, y)
-            drawCircle(Color.White.copy(alpha = flake.alpha), radius, center)
-            drawCircle(Brand.Teal700.copy(alpha = 0.3f), radius, center, style = outline)
+            when {
+                onWhite && i % 3 == 0 -> drawStar(IceBlue.copy(alpha = flake.alpha), center, radius * 1.7f)
+                onWhite -> drawCircle(IceBlue.copy(alpha = flake.alpha * 0.7f), radius, center)
+                else -> {
+                    drawCircle(Color.White.copy(alpha = flake.alpha), radius, center)
+                    drawCircle(outline.copy(alpha = 0.3f), radius, center, style = stroke)
+                }
+            }
         }
     }
 }
+
+/** Neve sul foglio bianco della tessera: celeste chiaro, lontano dal nero delle barre. */
+private val IceBlue = Color(0xFF9CCFEA)
+
+/**
+ * Davanti alla neve, dietro il codice o il numero: bianco pieno sotto il contenuto, che sfuma
+ * tutto intorno, così i fiocchi svaniscono avvicinandosi invece di sparire di colpo. Serve solo
+ * all'aspetto: il codice ha già il suo fondo bianco. Con [above] spento non sfuma verso l'alto (il
+ * numero sta sotto il codice e non deve velarlo).
+ */
+fun Modifier.snowShield(enabled: Boolean, above: Boolean = true): Modifier = if (!enabled) this else drawBehind {
+    val step = SHIELD_FADE.toPx() / SHIELD_STEPS
+    for (i in SHIELD_STEPS downTo 0) {
+        val out = i * step
+        val top = if (above) out else 0f
+        drawRoundRect(
+            color = if (i == 0) Color.White else Color.White.copy(alpha = 0.3f),
+            topLeft = Offset(-out, -top),
+            size = Size(size.width + 2 * out, size.height + top + out),
+            cornerRadius = CornerRadius(out),
+        )
+    }
+}
+
+private val SHIELD_FADE = 20.dp
+private const val SHIELD_STEPS = 8
 
 private const val FRAME_NANOS = 33_000_000L
 
