@@ -7,26 +7,35 @@
 # - Lo zip intero pesa oltre 3 GB: con richieste HTTP parziali si leggono solo i file che servono.
 # - Se un raccoglitore si è rotto (meno di metà dei negozi dell'esecuzione precedente) si usano i suoi
 #   dati precedenti.
-import csv, io, json, struct, sys, time, urllib.request, zipfile, zlib
+import csv, http.client, io, json, struct, sys, time, urllib.request, zipfile, zlib
 from concurrent.futures import ThreadPoolExecutor
 
 HISTORY = 'https://data.alltheplaces.xyz/runs/history.json'
 AGENT = 'CantaCard-catalog-tools (+https://github.com/LoLler111/CantaCard)'
-RUNS = 3          # esecuzioni complete provate, dalla più recente
+RUNS = 3          # esecuzioni confrontate, dalla più recente
 MIN_SHARE = 0.5   # quota minima di negozi rispetto all'esecuzione precedente
 FIELDS = ['spider', 'lat', 'lon', 'brand', 'name', 'address', 'run']
 
 
-def get(url, headers=None, tries=4):
+def get(url, start=None, length=None, tries=6):
+    """Contenuto di [url], o solo [length] byte da [start]."""
+    headers = {'User-Agent': AGENT}
+    if length is not None:
+        headers['Range'] = f'bytes={start}-{start + length - 1}'
     for i in range(tries):
         try:
-            with urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': AGENT, **(headers or {})}),
-                                        timeout=60) as r:
-                return r.status, r.read()
-        except OSError:
+            with urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=60) as r:
+                # A volte il server ignora Range e manda tutto lo zip (200): si chiude senza leggerlo e si riprova.
+                if length is not None and r.status != 206:
+                    raise OSError(f'richiesta parziale ignorata (HTTP {r.status})')
+                data = r.read()
+            if length is not None and len(data) != length:
+                raise OSError(f'ricevuti {len(data)} byte su {length}')
+            return data
+        except (OSError, http.client.HTTPException) as e:
             if i == tries - 1:
-                raise
-            time.sleep(2 ** (i + 1))
+                raise OSError(f'{url}: {e}') from e
+            time.sleep(min(2 ** i, 15))
 
 
 class RemoteFile(io.RawIOBase):
@@ -52,22 +61,15 @@ class RemoteFile(io.RawIOBase):
         n = min(len(buf), self.size - self.pos)
         if n <= 0:
             return 0
-        buf[:n] = part(self.url, self.pos, n)
+        buf[:n] = get(self.url, self.pos, n)
         self.pos += n
         return n
-
-
-def part(url, start, length):
-    status, data = get(url, {'Range': f'bytes={start}-{start + length - 1}'})
-    if status != 206 or len(data) != length:
-        raise OSError(f'richiesta parziale non riuscita ({status}, {len(data)} byte su {length})')
-    return data
 
 
 def member(url, size, info):
     """Contenuto di un file dello zip, con una richiesta sola."""
     length = min(30 + len(info.filename.encode()) + 1024 + info.compress_size, size - info.header_offset)
-    data = part(url, info.header_offset, length)
+    data = get(url, info.header_offset, length)
     if data[:4] != b'PK\x03\x04':
         raise OSError(f'zip non valido: {info.filename}')
     start = 30 + sum(struct.unpack('<HH', data[26:30]))
@@ -112,13 +114,22 @@ def choose(runs):
 
 def main(sources_path, out_path):
     spiders = sorted({s for v in json.load(open(sources_path, encoding='utf-8')).values() for s in v})
-    history = json.loads(get(HISTORY)[1])
-    history = sorted((r for r in history if r.get('end_time') and r.get('size_bytes')),
-                     key=lambda r: r['start_time'], reverse=True)[:RUNS]
+    history = json.loads(get(HISTORY))
+    available = sorted((r for r in history if r.get('end_time') and r.get('size_bytes')),
+                       key=lambda r: r['start_time'], reverse=True)[:RUNS + 2]
+    history, index = [], []
+    for r in available:
+        try:
+            z = zipfile.ZipFile(io.BufferedReader(RemoteFile(r['output_url'], r['size_bytes']), 1 << 20))
+        except (OSError, zipfile.BadZipFile) as e:
+            print(f'{r["run_id"]}: archivio non leggibile, saltato ({e.__context__ or e})')
+            continue
+        history.append(r)
+        index.append({i.filename: i for i in z.infolist()})
+        if len(history) == RUNS:
+            break
     if len(history) < 2:
-        sys.exit('meno di due esecuzioni complete di All The Places')
-    index = [{i.filename: i for i in zipfile.ZipFile(io.BufferedReader(
-        RemoteFile(r['output_url'], r['size_bytes']), 1 << 20)).infolist()} for r in history]
+        sys.exit('meno di due esecuzioni leggibili di All The Places')
 
     def read(i, spider):
         info = index[i].get(f'output/{spider}.geojson')

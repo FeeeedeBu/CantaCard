@@ -1,6 +1,7 @@
 # Test delle regole di atp.py e merge.py, con negozi inventati e senza rete.
 # Uso: python -m unittest discover -s tools/osm
-import json, unittest
+import http.server, io, json, threading, unittest, zipfile
+from unittest import mock
 
 import atp
 from merge import dedupe, merge
@@ -88,6 +89,40 @@ class AtpTest(unittest.TestCase):
         self.assertEqual(1, atp.choose([empty, full, full]))
         self.assertEqual(1, atp.choose([half, full, full]))
         self.assertEqual(2, atp.choose([empty, empty, full]))
+
+    def test_server_that_ignores_range(self):
+        buf = io.BytesIO()
+        with zipfile.ZipFile(buf, 'w', zipfile.ZIP_DEFLATED) as z:
+            z.writestr('output/alfa_it.geojson', 'prova ' * 5000)
+        content, requests = buf.getvalue(), []
+
+        class Handler(http.server.BaseHTTPRequestHandler):
+            def do_GET(self):
+                requests.append(self.path)
+                partial = self.path == '/zip' and len(requests) % 2 == 0  # una risposta su due ignora Range
+                a, b = map(int, self.headers['Range'][6:].split('-'))
+                body = content[a:b + 1] if partial else content
+                self.send_response(206 if partial else 200)
+                self.send_header('Content-Length', str(len(body)))
+                self.end_headers()
+                try:
+                    self.wfile.write(body)
+                except OSError:
+                    pass
+
+            def log_message(self, *args):
+                pass
+
+        server = http.server.ThreadingHTTPServer(('127.0.0.1', 0), Handler)
+        threading.Thread(target=server.serve_forever, daemon=True).start()
+        self.addCleanup(server.server_close)
+        self.addCleanup(server.shutdown)
+        base = f'http://127.0.0.1:{server.server_port}'
+        with mock.patch('time.sleep'), mock.patch.dict('os.environ', {'no_proxy': '127.0.0.1'}):
+            info = zipfile.ZipFile(io.BufferedReader(atp.RemoteFile(base + '/zip', len(content)))).infolist()[0]
+            self.assertEqual(b'prova ' * 5000, atp.member(base + '/zip', len(content), info))
+            with self.assertRaises(OSError):
+                atp.get(base + '/mai', 0, 10, tries=3)
 
 
 if __name__ == '__main__':
