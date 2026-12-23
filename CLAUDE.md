@@ -468,7 +468,10 @@ Klarna e che spesso chiede aggiornamenti proprio alla cassa).
   un'altra catena ha un negozio entro 40 m e quella di OSM non risulta, vale il sito, tranne se l'oggetto
   OSM è stato modificato nell'ultimo anno (restano tutti e due); le catene con scarto mediano oltre 100 m
   non si usano. Un negozio ATP si scarta se la posizione non corrisponde al comune (oltre 15 km dai luoghi con
-  lo stesso comune, o 50 km se si conosce solo il CAP; `misplaced`). Un punto OSM si toglie come probabilmente
+  lo stesso comune, o 50 km se si conosce solo il CAP; `check_towns`), è la stessa di tre vie diverse
+  (`shared_positions`) o ha al massimo due decimali (`rounded`); un'insegna di OSM si cambia solo se comune o CAP
+  del sito confermano la posizione, altrimenti restano tutte e due (i distributori del ministero non hanno
+  indirizzo, quindi mai). Un punto OSM si toglie come probabilmente
   chiuso se non è modificato da 3 anni, l'elenco ufficiale conferma almeno l'80% dei punti OSM della catena e
   non ha nessun negozio entro 1 km (scelte dell'utente del 23/12/2026; mai solo per l'età: la data di OSM è
   l'ultima modifica, non l'ultima verifica). Elenco delle insegne corrette e dubbie in `tools/osm/report.md`, con il link per

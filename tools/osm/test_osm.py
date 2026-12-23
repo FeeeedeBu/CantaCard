@@ -4,10 +4,10 @@ import http.server, io, json, threading, unittest, zipfile
 from unittest import mock
 
 import atp
-from merge import dedupe, merge, misplaced, town_keys
+from merge import check_towns, dedupe, merge, rounded, shared_positions, street_words, town_keys
 
 LAT, LON = 45.0, 9.0
-OLD, NEW = {'@date': '2023-06-14'}, {'@date': '2026-12-01'}
+OLD, NEW = {'@date': '2023-06-14', 'confirmed': True}, {'@date': '2026-12-01'}  # riga OSM o ATP
 SINCE = '2025-12-23'
 GROUPS = [{'alfa', 'beta', 'gamma'}]
 
@@ -48,6 +48,11 @@ class MergeTest(unittest.TestCase):
         self.assertEqual([at(16)[:2]], places(r, 'beta'))
         self.assertEqual(1, len(r.doubtful))
 
+    def test_unconfirmed_position_changes_no_sign(self):
+        r = merge({'alfa': [at(0)]}, {'beta': [at(16, row={'confirmed': None})]}, GROUPS, SINCE)
+        self.assertEqual([1, 1], [len(places(r, k)) for k in ('alfa', 'beta')])
+        self.assertEqual(1, len(r.doubtful))
+
     def test_not_replaced_when_confirmed_far_or_other_group(self):
         confirmed = merge({'alfa': [at(0)]}, {'alfa': [at(20)], 'beta': [at(16)]}, GROUPS, SINCE)
         self.assertEqual(1, len(places(confirmed, 'alfa')))
@@ -82,7 +87,7 @@ class MergeTest(unittest.TestCase):
         self.assertEqual(('', 'forli'), town_keys('', "Forlì (FC)", 'Via Prova 3'))
         self.assertEqual(('', ''), town_keys('123', '', 'Via Prova 12345'))
 
-    def test_misplaced(self):
+    def test_check_towns(self):
         near = [('osm', *at(i * 100)[:2], ('20100', 'prova')) for i in range(3)]
         far = [('osm', *at(300_000)[:2], ('99999', 'altrove'))] * 3
         stores = [('alfa', *at(500)[:2], ('20100', 'prova')),         # giusto
@@ -93,7 +98,18 @@ class MergeTest(unittest.TestCase):
                   ('alfa', *at(30_000)[:2], ('20100', 'ignoto')),     # CAP che copre una zona larga
                   ('alfa', *at(100_000)[:2], ('20100', '')),          # solo il CAP, troppo lontano
                   ('alfa', *at(300_000)[:2], ('', ''))]
-        self.assertEqual({1, 6}, misplaced(stores, near + far))
+        self.assertEqual([True, False, True, True, None, None, False, None], check_towns(stores, near + far))
+
+    def test_shared_positions(self):
+        def here(source, *addresses):
+            return [(source, LAT, LON, street_words(a, 'Prova')) for a in addresses]
+        fallback = here('alfa', 'Via Verdi 3, Prova', 'Via Rossini 34, Prova', 'Via Puccini 1/r, Prova')
+        same = here('beta', 'Piazza Fiume snc, Prova', 'Piazza Fiume, Prova', 'P.zza Fiume 3, Prova', 'Via Verdi 1, 00100 PROVA')
+        self.assertEqual({0, 1, 2}, shared_positions(fallback + same))
+
+    def test_rounded(self):
+        self.assertTrue(rounded(45.65, 8.1))
+        self.assertFalse(rounded(45.65, 8.183))
 
     def test_dedupe(self):
         self.assertEqual(2, len(dedupe([at(0), at(30), at(100)])))

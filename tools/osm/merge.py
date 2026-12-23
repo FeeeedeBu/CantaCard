@@ -2,10 +2,12 @@
 # - OSM è la base: un negozio ATP si aggiunge solo se OSM non ha la stessa catena entro SAME_STORE m.
 # - Cambio d'insegna: nei gruppi (supermercati, distributori) un punto OSM si toglie se il sito di
 #   un'altra catena del gruppo ha un negozio entro CONFLICT m che OSM non conosce, e la catena di OSM
-#   non risulta lì da ATP. Se l'oggetto OSM è stato modificato da poco restano tutti e due.
+#   non risulta lì da ATP. Se l'oggetto OSM è stato modificato da poco, o se comune e CAP del sito non
+#   confermano quella posizione, restano tutti e due.
 # - Negozi chiusi: un punto OSM si toglie se non è modificato da anni, l'elenco ATP della catena è completo
 #   (conferma almeno COMPLETE dei punti OSM) e non ha nessun negozio entro MATCH m.
-# - Un negozio ATP la cui posizione non corrisponde a CAP o comune si scarta (misplaced).
+# - Un negozio ATP si scarta se la posizione non corrisponde a CAP o comune (check_towns), è la stessa di
+#   almeno SHARED indirizzi diversi (shared_positions) o è troppo arrotondata (rounded).
 # - Le catene con posizioni ATP imprecise (scarto mediano da OSM oltre MAX_MEDIAN m) non si usano.
 # I punti sono tuple (lat, lon, riga di origine).
 import collections, math, re, statistics, unicodedata
@@ -20,6 +22,7 @@ COMPLETE = 0.8      # quota di punti OSM confermati perché l'elenco ufficiale v
 WRONG_TOWN = 15_000 # distanza dai luoghi con lo stesso comune oltre cui la posizione è sbagliata
 WRONG_CAP = 50_000  # lo stesso per il CAP: quelli generici (00010, 07020) coprono zone larghe
 MIN_REFERENCES = 3  # luoghi di altre fonti che servono per dire che una posizione è sbagliata
+SHARED = 3          # indirizzi diversi nello stesso punto: è una posizione di ripiego
 
 Conflict = collections.namedtuple('Conflict', 'osm_id official_id osm official meters')
 Merged = collections.namedtuple('Merged', 'points added replaced doubtful closed imprecise')
@@ -58,8 +61,8 @@ def town_keys(postcode, city, address=''):
     return postcode if re.fullmatch(r'\d{5}', postcode) else '', city
 
 
-def misplaced(stores, references):
-    """Indici dei negozi messi nel posto sbagliato. Tutti sono (fonte, lat, lon, [town_keys]); un negozio
+def check_towns(stores, references):
+    """Per ogni negozio True se la posizione è confermata, False se è sbagliata, None se non si sa. Tutti sono (fonte, lat, lon, [town_keys]); un negozio
     si confronta solo con altre fonti. Basta un luogo vicino con lo stesso comune (anche solo le prime parole:
     "Bari Amendola") o CAP per confermarlo; per scartarlo il comune, o se è sconosciuto il CAP, deve avere
     almeno MIN_REFERENCES luoghi, tutti lontani."""
@@ -75,16 +78,52 @@ def misplaced(stores, references):
     def near(k, source, p, limit):
         return any(q[2] != source and meters(p, q) <= limit for q in places.get(k, ()))
 
-    wrong = set()
-    for i, (source, lat, lon, (cap, city)) in enumerate(stores):
+    result = []
+    for source, lat, lon, (cap, city) in stores:
         p, words = (lat, lon), city.split()
         names = [' '.join(words[:n]) for n in range(len(words), 0, -1)]
         if near(cap, source, p, WRONG_TOWN) or any(near(n, source, p, WRONG_TOWN) for n in names):
-            continue
-        if others(city, source) >= MIN_REFERENCES or (
+            result.append(True)
+        elif others(city, source) >= MIN_REFERENCES or (
                 others(cap, source) >= MIN_REFERENCES and not near(cap, source, p, WRONG_CAP)):
-            wrong.add(i)
-    return wrong
+            result.append(False)
+        else:
+            result.append(None)
+    return result
+
+
+def rounded(lat, lon):
+    """Coordinate con al massimo due decimali (oltre 500 m di errore): il centro di una zona, non un negozio."""
+    return round(lat, 2) == lat and round(lon, 2) == lon
+
+
+GENERIC = {'piazza', 'piazzale', 'viale', 'corso', 'largo', 'strada', 'statale', 'provinciale', 'contrada', 'localita',
+           'frazione', 'centro', 'commerciale', 'angolo', 'italia', 'zona', 'industriale'}
+
+
+def street_words(address, city=''):
+    """Parole che distinguono la via: senza CAP e comune, parole generiche, numeri e abbreviazioni."""
+    def words(text):
+        text = unicodedata.normalize('NFKD', text).encode('ascii', 'ignore').decode().lower()
+        return set(re.findall(r'[a-z]{4,}', text))
+    return words(re.sub(r'\b\d{5}\b.*', '', address)) - words(city) - GENERIC
+
+
+def shared_positions(stores):
+    """Indici dei negozi (fonte, lat, lon, [street_words]) nello stesso punto di almeno SHARED vie diverse:
+    il sito usa una posizione di ripiego. Lo stesso indirizzo scritto in più modi conta una volta."""
+    points = collections.defaultdict(list)
+    for i, (source, lat, lon, words) in enumerate(stores):
+        points[source, round(lat, 5), round(lon, 5)].append((i, words))
+    found = set()
+    for here in points.values():
+        streets = []
+        for _, words in here:
+            if words and not any(words & s for s in streets):
+                streets.append(words)
+        if len(streets) >= SHARED:
+            found.update(i for i, _ in here)
+    return found
 
 
 def dedupe(points, limit=DUPLICATE):
@@ -121,7 +160,7 @@ def merge(osm, official, groups, trusted_since, old_before=''):
                 d, q, other = min(((*missing_grid[o].nearest(p), o) for o in sorted(group & set(missing)) if o != k),
                                   key=lambda f: f[0], default=(math.inf, None, None))
                 if d <= CONFLICT:
-                    (doubtful if p[2]['@date'] >= trusted_since else replaced).append(Conflict(k, other, p, q, d))
+                    (doubtful if p[2]['@date'] >= trusted_since or not q[2].get('confirmed') else replaced).append(Conflict(k, other, p, q, d))
     dropped = {id(c.osm) for c in replaced}
 
     closed = {}
