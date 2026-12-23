@@ -25,14 +25,14 @@ extension UIColor {
 
 extension Card {
     /// Bianco o quasi nero, secondo quanto è chiaro il colore della tessera.
-    var onColor: Color { usesDarkText ? Color(argb: 0xFF14201E) : .white }
+    var onColor: Color { usesDarkText ? Color(argb: 0xFF111111) : .white }
 
     var usesDarkText: Bool {
         let channel = { (shift: UInt32) -> Double in
             let v = Double(color >> shift & 0xFF) / 255
             return v <= 0.04045 ? v / 12.92 : pow((v + 0.055) / 1.055, 2.4)
         }
-        return 0.2126 * channel(16) + 0.7152 * channel(8) + 0.0722 * channel(0) > 0.45
+        return 0.2126 * channel(16) + 0.7152 * channel(8) + 0.0722 * channel(0) > 0.55
     }
 
     var expiryText: String? {

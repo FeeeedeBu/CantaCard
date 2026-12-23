@@ -46,7 +46,9 @@ struct ShowCardView: View {
         }
         .padding(16)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(Color(argb: card.color).gradient, ignoresSafeAreaEdges: .all)
+        // Vetro e scritte seguono il colore della tessera, non il tema del telefono.
+        .environment(\.colorScheme, card.usesDarkText ? .light : .dark)
+        .background(Color(argb: card.color), ignoresSafeAreaEdges: .all)
         .navigationBarTitleDisplayMode(.inline)
         .toolbarColorScheme(card.usesDarkText ? .light : .dark, for: .navigationBar)
         .toolbar {
@@ -65,6 +67,7 @@ struct ShowCardView: View {
                 }
             }
         }
+        .tint(card.onColor)
         .sheet(isPresented: $editing) {
             NavigationStack { CardFormView(card: card) { editing = false } }
         }

@@ -90,7 +90,8 @@ struct CardListView: View {
         HStack(spacing: 12) {
             Image("Logo").resizable().scaledToFit().frame(width: 68, height: 68).accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 0) {
-                Text("CantaCard").font(.custom("Baloo2-Bold", size: 34, relativeTo: .largeTitle)).foregroundStyle(Color.brand)
+                // Il file è in grassetto, ma il suo nome interno è rimasto "Regular".
+                Text("CantaCard").font(.custom("Baloo2-Regular", size: 34, relativeTo: .largeTitle)).foregroundStyle(Color.brand)
                 Text(count(active.count)).font(.subheadline).foregroundStyle(.secondary)
             }
         }
@@ -243,8 +244,8 @@ struct CardTile: View {
         }
         .foregroundStyle(card.onColor)
         .padding(12)
-        .frame(maxWidth: .infinity, minHeight: 128)
-        .background(Color(argb: card.color).gradient, in: RoundedRectangle(cornerRadius: 24, style: .continuous))
+        .frame(maxWidth: .infinity, minHeight: 136)
+        .background(Color(argb: card.color), in: RoundedRectangle(cornerRadius: 24, style: .continuous))
         .overlay(alignment: .topTrailing) {
             if card.favorite {
                 Image(systemName: "star.fill").font(.footnote).foregroundStyle(card.onColor).padding(14)
