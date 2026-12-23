@@ -557,6 +557,20 @@ Klarna e che spesso chiede aggiornamenti proprio alla cassa).
 | Moduli | Un solo modulo `:app` | Progetto piccolo, multi-modulo non porta benefici. |
 | Varianti | Dimensione `store`: `github` (APK delle GitHub Releases, con il controllo aggiornamenti) e `play` (AAB per Google Play, senza; e senza il link al repo GitHub nella riga "Versione" delle impostazioni, che lì mostra solo "Licenza GPL-3.0": `BuildConfig.SOURCE_LINK`, scelta dell'utente del 10/12/2026). Stesso `applicationId`, stesso `versionCode`, stessa firma | Si passa da un canale all'altro senza disinstallare e senza perdere le tessere. |
 
+## Idee da tenere da conto
+
+Approvate come idea dall'utente il 23/12/2026, **non ancora fatte** né decise nei dettagli:
+
+- **Il tuo anno in tessere**: riepilogo di fine anno (es. quante volte ogni tessera, la più trascurata)
+  come immagine da condividere, calcolato solo sul telefono. Oggi c'è solo il totale (`useCount`):
+  servono conteggi per mese, da iniziare a salvare prima del riepilogo (da gennaio 2027 per averne uno
+  completo a fine 2027). È un dato nuovo: informativa e file in `compat/` da aggiornare. Nell'unione tra
+  telefoni `SyncMerge` tiene il massimo di `useCount`, non la somma: da decidere come unire i mesi.
+- **Grafica di Carnevale** (coriandoli, come le feste di Natale): da fare **all'avvicinarsi del
+  Carnevale** (scelta dell'utente), non prima. Nel 2027 giovedì grasso è il 4 febbraio e martedì grasso il
+  9 (rito ambrosiano: fino a sabato 13). La data cambia ogni anno con la Pasqua, quindi `ui.Festive`, che oggi
+  guarda solo mese e giorno, dovrà calcolarla. Altre feste (Ferragosto, Halloween) semmai dopo.
+
 ## Struttura prevista
 
 ```
