@@ -38,6 +38,19 @@ final class WidgetUITests: XCTestCase {
         picture(prefix + "-scelta")
     }
 
+    /// Il tocco su un widget apre questo indirizzo.
+    func testCardLink() throws {
+        let app = XCUIApplication()
+        app.launchArguments = ["-demo", "lista"]
+        app.launch()
+        XCTAssertTrue(app.staticTexts["Panetteria Rossi"].waitForExistence(timeout: 60))
+        app.open(URL(string: "cantacard://card/libri")!)
+        let opened = app.buttons["Ruota il codice"].waitForExistence(timeout: 60)
+        picture("collegamento")
+        XCTAssertTrue(opened)
+        XCTAssertTrue(app.staticTexts["CARD-0042-XY"].exists)
+    }
+
     func testFavoritesWidget() throws {
         let app = XCUIApplication()
         app.launchArguments = ["-demo", "lista"]
