@@ -93,6 +93,12 @@ jobs:
               xcrun simctl io "$SIM" screenshot "$RUNNER_TEMP/schermate/$s-$PROVA.png"
             fi
           done
+          # Il tocco su un widget apre questo indirizzo.
+          xcrun simctl launch --terminate-running-process "$SIM" io.github.loller111.cantacard -demo lista
+          sleep 15
+          xcrun simctl openurl "$SIM" cantacard://card/libri
+          sleep 10
+          xcrun simctl io "$SIM" screenshot "$RUNNER_TEMP/schermate/collegamento-$PROVA.png"
 
       # Usa la schermata Home del simulatore, che cambia da una versione di iOS all'altra: non blocca il resto.
       - name: Widget nella schermata Home
@@ -105,13 +111,6 @@ jobs:
           mkdir -p "$RUNNER_TEMP/schermate"
           xcodebuild test-without-building -project CantaCard.xcodeproj -scheme CantaCard -destination "id=$SIM" \
             -only-testing:CantaCardUITests -derivedDataPath build 2>&1 | tee "$RUNNER_TEMP/widget.log" | grep -E "error:|Test Case|skipped|\*\*"
-
-      - name: Registri degli errori del simulatore
-        if: always() && matrix.prova == 'widget'
-        run: |
-          mkdir -p "$RUNNER_TEMP/schermate/errori"
-          cp ~/Library/Logs/DiagnosticReports/*.ips "$RUNNER_TEMP/schermate/errori/" || true
-          ls -l "$RUNNER_TEMP/schermate/errori"
 
       - uses: actions/upload-artifact@v7
         if: always()
