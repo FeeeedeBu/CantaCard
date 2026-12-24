@@ -198,7 +198,8 @@ struct CardListView: View {
         } description: {
             Text("Aggiungi la prima tessera, o ripristina un backup fatto su un altro telefono, anche Android.")
         } actions: {
-            Button("Aggiungi tessera") { adding = true }.glassProminentButton()
+            Button { adding = true } label: { Text("Aggiungi tessera").foregroundStyle(Color(uiColor: .systemBackground)) }
+                .glassProminentButton()
             Button("Ripristina backup") { importing = true }.glassButton()
         }
         .padding(.top, 60)

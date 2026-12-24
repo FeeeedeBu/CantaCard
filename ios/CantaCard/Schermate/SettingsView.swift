@@ -111,7 +111,11 @@ struct NearbyInvite: View {
             }
             Text("Quando sei in un negozio, la sua tessera compare qui in cima. La tua posizione non esce dal telefono.")
                 .font(.subheadline).foregroundStyle(.secondary)
-            Button("Attiva") { nearby.askPermission() }.glassProminentButton()
+            Button { nearby.askPermission() } label: {
+                // Con il tema scuro il verde è chiaro: ci vuole una scritta scura.
+                Text("Attiva").foregroundStyle(Color(uiColor: .systemBackground))
+            }
+            .glassProminentButton()
         }
         .padding(16)
         .frame(maxWidth: .infinity, alignment: .leading)

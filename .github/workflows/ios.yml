@@ -106,6 +106,13 @@ jobs:
           xcodebuild test-without-building -project CantaCard.xcodeproj -scheme CantaCard -destination "id=$SIM" \
             -only-testing:CantaCardUITests -derivedDataPath build 2>&1 | tee "$RUNNER_TEMP/widget.log" | grep -E "error:|Test Case|skipped|\*\*"
 
+      - name: Registri degli errori del simulatore
+        if: always() && matrix.prova == 'widget'
+        run: |
+          mkdir -p "$RUNNER_TEMP/schermate/errori"
+          cp ~/Library/Logs/DiagnosticReports/*.ips "$RUNNER_TEMP/schermate/errori/" || true
+          ls -l "$RUNNER_TEMP/schermate/errori"
+
       - uses: actions/upload-artifact@v7
         if: always()
         with:
